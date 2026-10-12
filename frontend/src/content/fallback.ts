@@ -315,6 +315,30 @@ export const fallbackSkillCategories: SkillCategory[] = [
 
 export const fallbackProjects: Project[] = [
   {
+    id: "prj-blog",
+    slug: "blog-drf-nextjs",
+    title: "Plataforma de blog full stack: Django REST + Next.js",
+    summary:
+      "Blog multiusuario en producción con autenticación JWT + OTP, editor enriquecido, perfiles públicos, analíticas e imágenes en MinIO.",
+    description:
+      "Plataforma de publicación completa desplegada en blog.edqs.online: API en Django REST Framework y frontend en Next.js 15 con Redux Toolkit, Tailwind y editor TipTap. Incluye registro con activación por correo, JWT + OTP, posts con categorías y likes, analíticas, perfiles públicos, newsletter y tareas con Celery Beat.",
+    problem:
+      "Construir una plataforma de contenido real, no un CRUD de ejemplo: cuentas seguras, contenido enriquecido con imágenes y métricas de uso, conviviendo en un único VPS con otros proyectos que comparten base de datos y almacenamiento.",
+    solution:
+      "API REST en Django servida con Uvicorn, frontend Next.js con SSR y API routes como BFF, Celery worker + beat sobre Redis y un Nginx propio que reparte frontend, API y bucket. Las imágenes se suben directo a MinIO con URLs firmadas; PostgreSQL y MinIO son compartidos con usuarios dedicados.",
+    outcome:
+      "En producción en blog.edqs.online y api.blog.edqs.online: seis contenedores con límites de memoria y health checks, TLS en el Nginx del host y despliegue reproducible con un solo docker compose.",
+    stack: ["Django REST", "Next.js", "Redux", "Tailwind", "Celery", "Redis", "PostgreSQL", "MinIO", "Docker"],
+    image_url: null,
+    architecture_diagram_url: null,
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/drf-nextjs-blog",
+    demo_url: "https://blog.edqs.online",
+    video_url: null,
+    featured: true,
+    display_order: 0,
+    images: [],
+  },
+  {
     id: "prj-1",
     slug: "portfolio-microservices",
     title: "Portfolio Microservices Platform",
