@@ -483,6 +483,30 @@ export const fallbackProjects: Project[] = [
     images: [],
   },
   {
+    id: "prj-mail",
+    slug: "servidor-correo-edqs",
+    title: "Servidor de correo propio para edqs.online",
+    summary:
+      "Correo self-hosted en producción: Postfix + Dovecot con docker-mailserver, Rspamd, SPF/DKIM/DMARC, webmail Roundcube y SMTP para todas mis aplicaciones.",
+    description:
+      "Servidor de correo completo para el dominio edqs.online, en el mismo VPS que el resto de proyectos. Recibe el correo del dominio, ofrece webmail y es el relay SMTP de las aplicaciones.",
+    problem:
+      "Blog, tienda, Stocknova y este portfolio necesitaban enviar correos (contacto, recuperación de contraseña, pedidos) desde el dominio propio sin caer en spam y sin depender de un proveedor SaaS de pago.",
+    solution:
+      "Mail server en contenedores con autenticación completa del dominio: SPF estricto (-all), DKIM, DMARC en quarantine y PTR configurado en el proveedor del VPS. Cada aplicación tiene su propia cuenta no-reply-<app>@edqs.online en 587, así una credencial filtrada se revoca sin tocar las demás. ClamAV desactivado a propósito para caber en 8 GB de RAM junto a ~40 contenedores.",
+    outcome:
+      "Correo transaccional de cuatro aplicaciones saliendo desde el dominio propio con SPF, DKIM y DMARC alineados, buzón contacto@ con webmail y copia automática a Gmail, todo con coste adicional cero.",
+    stack: ["docker-mailserver", "Postfix", "Dovecot", "Rspamd", "Roundcube", "Fail2ban", "Let's Encrypt", "Docker"],
+    image_url: null,
+    architecture_diagram_url: null,
+    github_url: null,
+    demo_url: "https://mail.edqs.online",
+    video_url: null,
+    featured: false,
+    display_order: 7,
+    images: [],
+  },
+  {
     id: "prj-1",
     slug: "portfolio-microservices",
     title: "Portfolio Microservices Platform",
@@ -503,7 +527,7 @@ export const fallbackProjects: Project[] = [
     demo_url: "/",
     video_url: null,
     featured: true,
-    display_order: 7,
+    display_order: 8,
     images: [],
   },
 ];

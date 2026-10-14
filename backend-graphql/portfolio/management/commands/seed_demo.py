@@ -469,6 +469,53 @@ class Command(BaseCommand):
                 display_order=6,
             ),
             dict(
+                slug="servidor-correo-edqs",
+                title="Servidor de correo propio para edqs.online",
+                summary=(
+                    "Correo self-hosted en producción: Postfix + Dovecot con docker-mailserver, "
+                    "Rspamd, SPF/DKIM/DMARC, webmail Roundcube y SMTP para todas mis aplicaciones."
+                ),
+                description=(
+                    "## Contexto\n\nServidor de correo completo para el dominio edqs.online, "
+                    "en el mismo VPS que el resto de proyectos. Recibe el correo del dominio, "
+                    "ofrece webmail y es el relay SMTP de las aplicaciones.\n\n## Componentes\n\n"
+                    "- docker-mailserver (Postfix + Dovecot): SMTP 25, envío autenticado 465/587 "
+                    "e IMAPS 993; sin POP3 ni IMAP en claro.\n"
+                    "- Rspamd para antispam y firma DKIM (RSA 2048), Fail2ban contra fuerza bruta.\n"
+                    "- Roundcube en https://mail.edqs.online detrás del Nginx del host, con "
+                    "filtros Sieve.\n"
+                    "- Certificado Let's Encrypt compartido con el certbot del edge, montado "
+                    "en solo lectura.\n"
+                    "- Reenvío con copia a Gmail vía Sieve, con SRS para que pase SPF."
+                ),
+                problem=(
+                    "Blog, tienda, Stocknova y este portfolio necesitaban enviar correos "
+                    "(contacto, recuperación de contraseña, pedidos) desde el dominio propio sin "
+                    "caer en spam y sin depender de un proveedor SaaS de pago."
+                ),
+                solution=(
+                    "Mail server en contenedores con autenticación completa del dominio: SPF "
+                    "estricto (-all), DKIM, DMARC en quarantine y PTR configurado en el "
+                    "proveedor del VPS. Cada aplicación tiene su propia cuenta "
+                    "no-reply-<app>@edqs.online en 587, así una credencial filtrada se revoca "
+                    "sin tocar las demás. ClamAV desactivado a propósito para caber en 8 GB de "
+                    "RAM junto a ~40 contenedores."
+                ),
+                outcome=(
+                    "Correo transaccional de cuatro aplicaciones saliendo desde el dominio "
+                    "propio con SPF, DKIM y DMARC alineados, buzón contacto@ con webmail y copia "
+                    "automática a Gmail, todo con coste adicional cero."
+                ),
+                stack=["docker-mailserver", "Postfix", "Dovecot", "Rspamd", "Roundcube", "Fail2ban", "Let's Encrypt", "Docker"],
+                image_url="",
+                architecture_diagram_url="",
+                github_url="",
+                demo_url="https://mail.edqs.online",
+                video_url="",
+                featured=False,
+                display_order=7,
+            ),
+            dict(
                 slug="portfolio-microservices",
                 title="Portfolio Microservices Platform",
                 summary=(
@@ -504,7 +551,7 @@ class Command(BaseCommand):
                 demo_url="/",
                 video_url="",
                 featured=True,
-                display_order=7,
+                display_order=8,
             ),
         ]
         for data in projects:
