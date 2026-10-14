@@ -463,9 +463,9 @@ export const fallbackProjects: Project[] = [
     slug: "infraestructura-core-observabilidad",
     title: "Infraestructura core: bus de eventos y observabilidad",
     summary:
-      "Servicios transversales para los sistemas de una universidad: RabbitMQ, Prometheus, Alertmanager, Loki, Alloy y Grafana con redes segmentadas.",
+      "Servicios transversales para un ecosistema de sistemas: RabbitMQ, Prometheus, Alertmanager, Loki, Alloy y Grafana con redes segmentadas.",
     description:
-      "Plataforma de servicios compartidos para los sistemas de la DTIC de la UAGRM: lo que todos los sistemas necesitan y ninguno debe tener por su cuenta.",
+      "Plataforma de servicios compartidos para una organización con muchos sistemas: lo que todos necesitan y ninguno debe tener por su cuenta.",
     problem:
       "El ecosistema tenía dos brokers RabbitMQ y cuatro MinIO independientes: cada duplicado sumaba credenciales, respaldos sin definir y puntos de falla sin monitoreo.",
     solution:

@@ -431,14 +431,14 @@ class Command(BaseCommand):
                 slug="infraestructura-core-observabilidad",
                 title="Infraestructura core: bus de eventos y observabilidad",
                 summary=(
-                    "Servicios transversales para los sistemas de una universidad: RabbitMQ, "
+                    "Servicios transversales para un ecosistema de sistemas: RabbitMQ, "
                     "Prometheus, Alertmanager, Loki, Alloy y Grafana con redes segmentadas."
                 ),
                 description=(
-                    "## Contexto\n\nPlataforma de servicios compartidos para los sistemas de "
-                    "la DTIC de la UAGRM: lo que todos los sistemas necesitan y ninguno debe "
-                    "tener por su cuenta.\n\n## Componentes\n\n"
-                    "- RabbitMQ como bus de eventos institucional.\n"
+                    "## Contexto\n\nPlataforma de servicios compartidos para una "
+                    "organización con muchos sistemas: lo que todos necesitan y ninguno "
+                    "debe tener por su cuenta.\n\n## Componentes\n\n"
+                    "- RabbitMQ como bus de eventos compartido.\n"
                     "- Prometheus + Alertmanager para métricas y alertas.\n"
                     "- Loki + Alloy para logs centralizados (Alloy sustituye a Promtail).\n"
                     "- Grafana como visualización unificada.\n"
