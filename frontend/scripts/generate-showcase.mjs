@@ -16,9 +16,6 @@ const H = 640;
 const SLUGS = {
   // proyectos
   "portfolio-microservices": "circuit-nodes",
-  "event-driven-orders": "night-harbor",
-  "k8s-gitops-platform": "container-yard",
-  "observability-stack": "observatory-sky",
   // arquitectura
   "clean-architecture": "concrete-lines",
   ddd: "map-lines",
