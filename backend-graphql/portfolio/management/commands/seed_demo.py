@@ -263,16 +263,16 @@ class Command(BaseCommand):
                 display_order=1,
             ),
             dict(
-                slug="chatbot-uagrm-rag",
-                title="Chatbot UAGRM: asistente de WhatsApp con RAG",
+                slug="atenea-asistente-ia",
+                title="Atenea: asistente IA por WhatsApp con RAG",
                 summary=(
-                    "Chatbot de WhatsApp para la universidad que responde consultas de "
-                    "estudiantes con búsqueda híbrida sobre documentos institucionales y un LLM."
+                    "Asistente de WhatsApp para instituciones educativas que responde consultas "
+                    "de estudiantes con búsqueda híbrida sobre sus propios documentos y un LLM."
                 ),
                 description=(
-                    "## Contexto\n\nAsistente para estudiantes de la Universidad Autónoma "
-                    "Gabriel René Moreno, disponible por WhatsApp, como widget web y desde un "
-                    "Playground en el panel de administración.\n\n## Funcionalidades\n\n"
+                    "## Contexto\n\nAtenea es un asistente para estudiantes, disponible por "
+                    "WhatsApp, como widget web y desde un Playground en su panel de "
+                    "administración.\n\n## Funcionalidades\n\n"
                     "- Mensajes de texto y notas de voz recibidos por la Cloud API de Meta.\n"
                     "- Menú, trámites, becas y horarios por carrera (con envío del PDF).\n"
                     "- Preguntas libres respondidas con RAG: búsqueda vectorial en Qdrant + "

@@ -364,12 +364,12 @@ export const fallbackProjects: Project[] = [
   },
   {
     id: "prj-chatbot",
-    slug: "chatbot-uagrm-rag",
-    title: "Chatbot UAGRM: asistente de WhatsApp con RAG",
+    slug: "atenea-asistente-ia",
+    title: "Atenea: asistente IA por WhatsApp con RAG",
     summary:
-      "Chatbot de WhatsApp para la universidad que responde consultas de estudiantes con búsqueda híbrida sobre documentos institucionales y un LLM.",
+      "Asistente de WhatsApp para instituciones educativas que responde consultas de estudiantes con búsqueda híbrida sobre sus propios documentos y un LLM.",
     description:
-      "Asistente para estudiantes de la Universidad Autónoma Gabriel René Moreno, disponible por WhatsApp, como widget web y desde un Playground en el panel de administración.",
+      "Atenea es un asistente para estudiantes, disponible por WhatsApp, como widget web y desde un Playground en su panel de administración.",
     problem:
       "Las mismas consultas de estudiantes (trámites, horarios, becas) llegaban una y otra vez a las oficinas, y la información estaba dispersa en PDFs y documentos por facultad.",
     solution:
