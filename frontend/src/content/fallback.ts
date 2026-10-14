@@ -339,6 +339,150 @@ export const fallbackProjects: Project[] = [
     images: [],
   },
   {
+    id: "prj-stocknova",
+    slug: "stocknova-inventario",
+    title: "Stocknova: inventario y ventas multi-almacén",
+    summary:
+      "Sistema de inventario en producción para negocios con varias sucursales: stock por almacén, ventas, compras, transferencias y kardex.",
+    description:
+      "Sistema de gestión de inventario y ventas desplegado en stocknova.edqs.online, con una API REST en Laravel 11 y un panel en Vue 3 + Vuetify.",
+    problem:
+      "Negocios con varias sucursales que llevaban el stock en hojas de cálculo: sin trazabilidad de movimientos entre almacenes ni visibilidad de ventas y pagos pendientes.",
+    solution:
+      "API REST en Laravel 11 (php-fpm) con worker de colas, SPA en Vue 3, PostgreSQL 16 en red dedicada e imágenes en MinIO compatible con S3. Nginx reparte SPA, API y almacenamiento; CI en GitLab.",
+    outcome:
+      "En producción en stocknova.edqs.online con una cuenta demo pública de solo lectura: la API bloquea cualquier escritura de ese rol.",
+    stack: ["Laravel", "Vue 3", "Vuetify", "PostgreSQL", "MinIO", "JWT", "Docker", "GitLab CI"],
+    image_url: null,
+    architecture_diagram_url: null,
+    github_url: null,
+    demo_url: "https://stocknova.edqs.online",
+    video_url: null,
+    featured: true,
+    display_order: 1,
+    images: [],
+  },
+  {
+    id: "prj-chatbot",
+    slug: "chatbot-uagrm-rag",
+    title: "Chatbot UAGRM: asistente de WhatsApp con RAG",
+    summary:
+      "Chatbot de WhatsApp para la universidad que responde consultas de estudiantes con búsqueda híbrida sobre documentos institucionales y un LLM.",
+    description:
+      "Asistente para estudiantes de la Universidad Autónoma Gabriel René Moreno, disponible por WhatsApp, como widget web y desde un Playground en el panel de administración.",
+    problem:
+      "Las mismas consultas de estudiantes (trámites, horarios, becas) llegaban una y otra vez a las oficinas, y la información estaba dispersa en PDFs y documentos por facultad.",
+    solution:
+      "n8n actúa solo como transporte con WhatsApp; la lógica vive en un panel Django. Al indexar, los documentos se trocean y se vectorizan con Ollama (nomic-embed-text) en Qdrant, etiquetados por facultad y carrera. El LLM es intercambiable (Gemini, DeepSeek u Ollama local) y solo ve los fragmentos recuperados. Archivos en MinIO con enlaces firmados.",
+    outcome:
+      "Todos los canales comparten un mismo caso de uso, así que la misma pregunta obtiene la misma respuesta por WhatsApp, web o panel. Demo en chatbot.edqs.online.",
+    stack: ["Django", "GraphQL", "React", "n8n", "Qdrant", "Ollama", "PostgreSQL", "Redis", "MinIO", "Docker"],
+    image_url: null,
+    architecture_diagram_url: null,
+    github_url: null,
+    demo_url: "https://chatbot.edqs.online",
+    video_url: null,
+    featured: true,
+    display_order: 2,
+    images: [],
+  },
+  {
+    id: "prj-ecommerce",
+    slug: "ecommerce-spring-boot-angular",
+    title: "E-commerce: Spring Boot + Angular con PayPal",
+    summary:
+      "Tienda en línea con catálogo, carrito persistente, pagos con PayPal verificados en el backend y panel de administración por roles.",
+    description:
+      "Tienda online desplegada en tienda.edqs.online, con backend en Spring Boot 3 (Java 17, arquitectura hexagonal) y frontend en Angular 16.",
+    problem:
+      "Un e-commerce de ejemplo suele confiar en el monto que envía el navegador y exponer las imágenes directamente: dos agujeros que en una tienda real cuestan dinero.",
+    solution:
+      "Dominio, casos de uso e infraestructura separados (puertos y adaptadores) con Spring Data JPA, MapStruct y Spring Security + JJWT. Las imágenes van a un bucket privado de MinIO y el backend las sirve; Nginx sirve la SPA y hace de proxy hacia la API.",
+    outcome:
+      "En producción en tienda.edqs.online con PayPal sandbox, desplegado con Docker Compose y un único puerto publicado.",
+    stack: ["Java", "Spring Boot", "Angular", "PostgreSQL", "MinIO", "PayPal", "JWT", "Docker"],
+    image_url: null,
+    architecture_diagram_url: null,
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/ecommerce-spring-boot-angular",
+    demo_url: "https://tienda.edqs.online",
+    video_url: null,
+    featured: true,
+    display_order: 3,
+    images: [],
+  },
+  {
+    id: "prj-anime",
+    slug: "anime-recommender-llmops",
+    title: "Anime Recommender: RAG con LLM en producción",
+    summary:
+      "Recomendador de anime en lenguaje natural: búsqueda semántica en ChromaDB y un LLM que elige y justifica tres títulos.",
+    description:
+      "Demo en vivo en anime.edqs.online: describes qué te apetece ver, en español o inglés, y recibes tres recomendaciones explicadas.",
+    problem:
+      "Los LLM recomiendan con soltura pero inventan títulos o sinopsis; un buscador clásico no entiende peticiones como «algo emotivo sobre música».",
+    solution:
+      "Pipeline RAG que limita al modelo al catálogo recuperado, empaquetado en Docker con interfaz Streamlit y manifiestos de Kubernetes.",
+    outcome:
+      "Disponible públicamente en anime.edqs.online detrás de Nginx, con el código abierto en GitHub.",
+    stack: ["Python", "LangChain", "Groq", "ChromaDB", "Sentence-Transformers", "Streamlit", "Docker", "Kubernetes"],
+    image_url: null,
+    architecture_diagram_url: null,
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/anime-recommender-llmops",
+    demo_url: "https://anime.edqs.online",
+    video_url: null,
+    featured: false,
+    display_order: 4,
+    images: [],
+  },
+  {
+    id: "prj-holo",
+    slug: "holo-tarjetas-ar",
+    title: "Holo: tarjetas de presentación en realidad aumentada",
+    summary:
+      "Tarjetas con QR que, al escanearlas, muestran a la persona en 3D sobre la tarjeta y responden por voz con IA, sin instalar ninguna app.",
+    description:
+      "Plataforma WebAR en holo.edqs.online: cada persona tiene su tarjeta y quien la escanea la ve en 3D, escucha su saludo y puede conversar con ella.",
+    problem:
+      "Una tarjeta de presentación en papel se olvida en un cajón: no muestra a la persona, no responde preguntas y no deja rastro de quién se interesó.",
+    solution:
+      "SPA React + TypeScript con un servidor Node que sirve la app y la API. La tarjeta impresa es el marcador de imagen que reconoce la cámara; la IA (Gemini por defecto) responde con voz y subtítulos, y los contactos pueden notificarse al instante vía webhook de n8n.",
+    outcome:
+      "Funcionando en holo.edqs.online: la demo de este portfolio se prueba escaneando el QR y apuntando a la tarjeta en pantalla.",
+    stack: ["React", "TypeScript", "Three.js", "MindAR", "WebXR", "Node.js", "Gemini", "Docker"],
+    image_url: null,
+    architecture_diagram_url: null,
+    github_url: null,
+    demo_url: "https://holo.edqs.online/c/elvis",
+    video_url: null,
+    featured: false,
+    display_order: 5,
+    images: [],
+  },
+  {
+    id: "prj-infra-core",
+    slug: "infraestructura-core-observabilidad",
+    title: "Infraestructura core: bus de eventos y observabilidad",
+    summary:
+      "Servicios transversales para los sistemas de una universidad: RabbitMQ, Prometheus, Alertmanager, Loki, Alloy y Grafana con redes segmentadas.",
+    description:
+      "Plataforma de servicios compartidos para los sistemas de la DTIC de la UAGRM: lo que todos los sistemas necesitan y ninguno debe tener por su cuenta.",
+    problem:
+      "El ecosistema tenía dos brokers RabbitMQ y cuatro MinIO independientes: cada duplicado sumaba credenciales, respaldos sin definir y puntos de falla sin monitoreo.",
+    solution:
+      "Consolidación en un bus y una observabilidad compartidos, separados del almacenamiento por radio de impacto. Seis redes Docker con nombre explícito y propósito de seguridad concreto: los datasources quedan en redes internas y solo Grafana y Alertmanager tienen salida a internet.",
+    outcome:
+      "Un contrato estable para integrar cualquier sistema (redes por nombre, no por carpeta) y visibilidad centralizada de métricas, logs y alertas.",
+    stack: ["RabbitMQ", "Prometheus", "Alertmanager", "Grafana", "Loki", "Alloy", "Docker"],
+    image_url: null,
+    architecture_diagram_url: null,
+    github_url: null,
+    demo_url: null,
+    video_url: null,
+    featured: false,
+    display_order: 6,
+    images: [],
+  },
+  {
     id: "prj-1",
     slug: "portfolio-microservices",
     title: "Portfolio Microservices Platform",
@@ -355,11 +499,11 @@ export const fallbackProjects: Project[] = [
     stack: ["Go", "Django", "GraphQL", "PostgreSQL", "Redis", "Celery", "Nginx", "Docker"],
     image_url: null,
     architecture_diagram_url: null,
-    github_url: "https://github.com/elvisquinteros/portfolio",
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/developer-portfolio",
     demo_url: "/",
     video_url: null,
     featured: true,
-    display_order: 1,
+    display_order: 7,
     images: [],
   },
   {
@@ -383,7 +527,7 @@ export const fallbackProjects: Project[] = [
     demo_url: null,
     video_url: null,
     featured: true,
-    display_order: 2,
+    display_order: 11,
     images: [],
   },
   {
@@ -407,7 +551,7 @@ export const fallbackProjects: Project[] = [
     demo_url: null,
     video_url: null,
     featured: true,
-    display_order: 3,
+    display_order: 12,
     images: [],
   },
   {
@@ -431,7 +575,7 @@ export const fallbackProjects: Project[] = [
     demo_url: null,
     video_url: null,
     featured: false,
-    display_order: 4,
+    display_order: 13,
     images: [],
   },
 ];

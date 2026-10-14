@@ -222,6 +222,291 @@ class Command(BaseCommand):
                 display_order=0,
             ),
             dict(
+                slug="stocknova-inventario",
+                title="Stocknova: inventario y ventas multi-almacén",
+                summary=(
+                    "Sistema de inventario en producción para negocios con varias sucursales: "
+                    "stock por almacén, ventas, compras, transferencias y kardex."
+                ),
+                description=(
+                    "## Contexto\n\nSistema de gestión de inventario y ventas desplegado en "
+                    "stocknova.edqs.online, con una API REST en Laravel 11 y un panel en "
+                    "Vue 3 + Vuetify.\n\n## Funcionalidades\n\n"
+                    "- Productos con precios por tipo de cliente, imágenes e importación desde Excel.\n"
+                    "- Stock por almacén y sucursal, con umbrales y estado de existencias.\n"
+                    "- Ventas, cotizaciones, pagos parciales, compras y devoluciones.\n"
+                    "- Transferencias entre almacenes y conversión entre unidades de medida.\n"
+                    "- Kardex por producto y reportes en Excel y PDF.\n"
+                    "- Dashboard de KPIs y autenticación JWT con permisos granulares por módulo."
+                ),
+                problem=(
+                    "Negocios con varias sucursales que llevaban el stock en hojas de cálculo: "
+                    "sin trazabilidad de movimientos entre almacenes ni visibilidad de ventas "
+                    "y pagos pendientes."
+                ),
+                solution=(
+                    "API REST en Laravel 11 (php-fpm) con worker de colas, SPA en Vue 3, "
+                    "PostgreSQL 16 en red dedicada e imágenes en MinIO compatible con S3. "
+                    "Nginx reparte SPA, API y almacenamiento; CI en GitLab."
+                ),
+                outcome=(
+                    "En producción en stocknova.edqs.online con una cuenta demo pública de "
+                    "solo lectura: la API bloquea cualquier escritura de ese rol."
+                ),
+                stack=["Laravel", "Vue 3", "Vuetify", "PostgreSQL", "MinIO", "JWT", "Docker", "GitLab CI"],
+                image_url="",
+                architecture_diagram_url="",
+                github_url="",
+                demo_url="https://stocknova.edqs.online",
+                video_url="",
+                featured=True,
+                display_order=1,
+            ),
+            dict(
+                slug="chatbot-uagrm-rag",
+                title="Chatbot UAGRM: asistente de WhatsApp con RAG",
+                summary=(
+                    "Chatbot de WhatsApp para la universidad que responde consultas de "
+                    "estudiantes con búsqueda híbrida sobre documentos institucionales y un LLM."
+                ),
+                description=(
+                    "## Contexto\n\nAsistente para estudiantes de la Universidad Autónoma "
+                    "Gabriel René Moreno, disponible por WhatsApp, como widget web y desde un "
+                    "Playground en el panel de administración.\n\n## Funcionalidades\n\n"
+                    "- Mensajes de texto y notas de voz recibidos por la Cloud API de Meta.\n"
+                    "- Menú, trámites, becas y horarios por carrera (con envío del PDF).\n"
+                    "- Preguntas libres respondidas con RAG: búsqueda vectorial en Qdrant + "
+                    "búsqueda por palabras en PostgreSQL fusionadas con RRF.\n"
+                    "- Respuestas que citan el documento de origen.\n"
+                    "- Panel en React + Django para cargar documentos, reindexar y depurar "
+                    "qué fragmentos usó el bot.\n"
+                    "- API GraphQL pública con clave de sitio para incrustar el chat en cualquier web."
+                ),
+                problem=(
+                    "Las mismas consultas de estudiantes (trámites, horarios, becas) llegaban "
+                    "una y otra vez a las oficinas, y la información estaba dispersa en PDFs "
+                    "y documentos por facultad."
+                ),
+                solution=(
+                    "n8n actúa solo como transporte con WhatsApp; la lógica vive en un panel "
+                    "Django. Al indexar, los documentos se trocean y se vectorizan con Ollama "
+                    "(nomic-embed-text) en Qdrant, etiquetados por facultad y carrera. El LLM "
+                    "es intercambiable (Gemini, DeepSeek u Ollama local) y solo ve los "
+                    "fragmentos recuperados. Archivos en MinIO con enlaces firmados."
+                ),
+                outcome=(
+                    "Todos los canales comparten un mismo caso de uso, así que la misma "
+                    "pregunta obtiene la misma respuesta por WhatsApp, web o panel. Demo en "
+                    "chatbot.edqs.online."
+                ),
+                stack=["Django", "GraphQL", "React", "n8n", "Qdrant", "Ollama", "PostgreSQL", "Redis", "MinIO", "Docker"],
+                image_url="",
+                architecture_diagram_url="",
+                github_url="",
+                demo_url="https://chatbot.edqs.online",
+                video_url="",
+                featured=True,
+                display_order=2,
+            ),
+            dict(
+                slug="ecommerce-spring-boot-angular",
+                title="E-commerce: Spring Boot + Angular con PayPal",
+                summary=(
+                    "Tienda en línea con catálogo, carrito persistente, pagos con PayPal "
+                    "verificados en el backend y panel de administración por roles."
+                ),
+                description=(
+                    "## Contexto\n\nTienda online desplegada en tienda.edqs.online, con "
+                    "backend en Spring Boot 3 (Java 17, arquitectura hexagonal) y frontend "
+                    "en Angular 16.\n\n## Funcionalidades\n\n"
+                    "- Catálogo con buscador, ordenamiento y detalle de producto.\n"
+                    "- Carrito persistente e inicio de sesión con JWT.\n"
+                    "- Pago con PayPal: el backend calcula el monto desde la orden y solo la "
+                    "confirma tras verificar con PayPal el pago y su importe.\n"
+                    "- Cada cliente solo ve sus propias órdenes; la gestión es exclusiva del rol ADMIN.\n"
+                    "- CRUD de productos (con imagen) y categorías para administradores."
+                ),
+                problem=(
+                    "Un e-commerce de ejemplo suele confiar en el monto que envía el "
+                    "navegador y exponer las imágenes directamente: dos agujeros que en una "
+                    "tienda real cuestan dinero."
+                ),
+                solution=(
+                    "Dominio, casos de uso e infraestructura separados (puertos y adaptadores) "
+                    "con Spring Data JPA, MapStruct y Spring Security + JJWT. Las imágenes van "
+                    "a un bucket privado de MinIO y el backend las sirve; Nginx sirve la SPA y "
+                    "hace de proxy hacia la API."
+                ),
+                outcome=(
+                    "En producción en tienda.edqs.online con PayPal sandbox, desplegado con "
+                    "Docker Compose y un único puerto publicado."
+                ),
+                stack=["Java", "Spring Boot", "Angular", "PostgreSQL", "MinIO", "PayPal", "JWT", "Docker"],
+                image_url="",
+                architecture_diagram_url="",
+                github_url="https://github.com/Elvis-David-Quinteros-Siles/ecommerce-spring-boot-angular",
+                demo_url="https://tienda.edqs.online",
+                video_url="",
+                featured=True,
+                display_order=3,
+            ),
+            dict(
+                slug="anime-recommender-llmops",
+                title="Anime Recommender: RAG con LLM en producción",
+                summary=(
+                    "Recomendador de anime en lenguaje natural: búsqueda semántica en "
+                    "ChromaDB y un LLM que elige y justifica tres títulos."
+                ),
+                description=(
+                    "## Contexto\n\nDemo en vivo en anime.edqs.online: describes qué te "
+                    "apetece ver, en español o inglés, y recibes tres recomendaciones "
+                    "explicadas.\n\n## Cómo funciona\n\n"
+                    "- La consulta se convierte en embeddings con Sentence-Transformers.\n"
+                    "- Se recuperan los animes más parecidos de ChromaDB.\n"
+                    "- Sus sinopsis y géneros se pasan como contexto al LLM (Groq) vía LangChain.\n"
+                    "- El modelo elige tres y explica por qué encajan, sin inventar títulos."
+                ),
+                problem=(
+                    "Los LLM recomiendan con soltura pero inventan títulos o sinopsis; un "
+                    "buscador clásico no entiende peticiones como «algo emotivo sobre música»."
+                ),
+                solution=(
+                    "Pipeline RAG que limita al modelo al catálogo recuperado, empaquetado "
+                    "en Docker con interfaz Streamlit y manifiestos de Kubernetes."
+                ),
+                outcome=(
+                    "Disponible públicamente en anime.edqs.online detrás de Nginx, con el "
+                    "código abierto en GitHub."
+                ),
+                stack=["Python", "LangChain", "Groq", "ChromaDB", "Sentence-Transformers", "Streamlit", "Docker", "Kubernetes"],
+                image_url="",
+                architecture_diagram_url="",
+                github_url="https://github.com/Elvis-David-Quinteros-Siles/anime-recommender-llmops",
+                demo_url="https://anime.edqs.online",
+                video_url="",
+                featured=False,
+                display_order=4,
+            ),
+            dict(
+                slug="holo-tarjetas-ar",
+                title="Holo: tarjetas de presentación en realidad aumentada",
+                summary=(
+                    "Tarjetas con QR que, al escanearlas, muestran a la persona en 3D sobre "
+                    "la tarjeta y responden por voz con IA, sin instalar ninguna app."
+                ),
+                description=(
+                    "## Contexto\n\nPlataforma WebAR en holo.edqs.online: cada persona tiene "
+                    "su tarjeta y quien la escanea la ve en 3D, escucha su saludo y puede "
+                    "conversar con ella.\n\n## Funcionalidades\n\n"
+                    "- Visor AR en el navegador del teléfono (MindAR + Three.js) con fallback a visor 3D.\n"
+                    "- Panel para crear personas, subir el diseño de la tarjeta (se le añade el QR) e imprimirla.\n"
+                    "- Conversación por voz o texto con IA, usando información privada de cada persona.\n"
+                    "- Captación de contactos: botones de agendar, catálogo o compra y exportación a CSV.\n"
+                    "- Límites de uso por visitante y por día para controlar el gasto de la API."
+                ),
+                problem=(
+                    "Una tarjeta de presentación en papel se olvida en un cajón: no muestra "
+                    "a la persona, no responde preguntas y no deja rastro de quién se interesó."
+                ),
+                solution=(
+                    "SPA React + TypeScript con un servidor Node que sirve la app y la API. La "
+                    "tarjeta impresa es el marcador de imagen que reconoce la cámara; la IA "
+                    "(Gemini por defecto) responde con voz y subtítulos, y los contactos pueden "
+                    "notificarse al instante vía webhook de n8n."
+                ),
+                outcome=(
+                    "Funcionando en holo.edqs.online: la demo de este portfolio se prueba "
+                    "escaneando el QR y apuntando a la tarjeta en pantalla."
+                ),
+                stack=["React", "TypeScript", "Three.js", "MindAR", "WebXR", "Node.js", "Gemini", "Docker"],
+                image_url="",
+                architecture_diagram_url="",
+                github_url="",
+                demo_url="https://holo.edqs.online/c/elvis",
+                video_url="",
+                featured=False,
+                display_order=5,
+            ),
+            dict(
+                slug="infraestructura-core-observabilidad",
+                title="Infraestructura core: bus de eventos y observabilidad",
+                summary=(
+                    "Servicios transversales para los sistemas de una universidad: RabbitMQ, "
+                    "Prometheus, Alertmanager, Loki, Alloy y Grafana con redes segmentadas."
+                ),
+                description=(
+                    "## Contexto\n\nPlataforma de servicios compartidos para los sistemas de "
+                    "la DTIC de la UAGRM: lo que todos los sistemas necesitan y ninguno debe "
+                    "tener por su cuenta.\n\n## Componentes\n\n"
+                    "- RabbitMQ como bus de eventos institucional.\n"
+                    "- Prometheus + Alertmanager para métricas y alertas.\n"
+                    "- Loki + Alloy para logs centralizados (Alloy sustituye a Promtail).\n"
+                    "- Grafana como visualización unificada.\n"
+                    "- Proxy de solo lectura para la API de Docker."
+                ),
+                problem=(
+                    "El ecosistema tenía dos brokers RabbitMQ y cuatro MinIO independientes: "
+                    "cada duplicado sumaba credenciales, respaldos sin definir y puntos de "
+                    "falla sin monitoreo."
+                ),
+                solution=(
+                    "Consolidación en un bus y una observabilidad compartidos, separados del "
+                    "almacenamiento por radio de impacto. Seis redes Docker con nombre "
+                    "explícito y propósito de seguridad concreto: los datasources quedan en "
+                    "redes internas y solo Grafana y Alertmanager tienen salida a internet."
+                ),
+                outcome=(
+                    "Un contrato estable para integrar cualquier sistema (redes por nombre, "
+                    "no por carpeta) y visibilidad centralizada de métricas, logs y alertas."
+                ),
+                stack=["RabbitMQ", "Prometheus", "Alertmanager", "Grafana", "Loki", "Alloy", "Docker"],
+                image_url="",
+                architecture_diagram_url="",
+                github_url="",
+                demo_url="",
+                video_url="",
+                featured=False,
+                display_order=6,
+            ),
+            dict(
+                slug="portfolio-microservices",
+                title="Portfolio Microservices Platform",
+                summary=(
+                    "Este mismo sitio: plataforma de microservicios con Nginx, gateway propio, "
+                    "API REST en Go, GraphQL en Django y pipeline asíncrono con Celery."
+                ),
+                description=(
+                    "## Contexto\n\nPlataforma completa que sirve este portfolio. Un edge "
+                    "Nginx enruta hacia una SPA React y un gateway que aplica rate limiting con "
+                    "Redis, request-id y CORS antes de delegar en dos backends: Go (REST, "
+                    "lectura) y Django (GraphQL, dueño del esquema). El contacto viaja Cliente → "
+                    "Nginx → Gateway → Go → Django → PostgreSQL con notificación asíncrona vía Celery."
+                ),
+                problem=(
+                    "Los portfolios estáticos no demuestran ingeniería real: sin contratos entre "
+                    "servicios, sin observabilidad, sin decisiones de arquitectura que defender."
+                ),
+                solution=(
+                    "Arquitectura de microservicios con contratos congelados (CONTRACTS.md), un "
+                    "único dueño del esquema (ADR-0003), redes Docker segmentadas "
+                    "(edge/internal/data), health checks en cada contenedor y logs JSON con "
+                    "request-id propagado extremo a extremo."
+                ),
+                outcome=(
+                    "Un sistema reproducible con `docker compose up`: 8 contenedores "
+                    "orquestados, despliegue continuo con Jenkins y una demo tangible de Clean "
+                    "Architecture aplicada a algo real."
+                ),
+                stack=["Go", "Django", "GraphQL", "PostgreSQL", "Redis", "Celery", "Nginx", "Docker"],
+                image_url="",
+                architecture_diagram_url="",
+                github_url="https://github.com/Elvis-David-Quinteros-Siles/developer-portfolio",
+                demo_url="/",
+                video_url="",
+                featured=True,
+                display_order=7,
+            ),
+            dict(
                 slug="plataforma-pagos-eventos",
                 title="Plataforma de pagos orientada a eventos",
                 summary="Núcleo transaccional de pagos con garantías exactly-once y conciliación automática.",
@@ -251,7 +536,7 @@ class Command(BaseCommand):
                 demo_url="",
                 video_url="",
                 featured=True,
-                display_order=1,
+                display_order=10,
             ),
             dict(
                 slug="api-federada-catalogo",
@@ -282,7 +567,7 @@ class Command(BaseCommand):
                 demo_url="",
                 video_url="",
                 featured=True,
-                display_order=2,
+                display_order=11,
             ),
             dict(
                 slug="pipeline-telemetria-iot",
@@ -313,7 +598,7 @@ class Command(BaseCommand):
                 demo_url="",
                 video_url="",
                 featured=False,
-                display_order=3,
+                display_order=12,
             ),
             dict(
                 slug="migracion-monolito-hexagonal",
@@ -344,7 +629,7 @@ class Command(BaseCommand):
                 demo_url="",
                 video_url="",
                 featured=False,
-                display_order=4,
+                display_order=13,
             ),
         ]
         for data in projects:
