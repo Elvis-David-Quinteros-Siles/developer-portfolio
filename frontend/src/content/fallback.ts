@@ -507,6 +507,30 @@ export const fallbackProjects: Project[] = [
     images: [],
   },
   {
+    id: "prj-house",
+    slug: "house-price-predictor-mlops",
+    title: "House Price Predictor: pipeline MLOps de punta a punta",
+    summary:
+      "Predicción del precio de una vivienda con un modelo Gradient Boosting servido por FastAPI y una interfaz Streamlit, entrenado de forma reproducible en el build de Docker.",
+    description:
+      "Proyecto del MLOps Bootcamp de School of Devops que llevé hasta producción: introduces superficie, dormitorios, baños, ubicación, año y estado de la casa y obtienes un precio estimado con su rango.",
+    problem:
+      "El modelo original se entrenaba con price_per_sqft, una variable derivada del propio precio: daba un R² de 0,995 en validación pero en inferencia ese dato no existe y las predicciones eran inservibles.",
+    solution:
+      "Eliminé la fuga de datos del preprocesador, alineé las categorías de la interfaz con las del dataset y moví el entrenamiento a una etapa del Dockerfile multi-stage: la imagen final solo contiene la API y los artefactos .pkl, sin MLflow ni datos de entrenamiento.",
+    outcome:
+      "Modelo honesto con R² 0,97 y MAE ≈ 17.000 $ en test, desplegado con Docker Compose detrás de Nginx; la API no se expone a Internet, solo la interfaz.",
+    stack: ["Python", "scikit-learn", "MLflow", "FastAPI", "Streamlit", "Prometheus", "Docker", "Kubernetes"],
+    image_url: null,
+    architecture_diagram_url: null,
+    github_url: "https://github.com/10ElvisDqs/house-price-predictor",
+    demo_url: "https://house.edqs.online",
+    video_url: null,
+    featured: false,
+    display_order: 8,
+    images: [],
+  },
+  {
     id: "prj-1",
     slug: "portfolio-microservices",
     title: "Portfolio Microservices Platform",
@@ -527,7 +551,7 @@ export const fallbackProjects: Project[] = [
     demo_url: "/",
     video_url: null,
     featured: true,
-    display_order: 8,
+    display_order: 9,
     images: [],
   },
 ];
