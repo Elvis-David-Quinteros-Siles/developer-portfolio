@@ -521,24 +521,25 @@ class Command(BaseCommand):
                 summary=(
                     "Estimación del precio de venta de una casa en King County (Seattle) con "
                     "un Gradient Boosting entrenado sobre 21.000 ventas reales, servido por "
-                    "FastAPI y una interfaz Streamlit."
+                    "FastAPI y una interfaz Streamlit bilingüe con mapa."
                 ),
                 description=(
                     "## Contexto\n\nProyecto del MLOps Bootcamp de School of Devops que llevé "
-                    "hasta producción y rehice con datos reales: introduces superficie, "
-                    "dormitorios, baños, zipcode, año y estado de una casa de King County "
-                    "(Washington) y obtienes un precio estimado con un rango calibrado.\n\n"
+                    "hasta producción y rehice con datos reales: colocas la casa en un mapa de "
+                    "King County (Washington), indicas superficie, terreno, dormitorios, baños, "
+                    "año, estado, calidad de construcción, vista y frente al agua, y obtienes un "
+                    "precio estimado con un rango calibrado. Interfaz en español e inglés.\n\n"
                     "## Pipeline\n\n"
                     "- Datos: 21.613 ventas reales de 2014-2015 (King County House Sales, CC0); "
                     "se quitan las ventas repetidas de la misma casa y las filas con valores "
                     "imposibles.\n"
-                    "- Feature engineering: ratio dormitorios/baños y one-hot de zipcode y "
-                    "estado en un ColumnTransformer serializado.\n"
-                    "- Selección de modelo con validación cruzada de 5 folds frente a un "
-                    "baseline, regresión lineal y Random Forest; gana un Gradient Boosting "
-                    "sobre log(precio), entrenado con semilla fija y registrado en MLflow.\n"
+                    "- Selección de modelo y de variables con validación cruzada de 5 folds: "
+                    "gana un Gradient Boosting sobre log(precio) con coordenadas en lugar del "
+                    "zipcode, entrenado con semilla fija y registrado en MLflow.\n"
                     "- API FastAPI con validación Pydantic, endpoint /model-info y métricas "
-                    "Prometheus; Streamlit la consume por la red interna de Docker."
+                    "Prometheus; rechaza ubicaciones a más de 0,5 km de cualquier venta "
+                    "(lagos, fuera del condado). Streamlit la consume por la red interna de "
+                    "Docker."
                 ),
                 problem=(
                     "El proyecto original usaba 85 casas de ejemplo y un modelo con fuga de "
@@ -547,15 +548,17 @@ class Command(BaseCommand):
                     "confianza, un rango y una latencia escritos a mano."
                 ),
                 solution=(
-                    "Lo rehice con 21.418 ventas reales, eliminé la fuga, elegí el modelo con "
-                    "validación cruzada (la configuración original rendía peor que una "
-                    "regresión lineal) y reemplacé cada dato inventado por uno medido: "
-                    "intervalo empírico del 90% calculado en test, latencia real y métricas "
-                    "servidas por la API. El entrenamiento corre en una etapa del Dockerfile "
-                    "multi-stage con semilla fija, así que cada build produce el mismo modelo."
+                    "Lo rehice con 21.418 ventas reales, eliminé la fuga y elegí modelo y "
+                    "variables midiendo cada cambio con validación cruzada: la configuración "
+                    "original rendía peor que una regresión lineal, y pasar del zipcode a "
+                    "coordenadas en un mapa junto con la calidad de construcción subió el R² de "
+                    "0,80 a 0,90. Cada dato inventado de la interfaz se sustituyó por uno "
+                    "medido (intervalo empírico del 90%, latencia real, métricas servidas por "
+                    "la API), y el entrenamiento corre en el Dockerfile multi-stage con "
+                    "semilla fija, así que cada build produce el mismo modelo."
                 ),
                 outcome=(
-                    "R² 0,77, MAE ≈ 92.600 $ y error típico del 15% en test (frente al 42% "
+                    "R² 0,89, MAE ≈ 67.000 $ y error típico del 12% en test (frente al 42% "
                     "del baseline), desplegado con Docker Compose detrás de Nginx; la API no "
                     "se expone a Internet, solo la interfaz."
                 ),

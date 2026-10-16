@@ -511,15 +511,15 @@ export const fallbackProjects: Project[] = [
     slug: "house-price-predictor-mlops",
     title: "House Price Predictor: pipeline MLOps de punta a punta",
     summary:
-      "Estimación del precio de venta de una casa en King County (Seattle) con un Gradient Boosting entrenado sobre 21.000 ventas reales, servido por FastAPI y una interfaz Streamlit.",
+      "Estimación del precio de venta de una casa en King County (Seattle) con un Gradient Boosting entrenado sobre 21.000 ventas reales, servido por FastAPI y una interfaz Streamlit bilingüe con mapa.",
     description:
-      "Proyecto del MLOps Bootcamp de School of Devops que llevé hasta producción y rehice con datos reales: introduces superficie, dormitorios, baños, zipcode, año y estado de una casa de King County (Washington) y obtienes un precio estimado con un rango calibrado.",
+      "Proyecto del MLOps Bootcamp de School of Devops que llevé hasta producción y rehice con datos reales: colocas la casa en un mapa de King County (Washington), indicas superficie, terreno, dormitorios, baños, año, estado, calidad de construcción, vista y frente al agua, y obtienes un precio estimado con un rango calibrado. Interfaz en español e inglés.",
     problem:
       "El proyecto original usaba 85 casas de ejemplo y un modelo con fuga de datos (price_per_sqft, derivado del propio precio) que mostraba un R² de 0,995 inservible en inferencia; la interfaz además enseñaba una confianza, un rango y una latencia escritos a mano.",
     solution:
-      "Lo rehice con 21.418 ventas reales, eliminé la fuga, elegí el modelo con validación cruzada (la configuración original rendía peor que una regresión lineal) y reemplacé cada dato inventado por uno medido: intervalo empírico del 90% calculado en test, latencia real y métricas servidas por la API. El entrenamiento corre en una etapa del Dockerfile multi-stage con semilla fija, así que cada build produce el mismo modelo.",
+      "Lo rehice con 21.418 ventas reales, eliminé la fuga y elegí modelo y variables midiendo cada cambio con validación cruzada: la configuración original rendía peor que una regresión lineal, y pasar del zipcode a coordenadas en un mapa junto con la calidad de construcción subió el R² de 0,80 a 0,90. Cada dato inventado de la interfaz se sustituyó por uno medido (intervalo empírico del 90%, latencia real, métricas servidas por la API), y el entrenamiento corre en el Dockerfile multi-stage con semilla fija, así que cada build produce el mismo modelo.",
     outcome:
-      "R² 0,77, MAE ≈ 92.600 $ y error típico del 15% en test (frente al 42% del baseline), desplegado con Docker Compose detrás de Nginx; la API no se expone a Internet, solo la interfaz.",
+      "R² 0,89, MAE ≈ 67.000 $ y error típico del 12% en test (frente al 42% del baseline), desplegado con Docker Compose detrás de Nginx; la API no se expone a Internet, solo la interfaz.",
     stack: ["Python", "scikit-learn", "MLflow", "FastAPI", "Streamlit", "Prometheus", "Docker", "Kubernetes"],
     image_url: null,
     architecture_diagram_url: null,
