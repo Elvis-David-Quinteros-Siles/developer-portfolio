@@ -511,15 +511,15 @@ export const fallbackProjects: Project[] = [
     slug: "house-price-predictor-mlops",
     title: "House Price Predictor: pipeline MLOps de punta a punta",
     summary:
-      "Predicción del precio de una vivienda con un modelo Gradient Boosting servido por FastAPI y una interfaz Streamlit, entrenado de forma reproducible en el build de Docker.",
+      "Estimación del precio de venta de una casa en King County (Seattle) con un Gradient Boosting entrenado sobre 21.000 ventas reales, servido por FastAPI y una interfaz Streamlit.",
     description:
-      "Proyecto del MLOps Bootcamp de School of Devops que llevé hasta producción: introduces superficie, dormitorios, baños, ubicación, año y estado de la casa y obtienes un precio estimado con su rango.",
+      "Proyecto del MLOps Bootcamp de School of Devops que llevé hasta producción y rehice con datos reales: introduces superficie, dormitorios, baños, zipcode, año y estado de una casa de King County (Washington) y obtienes un precio estimado con un rango calibrado.",
     problem:
-      "El modelo original se entrenaba con price_per_sqft, una variable derivada del propio precio: daba un R² de 0,995 en validación pero en inferencia ese dato no existe y las predicciones eran inservibles.",
+      "El proyecto original usaba 85 casas de ejemplo y un modelo con fuga de datos (price_per_sqft, derivado del propio precio) que mostraba un R² de 0,995 inservible en inferencia; la interfaz además enseñaba una confianza, un rango y una latencia escritos a mano.",
     solution:
-      "Eliminé la fuga de datos del preprocesador, alineé las categorías de la interfaz con las del dataset y moví el entrenamiento a una etapa del Dockerfile multi-stage: la imagen final solo contiene la API y los artefactos .pkl, sin MLflow ni datos de entrenamiento.",
+      "Lo rehice con 21.418 ventas reales, eliminé la fuga, elegí el modelo con validación cruzada (la configuración original rendía peor que una regresión lineal) y reemplacé cada dato inventado por uno medido: intervalo empírico del 90% calculado en test, latencia real y métricas servidas por la API. El entrenamiento corre en una etapa del Dockerfile multi-stage con semilla fija, así que cada build produce el mismo modelo.",
     outcome:
-      "Modelo honesto con R² 0,97 y MAE ≈ 17.000 $ en test, desplegado con Docker Compose detrás de Nginx; la API no se expone a Internet, solo la interfaz.",
+      "R² 0,77, MAE ≈ 92.600 $ y error típico del 15% en test (frente al 42% del baseline), desplegado con Docker Compose detrás de Nginx; la API no se expone a Internet, solo la interfaz.",
     stack: ["Python", "scikit-learn", "MLflow", "FastAPI", "Streamlit", "Prometheus", "Docker", "Kubernetes"],
     image_url: null,
     architecture_diagram_url: null,
