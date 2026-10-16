@@ -523,7 +523,7 @@ export const fallbackProjects: Project[] = [
     stack: ["Python", "scikit-learn", "MLflow", "FastAPI", "Streamlit", "Prometheus", "Docker", "Kubernetes"],
     image_url: null,
     architecture_diagram_url: null,
-    github_url: "https://github.com/10ElvisDqs/house-price-predictor",
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/house-price-predictor",
     demo_url: "https://house.edqs.online",
     video_url: null,
     featured: false,
