@@ -1,6 +1,7 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import { Link } from "react-router";
 
+import { GITHUB_PROJECTS_URL } from "@/content/links";
 import { useProfile } from "@/hooks/usePortfolioData";
 
 const APP_NAME = import.meta.env.VITE_APP_NAME ?? "Portfolio";
@@ -50,6 +51,18 @@ export function Footer() {
                 </a>
               </li>
             )}
+            <li>
+              <a
+                href={GITHUB_PROJECTS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub (proyectos)"
+                title="GitHub (proyectos)"
+                className="text-muted transition-colors hover:text-accent"
+              >
+                <Github className="size-5" aria-hidden="true" />
+              </a>
+            </li>
             {profile.linkedin_url && (
               <li>
                 <a

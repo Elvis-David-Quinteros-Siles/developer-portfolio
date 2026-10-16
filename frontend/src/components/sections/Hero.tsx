@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 
 import { Terminal } from "@/components/sections/Terminal";
 import { Button } from "@/components/ui/button";
+import { GITHUB_PROJECTS_URL } from "@/content/links";
 import { useProfile } from "@/hooks/usePortfolioData";
 import { initials } from "@/lib/utils";
 
@@ -127,6 +128,12 @@ export function Hero() {
                 </a>
               </Button>
             )}
+            <Button asChild variant="outline" size="lg">
+              <a href={GITHUB_PROJECTS_URL} target="_blank" rel="noopener noreferrer">
+                <Github aria-hidden="true" />
+                GitHub · Proyectos
+              </a>
+            </Button>
             {profile.linkedin_url && (
               <Button asChild variant="outline" size="lg">
                 <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer">
