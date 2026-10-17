@@ -1,5 +1,4 @@
 import { ArrowUpRight, Star } from "lucide-react";
-import { Link } from "react-router";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { ProjectCover } from "@/components/ProjectCover";
@@ -34,8 +33,8 @@ export function Projects() {
           {sorted.map((project, i) => (
             <Reveal key={project.id} delay={(i % 2) * 0.08}>
               <Parallax speed={i % 2 === 0 ? 0.06 : -0.06} className="h-full">
-                <Link
-                  to={`/projects/${project.slug}`}
+                <a
+                  href={`/projects/${project.slug}`}
                   className="group block h-full rounded-xl2 focus-visible:outline-2"
                   aria-label={`Ver detalle del proyecto ${project.title}`}
                 >
@@ -73,7 +72,7 @@ export function Projects() {
                       </div>
                     </CardContent>
                   </Card>
-                </Link>
+                </a>
               </Parallax>
             </Reveal>
           ))}

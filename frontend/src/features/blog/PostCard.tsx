@@ -1,5 +1,4 @@
 import { Clock } from "lucide-react";
-import { Link } from "react-router";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,8 +7,8 @@ import type { PostSummary } from "@/types/api";
 
 export function PostCard({ post }: { post: PostSummary }) {
   return (
-    <Link
-      to={`/blog/${post.slug}`}
+    <a
+      href={`/blog/${post.slug}`}
       className="group block h-full rounded-xl2"
       aria-label={`Leer el artículo ${post.title}`}
     >
@@ -52,6 +51,6 @@ export function PostCard({ post }: { post: PostSummary }) {
           </p>
         </CardContent>
       </Card>
-    </Link>
+    </a>
   );
 }

@@ -1,0 +1,14 @@
+---
+import BlogIsland from "@/islands/BlogIsland";
+import Base from "@/layouts/Base.astro";
+import { loadBlog, loadLayoutSeed } from "@/lib/server-data";
+
+const [initial, seed] = await Promise.all([loadBlog(), loadLayoutSeed()]);
+---
+
+<Base
+  title="Blog"
+  description="Notas de ingeniería: arquitectura, backend y operaciones. Escritas desde producción, no desde la teoría."
+>
+  <BlogIsland client:load pathname={Astro.url.pathname} seed={seed} initial={initial} />
+</Base>

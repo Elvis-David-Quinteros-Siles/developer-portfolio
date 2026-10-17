@@ -8,7 +8,6 @@ import {
   fallbackProfile,
   fallbackProjects,
   fallbackSkillCategories,
-  findFallbackProject,
 } from "@/content/fallback";
 import { api } from "@/lib/api";
 import type {
@@ -56,20 +55,6 @@ export function useProjects(featured?: boolean) {
     () => api.projects(featured),
     fallback,
   );
-}
-
-export function useProject(slug: string) {
-  return useQuery<Project | undefined>({
-    queryKey: ["project", slug],
-    queryFn: async () => {
-      try {
-        return await api.project(slug);
-      } catch {
-        return findFallbackProject(slug);
-      }
-    },
-    placeholderData: findFallbackProject(slug),
-  });
 }
 
 export function useSkillCategories() {

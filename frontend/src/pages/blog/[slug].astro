@@ -1,0 +1,33 @@
+---
+import BlogPostIsland from "@/islands/BlogPostIsland";
+import Base from "@/layouts/Base.astro";
+import { loadLayoutSeed, loadPost } from "@/lib/server-data";
+
+const slug = Astro.params.slug ?? "";
+const [post, seed] = await Promise.all([loadPost(slug), loadLayoutSeed()]);
+if (!post) Astro.response.status = 404;
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const article = post && {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.excerpt,
+  datePublished: post.publishedAt,
+  keywords: post.tags.join(", "),
+  url: new URL(Astro.url.pathname, site).href,
+  ...(post.coverUrl ? { image: new URL(post.coverUrl, site).href } : {}),
+  author: { "@type": "Person", name: "Elvis Quinteros", url: new URL("/", site).href },
+};
+---
+
+<Base
+  title={post?.title ?? "Artículo no encontrado"}
+  description={post?.excerpt}
+  image={post?.coverUrl ?? undefined}
+  type={post ? "article" : "website"}
+  noindex={!post}
+  jsonLd={article || undefined}
+>
+  <BlogPostIsland client:load pathname={Astro.url.pathname} seed={seed} slug={slug} post={post} />
+</Base>

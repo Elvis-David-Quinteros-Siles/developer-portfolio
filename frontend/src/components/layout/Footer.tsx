@@ -1,5 +1,4 @@
 import { Github, Linkedin, Mail } from "lucide-react";
-import { Link } from "react-router";
 
 import { GITHUB_PROJECTS_URL } from "@/content/links";
 import { useProfile } from "@/hooks/usePortfolioData";
@@ -34,9 +33,9 @@ export function Footer() {
         <nav aria-label="Enlaces del pie">
           <ul className="flex items-center gap-4">
             <li>
-              <Link to="/blog" className="text-sm text-muted transition-colors hover:text-accent">
+              <a href="/blog" className="text-sm text-muted transition-colors hover:text-accent">
                 Blog
-              </Link>
+              </a>
             </li>
             {profile.github_url && (
               <li>

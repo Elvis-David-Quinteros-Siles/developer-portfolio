@@ -1,0 +1,11 @@
+---
+import NotFoundIsland from "@/islands/NotFoundIsland";
+import Base from "@/layouts/Base.astro";
+import { loadLayoutSeed } from "@/lib/server-data";
+
+const seed = await loadLayoutSeed();
+---
+
+<Base title="404" noindex>
+  <NotFoundIsland client:load pathname={Astro.url.pathname} seed={seed} />
+</Base>

@@ -1,44 +1,15 @@
-import { useQuery } from "@apollo/client";
 import { ArrowLeft, Clock } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import { Link, useParams } from "react-router";
 import remarkGfm from "remark-gfm";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { findFallbackPost } from "@/content/fallback";
-import { POST_QUERY } from "@/features/blog/queries";
-import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { formatDate } from "@/lib/utils";
 import type { Post } from "@/types/api";
 
-interface PostData {
-  post: Post | null;
-}
-
-export default function BlogPost() {
-  const { slug = "" } = useParams();
-  const { data, loading, error } = useQuery<PostData, { slug: string }>(POST_QUERY, {
-    variables: { slug },
-  });
-
-  const post: Post | undefined =
-    data?.post ?? (error || (!loading && !data?.post) ? findFallbackPost(slug) : undefined);
-
-  useDocumentTitle(post?.title ?? "Blog");
-
-  if (loading && !post) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 pb-24 pt-32 sm:px-6" aria-busy="true">
-        <Skeleton className="h-8 w-3/4" />
-        <Skeleton className="mt-4 h-4 w-1/3" />
-        <Skeleton className="mt-10 h-96 w-full" />
-      </div>
-    );
-  }
-
+/** El servidor resuelve el artículo (API o fallback); undefined → 404. */
+export default function BlogPost({ slug, post }: { slug: string; post?: Post }) {
   if (!post) {
     return (
       <div className="mx-auto max-w-3xl px-4 pb-24 pt-40 text-center sm:px-6">
@@ -46,10 +17,10 @@ export default function BlogPost() {
         <h1 className="mt-2 text-3xl font-bold text-ink">Artículo no encontrado</h1>
         <p className="mt-3 text-muted">El artículo «{slug}» no existe o fue despublicado.</p>
         <Button asChild variant="outline" className="mt-8">
-          <Link to="/blog">
+          <a href="/blog">
             <ArrowLeft aria-hidden="true" />
             Volver al blog
-          </Link>
+          </a>
         </Button>
       </div>
     );
@@ -58,13 +29,13 @@ export default function BlogPost() {
   return (
     <article className="mx-auto max-w-3xl px-4 pb-24 pt-28 sm:px-6">
       <Reveal>
-        <Link
-          to="/blog"
+        <a
+          href="/blog"
           className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Blog
-        </Link>
+        </a>
 
         <header className="mt-6">
           <div className="flex flex-wrap gap-1.5">

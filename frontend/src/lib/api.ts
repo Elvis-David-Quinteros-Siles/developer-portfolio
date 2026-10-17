@@ -13,10 +13,11 @@ import type {
 } from "@/types/api";
 
 /**
- * Capa de acceso REST. SIEMPRE rutas relativas: nginx (edge) enruta
- * /api/ → gateway → go-api. Ver docs/CONTRACTS.md §2-3.
+ * Capa de acceso REST. En el navegador, SIEMPRE rutas relativas: nginx (edge)
+ * enruta /api/ → gateway → go-api. Ver docs/CONTRACTS.md §2-3. El servidor de
+ * Astro crea su propia instancia contra el gateway interno (lib/server-data.ts).
  */
-const API_BASE = "/api/v1";
+const BROWSER_API_BASE = "/api/v1";
 const DEFAULT_TIMEOUT_MS = 8000;
 
 export class ApiError extends Error {
@@ -31,12 +32,12 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(base: string, path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
 
   try {
-    const res = await fetch(`${API_BASE}${path}`, {
+    const res = await fetch(`${base}${path}`, {
       headers: { Accept: "application/json", ...init?.headers },
       signal: controller.signal,
       ...init,
@@ -59,20 +60,24 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 }
 
-export const api = {
-  profile: () => request<Profile>("/profile"),
-  projects: (featured?: boolean) =>
-    request<Project[]>(`/projects${featured ? "?featured=true" : ""}`),
-  project: (slug: string) => request<Project>(`/projects/${encodeURIComponent(slug)}`),
-  skills: () => request<SkillCategory[]>("/skills"),
-  experience: () => request<Experience[]>("/experience"),
-  architecture: () => request<ArchitectureTopic[]>("/architecture"),
-  certifications: () => request<Certification[]>("/certifications"),
-  education: () => request<Education[]>("/education"),
-  contact: (input: ContactInput) =>
-    request<ContactAccepted>("/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(input),
-    }),
-};
+export function createApi(base: string) {
+  return {
+    profile: () => request<Profile>(base, "/profile"),
+    projects: (featured?: boolean) =>
+      request<Project[]>(base, `/projects${featured ? "?featured=true" : ""}`),
+    project: (slug: string) => request<Project>(base, `/projects/${encodeURIComponent(slug)}`),
+    skills: () => request<SkillCategory[]>(base, "/skills"),
+    experience: () => request<Experience[]>(base, "/experience"),
+    architecture: () => request<ArchitectureTopic[]>(base, "/architecture"),
+    certifications: () => request<Certification[]>(base, "/certifications"),
+    education: () => request<Education[]>(base, "/education"),
+    contact: (input: ContactInput) =>
+      request<ContactAccepted>(base, "/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      }),
+  };
+}
+
+export const api = createApi(BROWSER_API_BASE);

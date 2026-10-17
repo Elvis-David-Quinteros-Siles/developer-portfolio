@@ -10,7 +10,6 @@ import {
   Truck,
   Warehouse,
 } from "lucide-react";
-import { Link } from "react-router";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { ParallaxGlow } from "@/components/motion/Parallax";
@@ -106,10 +105,10 @@ export function StockNova() {
                   </a>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link to="/#contact">
+                  <a href="/#contact">
                     <Mail aria-hidden="true" />
                     Contactar
-                  </Link>
+                  </a>
                 </Button>
               </div>
             </Card>

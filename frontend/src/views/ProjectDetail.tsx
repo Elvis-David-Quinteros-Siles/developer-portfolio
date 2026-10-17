@@ -8,7 +8,6 @@ import {
   Trophy,
   type LucideIcon,
 } from "lucide-react";
-import { Link, useParams } from "react-router";
 
 import { ProjectCover } from "@/components/ProjectCover";
 import { Reveal } from "@/components/motion/Reveal";
@@ -16,9 +15,7 @@ import { SystemDiagram } from "@/components/sections/SystemDiagram";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useDocumentTitle } from "@/hooks/useDocumentTitle";
-import { useProject } from "@/hooks/usePortfolioData";
+import type { Project } from "@/types/api";
 
 function StoryCard({
   icon: Icon,
@@ -54,20 +51,8 @@ function StoryCard({
   );
 }
 
-export default function ProjectDetail() {
-  const { slug = "" } = useParams();
-  const { data: project, isLoading } = useProject(slug);
-  useDocumentTitle(project?.title ?? "Proyecto");
-
-  if (isLoading && !project) {
-    return (
-      <div className="mx-auto max-w-5xl px-4 pb-24 pt-32 sm:px-6" aria-busy="true">
-        <Skeleton className="h-8 w-2/3" />
-        <Skeleton className="mt-6 h-72 w-full" />
-      </div>
-    );
-  }
-
+/** El servidor resuelve el proyecto (API o fallback); undefined → 404. */
+export default function ProjectDetail({ slug, project }: { slug: string; project?: Project }) {
   if (!project) {
     return (
       <div className="mx-auto max-w-5xl px-4 pb-24 pt-40 text-center sm:px-6">
@@ -75,10 +60,10 @@ export default function ProjectDetail() {
         <h1 className="mt-2 text-3xl font-bold text-ink">Proyecto no encontrado</h1>
         <p className="mt-3 text-muted">El proyecto «{slug}» no existe o fue retirado.</p>
         <Button asChild variant="outline" className="mt-8">
-          <Link to="/#projects">
+          <a href="/#projects">
             <ArrowLeft aria-hidden="true" />
             Volver a proyectos
-          </Link>
+          </a>
         </Button>
       </div>
     );
@@ -90,13 +75,13 @@ export default function ProjectDetail() {
   return (
     <article className="mx-auto max-w-5xl px-4 pb-24 pt-28 sm:px-6">
       <Reveal>
-        <Link
-          to="/#projects"
+        <a
+          href="/#projects"
           className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Proyectos
-        </Link>
+        </a>
 
         <header className="mt-6">
           <div className="flex flex-wrap items-center gap-3">

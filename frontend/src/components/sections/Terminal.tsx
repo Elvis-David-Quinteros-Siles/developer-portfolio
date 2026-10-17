@@ -1,6 +1,5 @@
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { useNavigate } from "react-router";
 
 import { useProfile, useProjects, useSkillCategories } from "@/hooks/usePortfolioData";
 
@@ -49,7 +48,6 @@ function levelBar(level: number): string {
  */
 export function Terminal() {
   const reduced = useReducedMotion();
-  const navigate = useNavigate();
   const { data: profile } = useProfile();
   const { data: projects } = useProjects();
   const { data: skillCategories } = useSkillCategories();
@@ -176,7 +174,7 @@ export function Terminal() {
         } else if (projects.some((p) => p.slug === slug)) {
           output.push({ kind: "ok", text: `abriendo /projects/${slug} …` });
           setEntries((prev) => [...prev, ...output]);
-          void navigate(`/projects/${slug}`);
+          window.location.assign(`/projects/${slug}`);
           return;
         } else {
           output.push({ kind: "err", text: `proyecto no encontrado: ${slug} — prueba 'projects'` });

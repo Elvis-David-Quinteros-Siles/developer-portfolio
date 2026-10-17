@@ -1,6 +1,3 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router";
-
 import { About } from "@/components/sections/About";
 import { AnimeRecommender } from "@/components/sections/AnimeRecommender";
 import { BlogPlatform } from "@/components/sections/BlogPlatform";
@@ -15,23 +12,8 @@ import { Projects } from "@/components/sections/Projects";
 import { Showcase } from "@/components/sections/Showcase";
 import { Skills } from "@/components/sections/Skills";
 import { StockNova } from "@/components/sections/StockNova";
-import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 export default function Home() {
-  useDocumentTitle();
-  const { hash } = useLocation();
-
-  // Al llegar con /#seccion (desde otra ruta), desplaza hasta el ancla
-  useEffect(() => {
-    if (!hash) {
-      return;
-    }
-    const el = document.getElementById(hash.slice(1));
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, [hash]);
-
   return (
     <>
       <Hero />

@@ -37,10 +37,14 @@ services:
       context: ./frontend
       args:
         VITE_APP_NAME: ${VITE_APP_NAME:-Portfolio}
+        SITE_URL: ${SITE_URL:-https://edqs.online}
     restart: unless-stopped
+    environment:
+      # SSR: el servidor de Astro pide los datos al gateway por la red edge
+      API_INTERNAL_URL: http://gateway:8080
     networks: [edge]
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/robots.txt"]
       interval: 15s
       timeout: 3s
       retries: 3

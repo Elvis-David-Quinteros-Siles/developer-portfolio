@@ -8,7 +8,6 @@ import {
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
-import { Link } from "react-router";
 
 import { Badge } from "@/components/ui/badge";
 import { cn, initials } from "@/lib/utils";
@@ -16,7 +15,7 @@ import { cn, initials } from "@/lib/utils";
 /**
  * Port de `hero-parallax` (Aceternity UI) adaptado al stack del proyecto:
  * - framer-motion en lugar de `motion/react` (misma API, ya instalada).
- * - react-router `Link` para rutas internas; `<a>` para externas.
+ * - `<a>` para rutas internas y externas (navegación MPA de Astro).
  * - Sin `next/image`: las tarjetas pueden llevar `thumbnail` o pintar un
  *   tile generado con los tokens del sistema (gradiente + iniciales).
  * - `prefers-reduced-motion`: sin scroll-jacking; se renderiza una grilla
@@ -206,20 +205,15 @@ function ParallaxCard({
   const linkClass =
     "group/card relative block size-full overflow-hidden rounded-xl2 border border-line bg-surface shadow-[0_1px_0_0_rgb(255_255_255/0.04)_inset] transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_24px_60px_-24px_rgb(34_211_238/0.35)] focus-visible:outline-2 focus-visible:outline-offset-4";
 
-  const link = external ? (
+  const link = (
     <a
       href={item.href}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       aria-label={label}
       className={linkClass}
     >
       {surface}
     </a>
-  ) : (
-    <Link to={item.href} aria-label={label} className={linkClass}>
-      {surface}
-    </Link>
   );
 
   if (!translate) {

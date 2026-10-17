@@ -1,4 +1,3 @@
-import { useQuery } from "@apollo/client";
 import { useMemo, useState } from "react";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
@@ -7,63 +6,66 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fallbackPosts } from "@/content/fallback";
 import { PostCard } from "@/features/blog/PostCard";
-import { POSTS_QUERY } from "@/features/blog/queries";
-import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { fetchPosts } from "@/features/blog/graphql";
+import type { BlogInitial } from "@/lib/server-data";
 import { cn } from "@/lib/utils";
-import type { PostConnection, PostSummary } from "@/types/api";
 
 const PAGE_SIZE = 9;
+/** Ruta relativa: nginx → gateway → graphql-api. */
+const GRAPHQL_ENDPOINT = "/graphql";
 
-interface PostsData {
-  posts: PostConnection;
-}
-
-interface PostsVars {
-  first: number;
-  after: string | null;
-  tag: string | null;
-}
-
-export default function Blog() {
-  useDocumentTitle("Blog");
+/**
+ * La primera página llega renderizada desde el servidor (initial); filtrar por
+ * tag y «cargar más» piden el resto al GraphQL desde el navegador.
+ */
+export default function Blog({ initial }: { initial: BlogInitial }) {
   const [tag, setTag] = useState<string | null>(null);
+  const [page, setPage] = useState(initial);
+  const [loading, setLoading] = useState(false);
 
-  const { data, loading, error, fetchMore } = useQuery<PostsData, PostsVars>(POSTS_QUERY, {
-    variables: { first: PAGE_SIZE, after: null, tag },
-  });
+  const { posts, hasNextPage, endCursor } = page;
 
-  const live = data?.posts;
-  const usingFallback = !live && Boolean(error);
+  // Los tags salen del listado completo inicial: filtrar no debe esconder los demás
+  const allTags = useMemo(
+    () => [...new Set(initial.posts.flatMap((p) => p.tags))].sort(),
+    [initial.posts],
+  );
 
-  const posts: PostSummary[] = useMemo(() => {
-    if (live) return live.edges.map((edge) => edge.node);
-    if (usingFallback) {
-      return tag ? fallbackPosts.filter((p) => p.tags.includes(tag)) : fallbackPosts;
+  const load = async (nextTag: string | null, after: string | null) => {
+    setLoading(true);
+    try {
+      const conn = await fetchPosts(GRAPHQL_ENDPOINT, { first: PAGE_SIZE, after, tag: nextTag });
+      const nodes = conn.edges.map((e) => e.node);
+      setPage((prev) => ({
+        posts: after ? [...prev.posts, ...nodes] : nodes,
+        hasNextPage: conn.pageInfo.hasNextPage,
+        endCursor: conn.pageInfo.endCursor,
+        usingFallback: false,
+      }));
+    } catch {
+      const source = initial.usingFallback ? initial.posts : fallbackPosts;
+      setPage({
+        posts: nextTag ? source.filter((p) => p.tags.includes(nextTag)) : source,
+        hasNextPage: false,
+        endCursor: null,
+        usingFallback: true,
+      });
+    } finally {
+      setLoading(false);
     }
-    return [];
-  }, [live, usingFallback, tag]);
+  };
 
-  const allTags = useMemo(() => {
-    const source = live ? live.edges.map((e) => e.node) : fallbackPosts;
-    return [...new Set(source.flatMap((p) => p.tags))].sort();
-  }, [live]);
-
-  const hasNextPage = live?.pageInfo.hasNextPage ?? false;
+  const selectTag = (next: string | null) => {
+    setTag(next);
+    if (next === null) {
+      setPage(initial);
+      return;
+    }
+    void load(next, null);
+  };
 
   const loadMore = () => {
-    if (!live?.pageInfo.endCursor) return;
-    void fetchMore({
-      variables: { after: live.pageInfo.endCursor },
-      updateQuery: (prev, { fetchMoreResult }) => {
-        if (!fetchMoreResult) return prev;
-        return {
-          posts: {
-            ...fetchMoreResult.posts,
-            edges: [...prev.posts.edges, ...fetchMoreResult.posts.edges],
-          },
-        };
-      },
-    });
+    if (endCursor) void load(tag, endCursor);
   };
 
   return (
@@ -77,7 +79,7 @@ export default function Blog() {
       <Reveal className="mb-10 flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => setTag(null)}
+          onClick={() => selectTag(null)}
           aria-pressed={tag === null}
           className={cn(
             "rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors",
@@ -92,7 +94,7 @@ export default function Blog() {
           <button
             key={t}
             type="button"
-            onClick={() => setTag(t === tag ? null : t)}
+            onClick={() => selectTag(t === tag ? null : t)}
             aria-pressed={tag === t}
             className={cn(
               "rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors",

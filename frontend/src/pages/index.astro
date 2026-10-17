@@ -1,0 +1,35 @@
+---
+import HomeIsland from "@/islands/HomeIsland";
+import Base from "@/layouts/Base.astro";
+import { loadHomeSeed } from "@/lib/server-data";
+
+const seed = await loadHomeSeed();
+const site = Astro.site ?? new URL(Astro.url.origin);
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Elvis Quinteros",
+  jobTitle: "Backend Engineer · Software Architect · DevOps",
+  url: new URL("/", site).href,
+  sameAs: [
+    "https://github.com/10ElvisDqs",
+    "https://github.com/Elvis-David-Quinteros-Siles",
+    "https://www.linkedin.com/in/elvis-david-quinteros-siles-2939a6225",
+  ],
+  knowsAbout: [
+    "Backend Engineering",
+    "Software Architecture",
+    "DevOps",
+    "Go",
+    "Python",
+    "Kubernetes",
+    "Docker",
+    "PostgreSQL",
+  ],
+};
+---
+
+<Base jsonLd={person}>
+  <HomeIsland client:load pathname={Astro.url.pathname} seed={seed} />
+</Base>

@@ -1,7 +1,7 @@
-# SPA React servida por nginx-unprivileged (uid 101, escucha en 8080).
-# No necesita configuración en runtime: el bundle llama rutas relativas
-# (/api, /graphql, /media) y es el nginx externo quien las enruta al gateway.
-# Lo único configurable (VITE_APP_NAME) es build-arg, no variable de entorno.
+# Servidor SSR de Astro (Node standalone, uid 1000, escucha en 8080). Pide los
+# datos al gateway por el Service interno (API_INTERNAL_URL) y renderiza el
+# HTML completo; el navegador sigue llamando rutas relativas (/api, /graphql,
+# /media) que enruta el nginx externo. SITE_URL y VITE_APP_NAME son build-args.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -21,23 +21,26 @@ spec:
         app.kubernetes.io/part-of: portfolio
     spec:
       securityContext:
-        # UID 101 = usuario nginx de nginxinc/nginx-unprivileged. Se declara
+        # UID 1000 = usuario node de la imagen oficial node:22-alpine. Se declara
         # explícitamente porque `runAsNonRoot` solo puede verificarse si el UID
         # es numérico: si la imagen declarase el USER por nombre, el kubelet
         # rechazaría el contenedor con "non-numeric user".
         runAsNonRoot: true
-        runAsUser: 101
-        runAsGroup: 101
+        runAsUser: 1000
+        runAsGroup: 1000
       containers:
         - name: frontend
           image: ghcr.io/elvis-david-quinteros-siles/developer-portfolio-frontend:latest
           imagePullPolicy: IfNotPresent
+          env:
+            - name: API_INTERNAL_URL
+              value: http://gateway:8080
           ports:
             - name: http
               containerPort: 8080
           readinessProbe:
             httpGet:
-              path: /
+              path: /robots.txt
               port: http
             initialDelaySeconds: 3
             periodSeconds: 10
@@ -45,7 +48,7 @@ spec:
             failureThreshold: 3
           livenessProbe:
             httpGet:
-              path: /
+              path: /robots.txt
               port: http
             initialDelaySeconds: 10
             periodSeconds: 20
@@ -53,11 +56,11 @@ spec:
             failureThreshold: 3
           resources:
             requests:
-              cpu: 10m
-              memory: 32Mi
+              cpu: 20m
+              memory: 96Mi
             limits:
-              cpu: 200m
-              memory: 128Mi
+              cpu: 500m
+              memory: 256Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

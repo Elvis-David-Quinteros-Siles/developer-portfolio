@@ -21,7 +21,7 @@ Cliente → Nginx → API Gateway (Go) → Go REST API (Gin) → Django + Strawb
 | Servicio        | Tecnología                              | Rol                                            |
 |-----------------|-----------------------------------------|------------------------------------------------|
 | `nginx`         | Nginx 1.27                              | Edge: proxy, compresión, seguridad, HTTP/2     |
-| `frontend`      | React 19 · TS · Vite · Tailwind · shadcn| SPA premium dark, SEO, animaciones             |
+| `frontend`      | Astro SSR · React 19 · TS · Tailwind    | HTML renderizado en servidor, SEO, animaciones |
 | `gateway`       | Go (stdlib)                             | Rate limiting (Redis), JWT, request-id, CORS   |
 | `go-api`        | Go · Gin · Clean Architecture           | REST read-side + contacto, OpenAPI/Swagger     |
 | `graphql-api`   | Django 5 · Strawberry · DataLoaders     | GraphQL, dueño del esquema, admin, media       |

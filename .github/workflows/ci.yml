@@ -76,7 +76,8 @@ jobs:
         run: |
           set -euo pipefail
           # Catálogo de servicios: contexto de build y build-args descubiertos
-          # en los Dockerfiles. Solo el frontend declara ARG (VITE_APP_NAME);
+          # en los Dockerfiles. Solo el frontend declara ARG (VITE_APP_NAME; SITE_URL
+          # usa su default, https://edqs.online);
           # los demás no aceptan ninguno.
           # celery-worker no aparece: comparte imagen con backend-graphql.
           all_services='[

@@ -24,7 +24,7 @@ Solo `nginx` publica un puerto. Resolución por DNS interno de Docker
 ### Nginx (edge)
 | Ruta            | Destino                  |
 |-----------------|--------------------------|
-| `/`             | `frontend:8080` (SPA)    |
+| `/`             | `frontend:8080` (SSR)    |
 | `/api/`         | `gateway:8080`           |
 | `/graphql`      | `gateway:8080`           |
 | `/media/`       | `gateway:8080`           |

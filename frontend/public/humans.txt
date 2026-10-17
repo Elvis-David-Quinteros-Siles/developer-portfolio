@@ -9,10 +9,10 @@
 /* SITE */
   Language: Español
   Standards: HTML5, CSS3, ES2022, WAI-ARIA
-  Frontend: React 19, TypeScript, Vite, TailwindCSS v4, Framer Motion,
-            TanStack Query, Apollo Client, Zustand, React Hook Form, Zod
+  Frontend: Astro (SSR) + islas React 19, TypeScript, TailwindCSS v4,
+            Framer Motion, TanStack Query, Zustand, React Hook Form, Zod
   Backend:  Go (REST), Django (GraphQL), PostgreSQL, Redis, Celery
-  Infra:    Docker multi-stage, nginx-unprivileged, gateway propio,
+  Infra:    Docker multi-stage, Node (adaptador Astro), gateway propio,
             redes segmentadas edge/internal/data
   Fonts:    Inter Variable, JetBrains Mono (self-hosted)
 

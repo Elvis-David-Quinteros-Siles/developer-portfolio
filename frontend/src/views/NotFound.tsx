@@ -1,12 +1,8 @@
 import { ArrowLeft, TerminalSquare } from "lucide-react";
-import { Link, useLocation } from "react-router";
 
 import { Button } from "@/components/ui/button";
-import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
-export default function NotFound() {
-  useDocumentTitle("404");
-  const { pathname } = useLocation();
+export default function NotFound({ pathname }: { pathname: string }) {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center px-4 pb-32 pt-40 sm:px-6">
@@ -45,10 +41,10 @@ export default function NotFound() {
         pista: la terminal de la portada acepta comandos de verdad
       </p>
       <Button asChild className="mt-8">
-        <Link to="/">
+        <a href="/">
           <ArrowLeft aria-hidden="true" />
           Volver al inicio
-        </Link>
+        </a>
       </Button>
     </div>
   );

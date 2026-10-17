@@ -13,7 +13,7 @@ graph TB
     C[Cliente / Navegador]
     subgraph edge [red edge]
         N[Nginx · reverse proxy · TLS · compresión · HTTP/2]
-        F[frontend · React 19 SPA · nginx estático]
+        F[frontend · Astro SSR · islas React 19]
         G[gateway · Go · rate-limit · JWT · request-id]
     end
     subgraph internal [red internal]
@@ -72,6 +72,7 @@ el *write side* del contenido, Go es un *read side* optimizado).
 | 0004 | JWT HS256 con secreto compartido validado en el gateway |
 | 0005 | Rate limiting centralizado en el gateway con Redis |
 | 0006 | Docker Compose como entorno canónico, diseño portable a Kubernetes |
+| 0007 | Frontend con Astro en SSR (islas React) para SEO y contenido sin JS |
 
 ## Clean Architecture (go-api)
 

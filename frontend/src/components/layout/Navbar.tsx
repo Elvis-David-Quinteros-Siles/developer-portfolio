@@ -1,7 +1,6 @@
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { FileDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -21,14 +20,13 @@ const NAV_LINKS = [
   { to: "/#contact", label: "Contacto" },
 ] as const;
 
-export function Navbar() {
+export function Navbar({ pathname }: { pathname: string }) {
   const { mobileMenuOpen, setMobileMenuOpen, toggleMobileMenu } = useUiStore();
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { scrollYProgress } = useScroll();
 
-  const isActive = (to: string) => to === "/blog" && location.pathname.startsWith("/blog");
+  const isActive = (to: string) => to === "/blog" && pathname.startsWith("/blog");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -37,10 +35,13 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Cierra el menú móvil al navegar
+  // Cierra el menú móvil al navegar entre anclas de la misma página (las rutas
+  // nuevas son cargas completas: el menú arranca cerrado)
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname, location.hash, setMobileMenuOpen]);
+    const onHashChange = () => setMobileMenuOpen(false);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [setMobileMenuOpen]);
 
   // Escape cierra el menú móvil y devuelve el foco al botón que lo abrió
   useEffect(() => {
@@ -66,8 +67,8 @@ export function Navbar() {
         aria-label="Navegación principal"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
       >
-        <Link
-          to="/"
+        <a
+          href="/"
           className="group flex items-center gap-2 font-mono text-sm font-semibold tracking-tight"
           aria-label="Elvis Quinteros — inicio"
         >
@@ -83,13 +84,13 @@ export function Navbar() {
           <span className="hidden text-muted transition-colors group-hover:text-ink sm:inline">
             elvis<span className="text-accent">.</span>quinteros
           </span>
-        </Link>
+        </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.to}>
-              <Link
-                to={link.to}
+              <a
+                href={link.to}
                 aria-current={isActive(link.to) ? "page" : undefined}
                 className={cn(
                   "rounded-lg px-3 py-2 text-sm transition-colors hover:text-ink",
@@ -97,7 +98,7 @@ export function Navbar() {
                 )}
               >
                 {link.label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
@@ -144,8 +145,8 @@ export function Navbar() {
             <ul className="space-y-1 px-4 py-4">
               {NAV_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link
-                    to={link.to}
+                  <a
+                    href={link.to}
                     aria-current={isActive(link.to) ? "page" : undefined}
                     className={cn(
                       "block rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-raised hover:text-ink",
@@ -153,7 +154,7 @@ export function Navbar() {
                     )}
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
               <li>
