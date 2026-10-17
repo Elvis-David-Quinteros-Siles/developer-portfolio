@@ -127,11 +127,14 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
         </header>
       </Reveal>
 
-      <Reveal className="mt-10">
-        <div className="group overflow-hidden rounded-xl2 border border-line">
-          <ProjectCover title={project.title} imageUrl={project.image_url} className="rounded-none border-b-0" />
-        </div>
-      </Reveal>
+      {/* Sin imagen real no hay portada: el placeholder de iniciales solo tiene sentido en las tarjetas. */}
+      {project.image_url && (
+        <Reveal className="mt-10">
+          <div className="group overflow-hidden rounded-xl2 border border-line">
+            <ProjectCover title={project.title} imageUrl={project.image_url} className="rounded-none border-b-0" />
+          </div>
+        </Reveal>
+      )}
 
       <Reveal className="mt-12">
         <p className="max-w-3xl leading-relaxed text-muted">{project.description}</p>
@@ -149,27 +152,25 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
         </Reveal>
       </div>
 
-      <Reveal className="mt-14">
-        <h2 className="mb-5 text-xl font-semibold text-ink">Arquitectura</h2>
-        {project.architecture_diagram_url ? (
-          <figure className="overflow-hidden rounded-xl2 border border-line bg-surface/60">
-            <img
-              src={project.architecture_diagram_url}
-              alt={`Diagrama de arquitectura de ${project.title}`}
-              loading="lazy"
-              decoding="async"
-              className="w-full"
-            />
-          </figure>
-        ) : isThisPlatform ? (
-          <SystemDiagram />
-        ) : (
-          <p className="rounded-xl2 border border-dashed border-line p-6 font-mono text-sm text-faint">
-            // diagrama en preparación — el código en GitHub incluye la documentación de
-            arquitectura
-          </p>
-        )}
-      </Reveal>
+      {/* La sección solo aparece cuando hay un diagrama que mostrar. */}
+      {(project.architecture_diagram_url || isThisPlatform) && (
+        <Reveal className="mt-14">
+          <h2 className="mb-5 text-xl font-semibold text-ink">Arquitectura</h2>
+          {project.architecture_diagram_url ? (
+            <figure className="overflow-hidden rounded-xl2 border border-line bg-surface/60">
+              <img
+                src={project.architecture_diagram_url}
+                alt={`Diagrama de arquitectura de ${project.title}`}
+                loading="lazy"
+                decoding="async"
+                className="w-full"
+              />
+            </figure>
+          ) : (
+            <SystemDiagram />
+          )}
+        </Reveal>
+      )}
 
       {gallery.length > 0 && (
         <Reveal className="mt-14">
