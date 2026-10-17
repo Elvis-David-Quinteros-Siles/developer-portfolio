@@ -11,6 +11,7 @@ import {
   SplitSquareHorizontal,
   type LucideIcon,
 } from "lucide-react";
+import ReactMarkdown from "react-markdown";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Parallax, ParallaxGlow, ParallaxWatermark } from "@/components/motion/Parallax";
@@ -53,7 +54,22 @@ function TopicCard({ topic, index }: { topic: ArchitectureTopic; index: number }
               </span>
               <h4 className="font-semibold text-ink">{topic.title}</h4>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{topic.description}</p>
+            {/* La descripción viene en Markdown desde la API; el encabezado se baja a subtítulo de tarjeta. */}
+            <div className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+              <ReactMarkdown
+                components={{
+                  h1: ({ children }) => <p className="font-medium text-ink">{children}</p>,
+                  h2: ({ children }) => <p className="font-medium text-ink">{children}</p>,
+                  h3: ({ children }) => <p className="font-medium text-ink">{children}</p>,
+                  strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
+                  code: ({ children }) => (
+                    <code className="rounded bg-raised px-1 py-0.5 font-mono text-xs text-accent">{children}</code>
+                  ),
+                }}
+              >
+                {topic.description}
+              </ReactMarkdown>
+            </div>
           </CardContent>
         </Card>
       </Parallax>

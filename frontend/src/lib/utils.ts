@@ -52,3 +52,13 @@ export function initials(text: string): string {
     .map((w) => (w[0] ?? "").toUpperCase())
     .join("");
 }
+
+/** Markdown corto → texto plano para teasers: quita encabezados y marcas de formato. */
+export function markdownToPlain(md: string): string {
+  return md
+    .replace(/^#{1,6}\s+.*$/gm, "")
+    .replace(/(\*\*|__|\*|_|`)(.+?)\1/g, "$2")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}

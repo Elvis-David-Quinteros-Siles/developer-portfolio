@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { HeroParallax, type ParallaxItem } from "@/components/ui/hero-parallax";
 import { useArchitectureTopics, useProjects, useSkillCategories } from "@/hooks/usePortfolioData";
-import { showcaseImage } from "@/lib/utils";
+import { markdownToPlain, showcaseImage } from "@/lib/utils";
 import type { ArchitectureTopic } from "@/types/api";
 
 const CATEGORY_KIND: Record<ArchitectureTopic["category"], string> = {
@@ -72,7 +72,7 @@ export function Showcase() {
         title: t.title,
         kind: CATEGORY_KIND[t.category],
         href: "/#architecture",
-        description: t.description,
+        description: markdownToPlain(t.description),
         thumbnail: t.diagram_url ?? showcaseImage(t.slug),
         tone: "violet",
       }));
