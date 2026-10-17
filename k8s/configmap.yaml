@@ -22,8 +22,9 @@ data:
   DJANGO_DEBUG: "0"
   # Debe incluir el nombre del Service: las probes HTTP del kubelet usan la IP
   # del pod como Host, por eso los Deployments sobreescriben la cabecera Host
-  # a `graphql-api` en lugar de abrir ALLOWED_HOSTS a "*".
-  DJANGO_ALLOWED_HOSTS: "graphql-api,localhost,127.0.0.1"
+  # a `graphql-api` en lugar de abrir ALLOWED_HOSTS a "*". `gateway` es el Host
+  # con el que llegan las peticiones SSR del frontend (API_INTERNAL_URL).
+  DJANGO_ALLOWED_HOSTS: "graphql-api,gateway,localhost,127.0.0.1"
 
   # --- Gateway ----------------------------------------------------------------
   # Origen público real de la SPA. Ajústalo a tu dominio antes del primer deploy.
