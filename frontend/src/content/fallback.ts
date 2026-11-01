@@ -633,48 +633,8 @@ export const fallbackExperience: Experience[] = [
   },
 ];
 
-export const fallbackCertifications: Certification[] = [
-  {
-    id: "cert-1",
-    name: "Certified Kubernetes Administrator (CKA)",
-    issuer: "Cloud Native Computing Foundation",
-    issue_date: "2024-05-10",
-    expires_at: "2027-05-10",
-    credential_id: "CKA-2024-018342",
-    credential_url: "https://training.linuxfoundation.org/certification/verify",
-    badge_url: null,
-  },
-  {
-    id: "cert-2",
-    name: "AWS Certified Solutions Architect – Associate",
-    issuer: "Amazon Web Services",
-    issue_date: "2023-09-22",
-    expires_at: "2026-09-22",
-    credential_id: "AWS-SAA-C03-77291",
-    credential_url: "https://aws.amazon.com/verification",
-    badge_url: null,
-  },
-  {
-    id: "cert-3",
-    name: "HashiCorp Certified: Terraform Associate",
-    issuer: "HashiCorp",
-    issue_date: "2023-03-15",
-    expires_at: "2025-03-15",
-    credential_id: "HC-TA-003-55810",
-    credential_url: "https://www.credly.com",
-    badge_url: null,
-  },
-  {
-    id: "cert-4",
-    name: "Professional Scrum Master I (PSM I)",
-    issuer: "Scrum.org",
-    issue_date: "2021-11-02",
-    expires_at: null,
-    credential_id: "PSM-I-482913",
-    credential_url: "https://www.scrum.org/certificates",
-    badge_url: null,
-  },
-];
+// Solo certificaciones reales (las del contenido demo eran inventadas). Vacío = sección oculta.
+export const fallbackCertifications: Certification[] = [];
 
 export const fallbackEducation: Education[] = [
   {

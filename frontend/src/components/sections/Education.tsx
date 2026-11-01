@@ -15,11 +15,11 @@ export function Education() {
       aria-label="Educación"
       className="relative scroll-mt-20 overflow-hidden"
     >
-      <ParallaxWatermark text="07" />
+      <ParallaxWatermark text="06" />
       <ParallaxGlow tone="violet" className="-right-48 top-0" speed={0.2} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
-          eyebrow="07 · formación"
+          eyebrow="06 · formación"
           title="Educación"
           description="Base académica y formación continua."
         />

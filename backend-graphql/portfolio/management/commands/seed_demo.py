@@ -753,35 +753,10 @@ class Command(BaseCommand):
     # ------------------------------------------------------ certifications --
     def _seed_certifications(self, refresh: bool) -> int:
         created = 0
-        certifications = [
-            dict(
-                name="Certified Kubernetes Administrator (CKA)",
-                issuer="Cloud Native Computing Foundation",
-                issue_date=datetime.date(2024, 5, 12),
-                expires_at=datetime.date(2027, 5, 12),
-                credential_id="CKA-2405-018342",
-                credential_url="https://training.linuxfoundation.org/certification/verify",
-                badge_url="",
-            ),
-            dict(
-                name="AWS Certified Solutions Architect – Associate",
-                issuer="Amazon Web Services",
-                issue_date=datetime.date(2023, 9, 3),
-                expires_at=datetime.date(2026, 9, 3),
-                credential_id="AWS-SAA-7Q2KX91",
-                credential_url="https://aws.amazon.com/verification",
-                badge_url="",
-            ),
-            dict(
-                name="Professional Scrum Master I (PSM I)",
-                issuer="Scrum.org",
-                issue_date=datetime.date(2021, 11, 20),
-                expires_at=None,
-                credential_id="PSM-I-664120",
-                credential_url="https://www.scrum.org/certificates/verify",
-                badge_url="",
-            ),
-        ]
+        # Solo certificaciones reales y verificables. El contenido demo original traía credenciales
+        # inventadas (CKA, AWS SAA, PSM I): se eliminaron. Agregar aquí las reales, con su URL de
+        # verificación individual.
+        certifications: list[dict] = []
         for data in certifications:
             lookup = {"name": data.pop("name"), "issuer": data.pop("issuer")}
             _, was_created = _upsert(Certification, lookup, data, refresh)

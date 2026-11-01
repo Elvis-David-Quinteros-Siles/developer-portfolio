@@ -27,12 +27,16 @@ function CertBadge({ url }: { url: string | null | undefined }) {
 export function Certifications() {
   const { data: certifications } = useCertifications();
 
+  // Sin certificaciones reales cargadas, la sección no aparece (mejor nada que un placeholder).
+  if (certifications.length === 0) return null;
+
   return (
     <section
       id="certifications"
       aria-label="Certificaciones"
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
+      {/* Oculta mientras no haya certificaciones reales; si vuelve, renumerar Formación (07) y Contacto (08). */}
       <ParallaxWatermark text="06" />
       <ParallaxGlow tone="accent" className="-left-48 bottom-0" speed={0.25} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
