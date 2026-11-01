@@ -321,14 +321,14 @@ export const fallbackProjects: Project[] = [
     summary:
       "Plataforma multiagente que hace el primer análisis de alertas de lavado de dinero: riesgo explicable, borradores con citas a los datos, decisión humana y una auditoría que ni el administrador puede alterar sin que se note.",
     description:
-      "Plataforma multiagente para el primer análisis de alertas de lavado de dinero: riesgo explicable con reglas y un grafo Neo4j, agentes LangGraph que citan cada dato, decisión humana para todo lo dudoso, saga con compensaciones en coreografía y orquestación, y auditoría en tres capas (hash-chain, S3 Object Lock y sello RFC 3161).",
+      "Plataforma multiagente para el primer análisis de alertas de lavado de dinero: riesgo explicable con reglas y un grafo Neo4j, agentes LangGraph que citan cada dato, decisión humana para todo lo dudoso, saga con compensaciones en coreografía y orquestación, y auditoría en tres capas (hash-chain, S3 Object Lock y sello RFC 3161). MLOps: gate campeón vs retador en CI, tracking en MLflow y monitoreo de deriva (PSI) en producción.",
     problem:
       "Reducir la carga de revisión de alertas AML sin aumentar el riesgo: un falso negativo vale mucho más que un falso positivo, cada decisión debe poder probarse ante un auditor años después y el actor del que hay que proteger la evidencia es justamente quien tiene acceso privilegiado.",
     solution:
       "Siete microservicios hexagonales (FastAPI) coordinados por una saga con Transactional Outbox, CQRS para la bandeja y agentes LangGraph detrás de un puerto que permite cambiar de modelo. Toda falla técnica deriva el caso a investigación manual, nunca a un descarte. La auditoría encadena cada evento con SHA-256 y sella periódicamente la cabeza de todas las cadenas en almacenamiento WORM, con un sello de tiempo de una autoridad externa contra anclas retrofechadas.",
     outcome:
       "0 falsos negativos y 90,9 % de falsos positivos descartados con evidencia en 56 casos etiquetados, 0 % de alucinaciones y 100 % de robustez frente a prompt injection. 8/8 escenarios de falla en coreografía y orquestación, CI en verde y una verificación contra el sistema real que encontró y corrigió bugs que ningún test unitario veía.",
-    stack: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "MongoDB", "Elasticsearch", "Neo4j", "RabbitMQ", "React", "shadcn/ui", "Astro", "Docker", "GitHub Actions"],
+    stack: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "MongoDB", "Elasticsearch", "Neo4j", "RabbitMQ", "React", "shadcn/ui", "Astro", "MLflow", "Prometheus", "Docker", "GitHub Actions"],
     image_url: null,
     architecture_diagram_url: null,
     github_url: null,

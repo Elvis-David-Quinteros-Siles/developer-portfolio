@@ -630,9 +630,15 @@ class Command(BaseCommand):
                     " en coreografía y en orquestación (por feature flag).\n- Auditoría en tres capas: "
                     "hash-chain por alerta, anclas en S3 Object Lock (modo COMPLIANCE) y sello de tiempo "
                     "RFC 3161.\n- Bandeja del analista en React 19 con shadcn/ui, tema oscuro y vista "
-                    "móvil.\n\n## Calidad\n\nEvals sobre 56 casos etiquetados como gate de CI, 27 jobs en "
+                    "móvil.\n\n## MLOps\n\n- Huella SHA-256 de lo que define al agente (prompts, reglas, guardrails, "
+                    "política, casos y modelo): cada cambio se evalúa como un modelo nuevo.\n- Gate campeón vs "
+                    "retador en CI: si un KPI empeora más de 0,02 frente a la versión aprobada, el PR falla aunque "
+                    "siga sobre el umbral absoluto. La promoción queda en el diff del PR.\n- Cada corrida de evals "
+                    "registrada en MLflow con su huella, KPIs y reportes.\n- Deriva en producción: PSI del puntaje "
+                    "de riesgo, del escalado a humano y de la acción recomendada, con métrica en Prometheus, panel "
+                    "en Grafana y runbook.\n\n## Calidad\n\nEvals sobre 56 casos etiquetados como gate de CI, 27 jobs en "
                     "GitHub Actions (lint, mypy strict, fronteras hexagonales, testcontainers, trivy, E2E"
-                    " de la saga en ambos modos) y 21 decisiones de arquitectura documentadas como ADR."
+                    " de la saga en ambos modos) y 22 decisiones de arquitectura documentadas como ADR."
                 ),
                 problem=(
                     "Reducir la carga de revisión de alertas AML sin aumentar el riesgo: un falso "
@@ -655,7 +661,7 @@ class Command(BaseCommand):
                     "verificación contra el sistema real que encontró y corrigió bugs que ningún test "
                     "unitario veía."
                 ),
-                stack=["Python", "FastAPI", "LangGraph", "PostgreSQL", "MongoDB", "Elasticsearch", "Neo4j", "RabbitMQ", "React", "shadcn/ui", "Astro", "Docker", "GitHub Actions"],
+                stack=["Python", "FastAPI", "LangGraph", "PostgreSQL", "MongoDB", "Elasticsearch", "Neo4j", "RabbitMQ", "React", "shadcn/ui", "Astro", "MLflow", "Prometheus", "Docker", "GitHub Actions"],
                 image_url="",
                 architecture_diagram_url="",
                 github_url="",
