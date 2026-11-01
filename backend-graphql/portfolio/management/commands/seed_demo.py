@@ -609,6 +609,61 @@ class Command(BaseCommand):
                 featured=True,
                 display_order=9,
             ),
+            dict(
+                slug="aml-multiagent-platform",
+                title="Triage de alertas AML con agentes de IA y auditoría inmutable",
+                summary=(
+                    "Plataforma multiagente que hace el primer análisis de alertas de lavado de dinero: "
+                    "riesgo explicable, borradores con citas a los datos, decisión humana y una auditoría"
+                    " que ni el administrador puede alterar sin que se note."
+                ),
+                description=(
+                    "## Contexto\n\nCumplimiento revisa a mano cientos de alertas al mes y la mayoría son "
+                    "falsos positivos, pero omitir un caso real tiene un costo regulatorio enorme. Esta "
+                    "plataforma hace el primer análisis: evalúa el riesgo, un agente redacta el borrador "
+                    "de investigación y solo descarta sola lo claramente benigno. Todo lo dudoso lo "
+                    "decide un analista.\n\n## Funcionalidades\n\n- Riesgo explicable: reglas deterministas y"
+                    " un grafo de tipologías en Neo4j, con el peso de cada regla.\n- Agentes LangGraph que"
+                    " solo ven una hoja de hechos y deben citarla; un guardrail determinista verifica "
+                    "citas, montos e identificadores.\n- Human-in-the-loop: un reporte a la UIF nunca se "
+                    "decide sin un analista y una justificación.\n- Saga de seis pasos con compensaciones,"
+                    " en coreografía y en orquestación (por feature flag).\n- Auditoría en tres capas: "
+                    "hash-chain por alerta, anclas en S3 Object Lock (modo COMPLIANCE) y sello de tiempo "
+                    "RFC 3161.\n- Bandeja del analista en React 19 con shadcn/ui, tema oscuro y vista "
+                    "móvil.\n\n## Calidad\n\nEvals sobre 56 casos etiquetados como gate de CI, 27 jobs en "
+                    "GitHub Actions (lint, mypy strict, fronteras hexagonales, testcontainers, trivy, E2E"
+                    " de la saga en ambos modos) y 21 decisiones de arquitectura documentadas como ADR."
+                ),
+                problem=(
+                    "Reducir la carga de revisión de alertas AML sin aumentar el riesgo: un falso "
+                    "negativo vale mucho más que un falso positivo, cada decisión debe poder probarse "
+                    "ante un auditor años después y el actor del que hay que proteger la evidencia es "
+                    "justamente quien tiene acceso privilegiado."
+                ),
+                solution=(
+                    "Siete microservicios hexagonales (FastAPI) coordinados por una saga con "
+                    "Transactional Outbox, CQRS para la bandeja y agentes LangGraph detrás de un puerto "
+                    "que permite cambiar de modelo. Toda falla técnica deriva el caso a investigación "
+                    "manual, nunca a un descarte. La auditoría encadena cada evento con SHA-256 y sella "
+                    "periódicamente la cabeza de todas las cadenas en almacenamiento WORM, con un sello "
+                    "de tiempo de una autoridad externa contra anclas retrofechadas."
+                ),
+                outcome=(
+                    "0 falsos negativos y 90,9 % de falsos positivos descartados con evidencia en 56 "
+                    "casos etiquetados, 0 % de alucinaciones y 100 % de robustez frente a prompt "
+                    "injection. 8/8 escenarios de falla en coreografía y orquestación, CI en verde y una "
+                    "verificación contra el sistema real que encontró y corrigió bugs que ningún test "
+                    "unitario veía."
+                ),
+                stack=["Python", "FastAPI", "LangGraph", "PostgreSQL", "MongoDB", "Elasticsearch", "Neo4j", "RabbitMQ", "React", "shadcn/ui", "Astro", "Docker", "GitHub Actions"],
+                image_url="",
+                architecture_diagram_url="",
+                github_url="",
+                demo_url="https://aml.edqs.online",
+                video_url="",
+                featured=True,
+                display_order=-1,
+            ),
         ]
         for data in projects:
             slug = data.pop("slug")
