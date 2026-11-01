@@ -1,4 +1,5 @@
 import { About } from "@/components/sections/About";
+import { AmlMlops } from "@/components/sections/AmlMlops";
 import { AnimeRecommender } from "@/components/sections/AnimeRecommender";
 import { BlogPlatform } from "@/components/sections/BlogPlatform";
 import { Architecture } from "@/components/sections/Architecture";
@@ -22,6 +23,7 @@ export default function Home() {
       <Skills />
       <Experience />
       <Projects />
+      <AmlMlops />
       <HoloAR />
       <AnimeRecommender />
       <StockNova />

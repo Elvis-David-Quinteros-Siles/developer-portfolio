@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { to: "/#skills", label: "Tecnologías" },
   { to: "/#experience", label: "Experiencia" },
   { to: "/#projects", label: "Proyectos" },
+  { to: "/#aml-mlops", label: "MLOps" },
   { to: "/#holo", label: "AR" },
   { to: "/#anime", label: "IA" },
   { to: "/#stocknova", label: "Inventario" },
