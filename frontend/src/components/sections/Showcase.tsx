@@ -61,7 +61,7 @@ export function Showcase() {
         href: `/projects/${p.slug}`,
         description: p.summary,
         tags: p.stack,
-        thumbnail: p.image_url ?? showcaseImage(p.slug),
+        thumbnail: p.image_url || showcaseImage(p.slug),
         tone: "accent",
       }));
 
@@ -73,7 +73,7 @@ export function Showcase() {
         kind: CATEGORY_KIND[t.category],
         href: "/#architecture",
         description: markdownToPlain(t.description),
-        thumbnail: t.diagram_url ?? showcaseImage(t.slug),
+        thumbnail: t.diagram_url || showcaseImage(t.slug),
         tone: "violet",
       }));
 

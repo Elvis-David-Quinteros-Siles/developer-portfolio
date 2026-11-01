@@ -36,11 +36,46 @@ export function formatDate(date: string): string {
 }
 
 /**
- * Imagen de prueba local por slug (public/showcase, ver scripts/generate-showcase.mjs).
- * Los consumidores deben tener fallback `onError` por si el archivo no existe.
+ * Archivos que existen en public/showcase (los genera scripts/generate-showcase.mjs; mantener
+ * en sincronía con su SLUGS). Pedir uno que no existe da un 404 por tarjeta en la consola.
+ */
+const SHOWCASE_FILES = new Set([
+  "portfolio-microservices",
+  "clean-architecture",
+  "ddd",
+  "hexagonal",
+  "cqrs",
+  "event-driven",
+  "microservices",
+  "docker",
+  "kubernetes",
+  "cicd",
+  "observability",
+  "backend",
+  "frontend",
+  "databases",
+  "cloud",
+  "devops",
+  "architecture",
+]);
+
+/** Slugs sin imagen propia que comparten una existente (categorías de skills, temas). */
+const SHOWCASE_ALIASES: Record<string, string> = {
+  "backend-apis": "backend",
+  "datos-mensajeria": "databases",
+  "devops-cloud": "devops",
+  "arquitectura-metodologias": "architecture",
+  "observabilidad-calidad": "observability",
+  "kubernetes-cicd": "kubernetes",
+};
+
+/**
+ * Imagen local por slug, o "" si no hay archivo: la tarjeta muestra entonces su placeholder
+ * (gradiente + iniciales) sin hacer una petición que termina en 404.
  */
 export function showcaseImage(slug: string): string {
-  return `/showcase/${slug}.webp`;
+  const file = SHOWCASE_ALIASES[slug] ?? slug;
+  return SHOWCASE_FILES.has(file) ? `/showcase/${file}.webp` : "";
 }
 
 /** Iniciales para covers placeholder: "Event-Driven Orders" → "EO". */

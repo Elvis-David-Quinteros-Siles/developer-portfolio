@@ -1,4 +1,5 @@
 import { Award, ExternalLink } from "lucide-react";
+import { useState } from "react";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Parallax, ParallaxGlow, ParallaxWatermark } from "@/components/motion/Parallax";
@@ -7,6 +8,21 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useCertifications } from "@/hooks/usePortfolioData";
 import { formatMonth } from "@/lib/utils";
+
+/** Insignia de la certificación; si falta o no carga, el ícono genérico (nunca una imagen rota). */
+function CertBadge({ url }: { url: string | null | undefined }) {
+  const [failed, setFailed] = useState(false);
+  if (!url || failed) return <Award className="size-6" aria-hidden="true" />;
+  return (
+    <img
+      src={url}
+      alt=""
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="size-8 object-contain"
+    />
+  );
+}
 
 export function Certifications() {
   const { data: certifications } = useCertifications();
@@ -33,16 +49,7 @@ export function Certifications() {
                 <Card className="h-full">
                   <CardContent className="flex h-full gap-4 p-5">
                     <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent/25 to-violet/25 text-accent ring-1 ring-accent/30">
-                      {cert.badge_url ? (
-                        <img
-                          src={cert.badge_url}
-                          alt=""
-                          loading="lazy"
-                          className="size-8 object-contain"
-                        />
-                      ) : (
-                        <Award className="size-6" aria-hidden="true" />
-                      )}
+                      <CertBadge url={cert.badge_url} />
                     </span>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <h3 className="font-semibold leading-snug text-ink">{cert.name}</h3>

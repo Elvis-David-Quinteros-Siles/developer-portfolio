@@ -74,8 +74,8 @@ class Command(BaseCommand):
                 "observabilidad y entrega continua: sistemas que se pueden razonar, medir "
                 "y evolucionar con seguridad."
             ),
-            photo_url="/media/seed/profile/elvis-quinteros.webp",
-            cv_url="/media/seed/profile/cv-elvis-quinteros.pdf",
+            photo_url="",  # sin foto en media/: el Hero muestra su placeholder
+            cv_url="/cv.pdf",  # servido por el frontend (public/cv.pdf)
             github_url="https://github.com/10ElvisDqs",
             linkedin_url="https://www.linkedin.com/in/elvis-david-quinteros-siles-2939a6225",
             email="dquinteros630@gmail.com",
@@ -761,7 +761,7 @@ class Command(BaseCommand):
                 expires_at=datetime.date(2027, 5, 12),
                 credential_id="CKA-2405-018342",
                 credential_url="https://training.linuxfoundation.org/certification/verify",
-                badge_url="/media/seed/certifications/cka.png",
+                badge_url="",
             ),
             dict(
                 name="AWS Certified Solutions Architect – Associate",
@@ -770,7 +770,7 @@ class Command(BaseCommand):
                 expires_at=datetime.date(2026, 9, 3),
                 credential_id="AWS-SAA-7Q2KX91",
                 credential_url="https://aws.amazon.com/verification",
-                badge_url="/media/seed/certifications/aws-saa.png",
+                badge_url="",
             ),
             dict(
                 name="Professional Scrum Master I (PSM I)",
@@ -779,7 +779,7 @@ class Command(BaseCommand):
                 expires_at=None,
                 credential_id="PSM-I-664120",
                 credential_url="https://www.scrum.org/certificates/verify",
-                badge_url="/media/seed/certifications/psm1.png",
+                badge_url="",
             ),
         ]
         for data in certifications:
@@ -862,7 +862,7 @@ class Command(BaseCommand):
                     "reintentos, y los reintentos son la condición de posibilidad de operar "
                     "sistemas distribuidos con calma."
                 ),
-                cover_url="/media/seed/posts/idempotencia.webp",
+                cover_url="",
                 tags=["distributed-systems", "apis", "patterns"],
                 published=True,
                 published_at=now - datetime.timedelta(days=12),
@@ -902,7 +902,7 @@ class Command(BaseCommand):
                     "negocio (no solo de red) y el estado de la saga debe ser consultable: "
                     "cuando algo quede a medias —y va a pasar— operaciones necesita verlo."
                 ),
-                cover_url="/media/seed/posts/sagas.webp",
+                cover_url="",
                 tags=["distributed-systems", "patterns", "kafka"],
                 published=True,
                 published_at=now - datetime.timedelta(days=45),
@@ -944,7 +944,7 @@ class Command(BaseCommand):
                     "se diseña: contexto propagado, señales correlacionadas y hábito de mirar los "
                     "datos antes de opinar."
                 ),
-                cover_url="/media/seed/posts/observabilidad.webp",
+                cover_url="",
                 tags=["observability", "django", "opentelemetry"],
                 published=True,
                 published_at=now - datetime.timedelta(days=90),
@@ -974,7 +974,7 @@ class Command(BaseCommand):
                     "delegan en `portfolio/services/` (casos de uso); el dominio no importa "
                     "Strawberry ni conoce HTTP."
                 ),
-                diagram_url="/media/seed/architecture/clean-architecture.svg",
+                diagram_url="",
                 display_order=1,
             ),
             dict(
@@ -989,7 +989,7 @@ class Command(BaseCommand):
                     "las únicas composiciones (categoría→skill, proyecto→imagen) reflejan "
                     "invariantes reales del dominio."
                 ),
-                diagram_url="/media/seed/architecture/ddd.svg",
+                diagram_url="",
                 display_order=2,
             ),
             dict(
@@ -1005,7 +1005,7 @@ class Command(BaseCommand):
                     "(log estructurado y stub SMTP); cambiar de estrategia no toca la tarea "
                     "Celery ni el dominio."
                 ),
-                diagram_url="/media/seed/architecture/hexagonal.svg",
+                diagram_url="",
                 display_order=3,
             ),
             dict(
@@ -1020,7 +1020,7 @@ class Command(BaseCommand):
                     "write side y dueño del esquema; go-api es el read side de alto "
                     "rendimiento sobre las mismas tablas."
                 ),
-                diagram_url="/media/seed/architecture/cqrs.svg",
+                diagram_url="",
                 display_order=4,
             ),
             dict(
@@ -1035,7 +1035,7 @@ class Command(BaseCommand):
                     "**En este sistema**: el contacto encola `notify_contact_message` en Redis; "
                     "el worker Celery procesa con retries exponenciales sin bloquear la request."
                 ),
-                diagram_url="/media/seed/architecture/event-driven.svg",
+                diagram_url="",
                 display_order=5,
             ),
             dict(
@@ -1051,7 +1051,7 @@ class Command(BaseCommand):
                     "como paso de arranque ordenado y dependencias expresadas en el compose "
                     "(go-api espera al health de graphql-api)."
                 ),
-                diagram_url="/media/seed/architecture/kubernetes-cicd.svg",
+                diagram_url="",
                 display_order=6,
             ),
         ]
