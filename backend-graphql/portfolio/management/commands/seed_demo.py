@@ -620,25 +620,30 @@ class Command(BaseCommand):
                 description=(
                     "## Contexto\n\nCumplimiento revisa a mano cientos de alertas al mes y la mayoría son "
                     "falsos positivos, pero omitir un caso real tiene un costo regulatorio enorme. Esta "
-                    "plataforma hace el primer análisis: evalúa el riesgo, un agente redacta el borrador "
-                    "de investigación y solo descarta sola lo claramente benigno. Todo lo dudoso lo "
-                    "decide un analista.\n\n## Funcionalidades\n\n- Riesgo explicable: reglas deterministas y"
-                    " un grafo de tipologías en Neo4j, con el peso de cada regla.\n- Agentes LangGraph que"
-                    " solo ven una hoja de hechos y deben citarla; un guardrail determinista verifica "
-                    "citas, montos e identificadores.\n- Human-in-the-loop: un reporte a la UIF nunca se "
-                    "decide sin un analista y una justificación.\n- Saga de seis pasos con compensaciones,"
-                    " en coreografía y en orquestación (por feature flag).\n- Auditoría en tres capas: "
-                    "hash-chain por alerta, anclas en S3 Object Lock (modo COMPLIANCE) y sello de tiempo "
-                    "RFC 3161.\n- Bandeja del analista en React 19 con shadcn/ui, tema oscuro y vista "
-                    "móvil.\n\n## MLOps\n\n- Huella SHA-256 de lo que define al agente (prompts, reglas, guardrails, "
-                    "política, casos y modelo): cada cambio se evalúa como un modelo nuevo.\n- Gate campeón vs "
-                    "retador en CI: si un KPI empeora más de 0,02 frente a la versión aprobada, el PR falla aunque "
-                    "siga sobre el umbral absoluto. La promoción queda en el diff del PR.\n- Cada corrida de evals "
-                    "registrada en MLflow con su huella, KPIs y reportes.\n- Deriva en producción: PSI del puntaje "
-                    "de riesgo, del escalado a humano y de la acción recomendada, con métrica en Prometheus, panel "
-                    "en Grafana y runbook.\n\n## Calidad\n\nEvals sobre 56 casos etiquetados como gate de CI, 27 jobs en "
-                    "GitHub Actions (lint, mypy strict, fronteras hexagonales, testcontainers, trivy, E2E"
-                    " de la saga en ambos modos) y 22 decisiones de arquitectura documentadas como ADR."
+                    "plataforma hace el primer análisis: evalúa el riesgo, un agente redacta el borrador de"
+                    " investigación y solo descarta sola lo claramente benigno. Todo lo dudoso lo decide un"
+                    " analista.\n\n## Funcionalidades\n\n- Riesgo explicable: reglas deterministas y un grafo "
+                    "de tipologías en Neo4j, con el peso de cada regla.\n- Agentes LangGraph que solo ven "
+                    "una hoja de hechos y deben citarla; un guardrail determinista verifica citas, montos e"
+                    " identificadores.\n- Human-in-the-loop: un reporte a la UIF nunca se decide sin un "
+                    "analista y una justificación.\n- Saga de seis pasos con compensaciones, en coreografía "
+                    "y en orquestación (por feature flag).\n- Auditoría en tres capas: hash-chain por "
+                    "alerta, anclas en S3 Object Lock (modo COMPLIANCE) y sello de tiempo RFC 3161.\n- "
+                    "Bandeja del analista en React 19 con shadcn/ui, tema oscuro y vista móvil.\n\n## MLOps y"
+                    " LLMOps\n\nEl agente se gobierna como cualquier modelo de un banco ([ver la "
+                    "evidencia](https://aml.edqs.online/mlops/)):\n\n- **Campeón vs retador en CI:** prompts,"
+                    " reglas, guardrails, política y modelo se versionan juntos con una huella SHA-256. Un "
+                    "PR que empeora cualquier KPI más de 0,02 falla aunque siga sobre el umbral absoluto.\n-"
+                    " **MLflow:** cada corrida de evals queda registrada, y los prompts viven en el Prompt "
+                    "Registry con alias `champion` y `challenger`.\n- **Muestra de auditoría ciega:** el 5 %"
+                    " de los casos que el agente descartaría solo va igual a un analista, sin que lo sepa. "
+                    "Es la única forma de medir la precisión real del auto-descarte y de detectar un falso "
+                    "negativo en producción.\n- **Deriva y alertas:** PSI del comportamiento del agente, "
+                    "evaluación con las decisiones de los analistas y alertas en Prometheus y Alertmanager,"
+                    " con tests en CI y runbook.\n- **Model card** con uso previsto, limitaciones y ciclo de"
+                    " vida.\n\n## Calidad\n\nEvals sobre 56 casos etiquetados como gate de CI, 27 jobs en "
+                    "GitHub Actions (lint, mypy strict, fronteras hexagonales, testcontainers, trivy, E2E "
+                    "de la saga en ambos modos) y 22 decisiones de arquitectura documentadas como ADR."
                 ),
                 problem=(
                     "Reducir la carga de revisión de alertas AML sin aumentar el riesgo: un falso "
@@ -661,7 +666,7 @@ class Command(BaseCommand):
                     "verificación contra el sistema real que encontró y corrigió bugs que ningún test "
                     "unitario veía."
                 ),
-                stack=["Python", "FastAPI", "LangGraph", "PostgreSQL", "MongoDB", "Elasticsearch", "Neo4j", "RabbitMQ", "React", "shadcn/ui", "Astro", "MLflow", "Prometheus", "Docker", "GitHub Actions"],
+                stack=["Python", "FastAPI", "LangGraph", "PostgreSQL", "MongoDB", "Elasticsearch", "Neo4j", "RabbitMQ", "React", "shadcn/ui", "Astro", "MLflow", "Prometheus", "Grafana", "Docker", "GitHub Actions"],
                 image_url="",
                 architecture_diagram_url="",
                 github_url="",
