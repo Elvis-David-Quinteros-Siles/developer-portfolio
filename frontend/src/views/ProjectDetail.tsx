@@ -9,6 +9,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
 import { ProjectCover } from "@/components/ProjectCover";
 import { Reveal } from "@/components/motion/Reveal";
 import { SystemDiagram } from "@/components/sections/SystemDiagram";
@@ -137,7 +140,31 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
       )}
 
       <Reveal className="mt-12">
-        <p className="max-w-3xl leading-relaxed text-muted">{project.description}</p>
+        {/* La descripción viene en Markdown desde la API (igual que los temas de arquitectura).
+            react-markdown no interpreta HTML crudo: no abre un XSS aunque el contenido venga del admin. */}
+        <div className="max-w-3xl space-y-4 leading-relaxed text-muted">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              h1: ({ children }) => <h2 className="pt-2 text-xl font-semibold text-ink">{children}</h2>,
+              h2: ({ children }) => <h2 className="pt-2 text-xl font-semibold text-ink">{children}</h2>,
+              h3: ({ children }) => <h3 className="pt-1 text-lg font-semibold text-ink">{children}</h3>,
+              ul: ({ children }) => <ul className="list-disc space-y-1.5 pl-5 marker:text-accent">{children}</ul>,
+              ol: ({ children }) => <ol className="list-decimal space-y-1.5 pl-5 marker:text-accent">{children}</ol>,
+              strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
+              a: ({ children, href }) => (
+                <a href={href} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-4">
+                  {children}
+                </a>
+              ),
+              code: ({ children }) => (
+                <code className="rounded bg-raised px-1 py-0.5 font-mono text-sm text-accent">{children}</code>
+              ),
+            }}
+          >
+            {project.description}
+          </ReactMarkdown>
+        </div>
       </Reveal>
 
       <div className="mt-12 grid gap-4 md:grid-cols-3">
