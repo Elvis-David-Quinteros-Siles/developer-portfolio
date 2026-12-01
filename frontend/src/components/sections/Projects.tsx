@@ -41,7 +41,7 @@ export function Projects() {
                   <Card className="h-full overflow-hidden transition-[border-color,transform,box-shadow] duration-300 motion-safe:group-hover:-translate-y-1 group-hover:shadow-[0_12px_40px_-16px_rgb(34_211_238/0.25)]">
                     <ProjectCover
                       title={project.title}
-                      imageUrl={project.image_url ?? showcaseImage(project.slug)}
+                      imageUrl={project.image_url || showcaseImage(project.slug)}
                     />
                     <CardContent className="p-6">
                       <div className="flex items-start justify-between gap-3">

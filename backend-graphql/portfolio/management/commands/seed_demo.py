@@ -218,7 +218,7 @@ class Command(BaseCommand):
                     "Nginx del host y despliegue reproducible con un solo docker compose."
                 ),
                 stack=["Django REST", "Next.js", "Redux", "Tailwind", "Celery", "Redis", "PostgreSQL", "MinIO", "Docker"],
-                image_url="",
+                image_url="/projects/blog-drf-nextjs.webp",
                 architecture_diagram_url="",
                 github_url="https://github.com/Elvis-David-Quinteros-Siles/drf-nextjs-blog",
                 demo_url="https://blog.edqs.online",
@@ -259,7 +259,7 @@ class Command(BaseCommand):
                     "solo lectura: la API bloquea cualquier escritura de ese rol."
                 ),
                 stack=["Laravel", "Vue 3", "Vuetify", "PostgreSQL", "MinIO", "JWT", "Docker", "GitLab CI"],
-                image_url="",
+                image_url="/projects/stocknova-inventario.webp",
                 architecture_diagram_url="",
                 github_url="",
                 demo_url="https://stocknova.edqs.online",
@@ -305,7 +305,7 @@ class Command(BaseCommand):
                     "chatbot.edqs.online."
                 ),
                 stack=["Django", "GraphQL", "React", "n8n", "Qdrant", "Ollama", "PostgreSQL", "Redis", "MinIO", "Docker"],
-                image_url="",
+                image_url="/projects/atenea-asistente-ia.webp",
                 architecture_diagram_url="",
                 github_url="",
                 demo_url="https://chatbot.edqs.online",
@@ -347,7 +347,7 @@ class Command(BaseCommand):
                     "Docker Compose y un único puerto publicado."
                 ),
                 stack=["Java", "Spring Boot", "Angular", "PostgreSQL", "MinIO", "PayPal", "JWT", "Docker"],
-                image_url="",
+                image_url="/projects/ecommerce-spring-boot-angular.webp",
                 architecture_diagram_url="",
                 github_url="https://github.com/Elvis-David-Quinteros-Siles/ecommerce-spring-boot-angular",
                 demo_url="https://tienda.edqs.online",
@@ -384,7 +384,7 @@ class Command(BaseCommand):
                     "código abierto en GitHub."
                 ),
                 stack=["Python", "LangChain", "Groq", "ChromaDB", "Sentence-Transformers", "Streamlit", "Docker", "Kubernetes"],
-                image_url="",
+                image_url="/projects/anime-recommender-llmops.webp",
                 architecture_diagram_url="",
                 github_url="https://github.com/Elvis-David-Quinteros-Siles/anime-recommender-llmops",
                 demo_url="https://anime.edqs.online",
@@ -424,7 +424,7 @@ class Command(BaseCommand):
                     "escaneando el QR y apuntando a la tarjeta en pantalla."
                 ),
                 stack=["React", "TypeScript", "Three.js", "MindAR", "WebXR", "Node.js", "Gemini", "Docker"],
-                image_url="",
+                image_url="/projects/holo-tarjetas-ar.webp",
                 architecture_diagram_url="",
                 github_url="",
                 demo_url="https://holo.edqs.online/c/elvis",
@@ -512,7 +512,7 @@ class Command(BaseCommand):
                     "automática a Gmail, todo con coste adicional cero."
                 ),
                 stack=["docker-mailserver", "Postfix", "Dovecot", "Rspamd", "Roundcube", "Fail2ban", "Let's Encrypt", "Docker"],
-                image_url="",
+                image_url="/projects/servidor-correo-edqs.webp",
                 architecture_diagram_url="",
                 github_url="",
                 demo_url="https://mail.edqs.online",
@@ -568,7 +568,7 @@ class Command(BaseCommand):
                     "se expone a Internet, solo la interfaz."
                 ),
                 stack=["Python", "scikit-learn", "MLflow", "FastAPI", "Streamlit", "Prometheus", "Docker", "Kubernetes"],
-                image_url="",
+                image_url="/projects/house-price-predictor-mlops.webp",
                 architecture_diagram_url="",
                 github_url="https://github.com/Elvis-David-Quinteros-Siles/house-price-predictor",
                 demo_url="https://house.edqs.online",
@@ -606,7 +606,7 @@ class Command(BaseCommand):
                     "Architecture aplicada a algo real."
                 ),
                 stack=["Go", "Django", "GraphQL", "PostgreSQL", "Redis", "Celery", "Nginx", "Docker"],
-                image_url="",
+                image_url="/projects/portfolio-microservices.webp",
                 architecture_diagram_url="",
                 github_url="https://github.com/Elvis-David-Quinteros-Siles/developer-portfolio",
                 demo_url="/",
@@ -672,7 +672,7 @@ class Command(BaseCommand):
                     "unitario veía."
                 ),
                 stack=["Python", "FastAPI", "LangGraph", "PostgreSQL", "MongoDB", "Elasticsearch", "Neo4j", "RabbitMQ", "React", "shadcn/ui", "Astro", "MLflow", "Prometheus", "Grafana", "Docker", "GitHub Actions"],
-                image_url="",
+                image_url="/projects/aml-multiagent-platform.webp",
                 architecture_diagram_url="",
                 github_url="",
                 demo_url="https://aml.edqs.online",
