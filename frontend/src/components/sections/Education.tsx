@@ -6,6 +6,19 @@ import { Reveal } from "@/components/motion/Reveal";
 import { useEducation } from "@/hooks/usePortfolioData";
 import { formatMonth } from "@/lib/utils";
 
+/** Un año calendario completo (1 ene – 31 dic) se muestra solo como el año: "2024". */
+function formatPeriod(start: string, end: string | null): string {
+  if (
+    end &&
+    start.endsWith("-01-01") &&
+    end.endsWith("-12-31") &&
+    start.slice(0, 4) === end.slice(0, 4)
+  ) {
+    return start.slice(0, 4);
+  }
+  return `${formatMonth(start)} — ${formatMonth(end)}`;
+}
+
 export function Education() {
   const { data: education } = useEducation();
 
@@ -34,7 +47,7 @@ export function Education() {
                 <GraduationCap className="size-3.5" />
               </span>
               <p className="font-mono text-xs text-violet">
-                {formatMonth(edu.start_date)} — {formatMonth(edu.end_date)}
+                {formatPeriod(edu.start_date, edu.end_date)}
               </p>
               <h3 className="mt-2 text-lg font-semibold text-ink">
                 {edu.degree} · {edu.field}

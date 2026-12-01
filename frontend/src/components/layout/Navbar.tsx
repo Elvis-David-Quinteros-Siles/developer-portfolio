@@ -17,7 +17,6 @@ const NAV_LINKS = [
   { to: "/#stocknova", label: "Inventario" },
   { to: "/#blog-app", label: "Blog app" },
   { to: "/#architecture", label: "Arquitectura" },
-  { to: "/blog", label: "Blog" },
   { to: "/#contact", label: "Contacto" },
 ] as const;
 
@@ -87,14 +86,14 @@ export function Navbar({ pathname }: { pathname: string }) {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center xl:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.to}>
               <a
                 href={link.to}
                 aria-current={isActive(link.to) ? "page" : undefined}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm transition-colors hover:text-ink",
+                  "whitespace-nowrap rounded-lg px-2.5 py-2 text-sm transition-colors hover:text-ink",
                   isActive(link.to) ? "text-accent" : "text-muted",
                 )}
               >
@@ -115,7 +114,7 @@ export function Navbar({ pathname }: { pathname: string }) {
             ref={menuButtonRef}
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="xl:hidden"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -141,7 +140,7 @@ export function Navbar({ pathname }: { pathname: string }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-line lg:hidden"
+            className="overflow-hidden border-t border-line xl:hidden"
           >
             <ul className="space-y-1 px-4 py-4">
               {NAV_LINKS.map((link) => (

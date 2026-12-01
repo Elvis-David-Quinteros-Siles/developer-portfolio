@@ -22,8 +22,7 @@ export const fallbackProfile: Profile = {
   photo_url: null,
   cv_url: "/cv.pdf",
   github_url: "https://github.com/10ElvisDqs",
-  linkedin_url:
-    "https://www.linkedin.com/in/elvis-david-quinteros-siles-2939a6225",
+  linkedin_url: "https://www.linkedin.com/in/elvis-david-quinteros-siles-2939a6225",
   email: "dquinteros630@gmail.com",
   location: "Warnes, Santa Cruz, Bolivia",
   philosophy:
@@ -81,8 +80,7 @@ export const fallbackSkillCategories: SkillCategory[] = [
         icon: "simple-icons:springboot",
         level: 3,
         years: 2,
-        description:
-          "APIs RESTful; e-commerce con pagos PayPal verificados en el backend",
+        description: "APIs RESTful; e-commerce con pagos PayPal verificados en el backend",
         display_order: 5,
       },
       {
@@ -215,8 +213,7 @@ export const fallbackSkillCategories: SkillCategory[] = [
         icon: "simple-icons:docker",
         level: 5,
         years: 3,
-        description:
-          "Despliegues con contenedores sin root, compose y multi-stage",
+        description: "Despliegues con contenedores sin root, compose y multi-stage",
         display_order: 1,
       },
       {
@@ -243,8 +240,7 @@ export const fallbackSkillCategories: SkillCategory[] = [
         icon: "lucide:harddrive",
         level: 4,
         years: 2,
-        description:
-          "Almacenamiento de objetos con URLs prefirmadas y credenciales por sistema",
+        description: "Almacenamiento de objetos con URLs prefirmadas y credenciales por sistema",
         display_order: 4,
       },
       {
@@ -297,8 +293,7 @@ export const fallbackSkillCategories: SkillCategory[] = [
         icon: "lucide:bot",
         level: 5,
         years: 1.5,
-        description:
-          "Claude Code en el día a día, de la especificación a las pruebas",
+        description: "Claude Code en el día a día, de la especificación a las pruebas",
         display_order: 1,
       },
       {
@@ -307,8 +302,7 @@ export const fallbackSkillCategories: SkillCategory[] = [
         icon: "lucide:brain",
         level: 4,
         years: 1.5,
-        description:
-          "Chatbot institucional de WhatsApp sobre documentos de la UAGRM",
+        description: "Chatbot institucional de WhatsApp sobre documentos de la UAGRM",
         display_order: 2,
       },
       {
@@ -343,8 +337,7 @@ export const fallbackSkillCategories: SkillCategory[] = [
         icon: "lucide:keyround",
         level: 5,
         years: 1,
-        description:
-          "AdminCentral: autenticación centralizada de los sistemas del DTIC",
+        description: "AdminCentral: autenticación centralizada de los sistemas del DTIC",
         display_order: 1,
       },
       {
@@ -353,8 +346,7 @@ export const fallbackSkillCategories: SkillCategory[] = [
         icon: "lucide:shieldcheck",
         level: 4,
         years: 1,
-        description:
-          "Segundo factor, sesión única con revocación y control de dispositivos",
+        description: "Segundo factor, sesión única con revocación y control de dispositivos",
         display_order: 2,
       },
       {
@@ -427,7 +419,7 @@ export const fallbackProjects: Project[] = [
     demo_url: "https://aml.edqs.online",
     video_url: null,
     featured: true,
-    display_order: -1,
+    display_order: 0,
     images: [],
   },
   {
@@ -457,12 +449,11 @@ export const fallbackProjects: Project[] = [
     ],
     image_url: "/projects/blog-drf-nextjs.webp",
     architecture_diagram_url: null,
-    github_url:
-      "https://github.com/Elvis-David-Quinteros-Siles/drf-nextjs-blog",
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/drf-nextjs-blog",
     demo_url: "https://blog.edqs.online",
     video_url: null,
     featured: true,
-    display_order: 0,
+    display_order: 2,
     images: [],
   },
   {
@@ -479,23 +470,14 @@ export const fallbackProjects: Project[] = [
       "API REST en Laravel 11 (php-fpm) con worker de colas, SPA en Vue 3, PostgreSQL 16 en red dedicada e imágenes en MinIO compatible con S3. Nginx reparte SPA, API y almacenamiento; CI en GitLab.",
     outcome:
       "En producción en stocknova.edqs.online con una cuenta demo pública de solo lectura: la API bloquea cualquier escritura de ese rol.",
-    stack: [
-      "Laravel",
-      "Vue 3",
-      "Vuetify",
-      "PostgreSQL",
-      "MinIO",
-      "JWT",
-      "Docker",
-      "GitLab CI",
-    ],
+    stack: ["Laravel", "Vue 3", "Vuetify", "PostgreSQL", "MinIO", "JWT", "Docker", "GitLab CI"],
     image_url: "/projects/stocknova-inventario.webp",
     architecture_diagram_url: null,
     github_url: null,
     demo_url: "https://stocknova.edqs.online",
     video_url: null,
-    featured: true,
-    display_order: 1,
+    featured: false,
+    display_order: 4,
     images: [],
   },
   {
@@ -529,8 +511,8 @@ export const fallbackProjects: Project[] = [
     github_url: null,
     demo_url: "https://chatbot.edqs.online",
     video_url: null,
-    featured: true,
-    display_order: 2,
+    featured: false,
+    display_order: 5,
     images: [],
   },
   {
@@ -547,24 +529,14 @@ export const fallbackProjects: Project[] = [
       "Dominio, casos de uso e infraestructura separados (puertos y adaptadores) con Spring Data JPA, MapStruct y Spring Security + JJWT. Las imágenes van a un bucket privado de MinIO y el backend las sirve; Nginx sirve la SPA y hace de proxy hacia la API.",
     outcome:
       "En producción en tienda.edqs.online con PayPal sandbox, desplegado con Docker Compose y un único puerto publicado.",
-    stack: [
-      "Java",
-      "Spring Boot",
-      "Angular",
-      "PostgreSQL",
-      "MinIO",
-      "PayPal",
-      "JWT",
-      "Docker",
-    ],
+    stack: ["Java", "Spring Boot", "Angular", "PostgreSQL", "MinIO", "PayPal", "JWT", "Docker"],
     image_url: "/projects/ecommerce-spring-boot-angular.webp",
     architecture_diagram_url: null,
-    github_url:
-      "https://github.com/Elvis-David-Quinteros-Siles/ecommerce-spring-boot-angular",
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/ecommerce-spring-boot-angular",
     demo_url: "https://tienda.edqs.online",
     video_url: null,
-    featured: true,
-    display_order: 3,
+    featured: false,
+    display_order: 6,
     images: [],
   },
   {
@@ -593,12 +565,11 @@ export const fallbackProjects: Project[] = [
     ],
     image_url: "/projects/anime-recommender-llmops.webp",
     architecture_diagram_url: null,
-    github_url:
-      "https://github.com/Elvis-David-Quinteros-Siles/anime-recommender-llmops",
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/anime-recommender-llmops",
     demo_url: "https://anime.edqs.online",
     video_url: null,
-    featured: false,
-    display_order: 4,
+    featured: true,
+    display_order: 1,
     images: [],
   },
   {
@@ -615,23 +586,14 @@ export const fallbackProjects: Project[] = [
       "SPA React + TypeScript con un servidor Node que sirve la app y la API. La tarjeta impresa es el marcador de imagen que reconoce la cámara; la IA (Gemini por defecto) responde con voz y subtítulos, y los contactos pueden notificarse al instante vía webhook de n8n.",
     outcome:
       "Funcionando en holo.edqs.online: la demo de este portfolio se prueba escaneando el QR y apuntando a la tarjeta en pantalla.",
-    stack: [
-      "React",
-      "TypeScript",
-      "Three.js",
-      "MindAR",
-      "WebXR",
-      "Node.js",
-      "Gemini",
-      "Docker",
-    ],
+    stack: ["React", "TypeScript", "Three.js", "MindAR", "WebXR", "Node.js", "Gemini", "Docker"],
     image_url: "/projects/holo-tarjetas-ar.webp",
     architecture_diagram_url: null,
     github_url: null,
     demo_url: "https://holo.edqs.online/c/elvis",
     video_url: null,
-    featured: false,
-    display_order: 5,
+    featured: true,
+    display_order: 3,
     images: [],
   },
   {
@@ -648,22 +610,14 @@ export const fallbackProjects: Project[] = [
       "Consolidación en un bus y una observabilidad compartidos, separados del almacenamiento por radio de impacto. Seis redes Docker con nombre explícito y propósito de seguridad concreto: los datasources quedan en redes internas y solo Grafana y Alertmanager tienen salida a internet.",
     outcome:
       "Un contrato estable para integrar cualquier sistema (redes por nombre, no por carpeta) y visibilidad centralizada de métricas, logs y alertas.",
-    stack: [
-      "RabbitMQ",
-      "Prometheus",
-      "Alertmanager",
-      "Grafana",
-      "Loki",
-      "Alloy",
-      "Docker",
-    ],
+    stack: ["RabbitMQ", "Prometheus", "Alertmanager", "Grafana", "Loki", "Alloy", "Docker"],
     image_url: "/projects/infraestructura-core-observabilidad.webp",
     architecture_diagram_url: null,
     github_url: null,
     demo_url: null,
     video_url: null,
     featured: false,
-    display_order: 6,
+    display_order: 8,
     images: [],
   },
   {
@@ -696,7 +650,7 @@ export const fallbackProjects: Project[] = [
     demo_url: "https://mail.edqs.online",
     video_url: null,
     featured: false,
-    display_order: 7,
+    display_order: 9,
     images: [],
   },
   {
@@ -725,12 +679,11 @@ export const fallbackProjects: Project[] = [
     ],
     image_url: "/projects/house-price-predictor-mlops.webp",
     architecture_diagram_url: null,
-    github_url:
-      "https://github.com/Elvis-David-Quinteros-Siles/house-price-predictor",
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/house-price-predictor",
     demo_url: "https://house.edqs.online",
     video_url: null,
     featured: false,
-    display_order: 8,
+    display_order: 7,
     images: [],
   },
   {
@@ -747,24 +700,14 @@ export const fallbackProjects: Project[] = [
       "Arquitectura de microservicios con contratos congelados (CONTRACTS.md), un único dueño del esquema (ADR-0003), redes Docker segmentadas (edge/internal/data), health checks en cada contenedor y logs JSON con request-id propagado extremo a extremo.",
     outcome:
       "Un sistema reproducible con `docker compose up`: 8 contenedores orquestados, seguridad por segmentación de red y una demo tangible de Clean Architecture aplicada a algo real.",
-    stack: [
-      "Go",
-      "Django",
-      "GraphQL",
-      "PostgreSQL",
-      "Redis",
-      "Celery",
-      "Nginx",
-      "Docker",
-    ],
+    stack: ["Go", "Django", "GraphQL", "PostgreSQL", "Redis", "Celery", "Nginx", "Docker"],
     image_url: "/projects/portfolio-microservices.webp",
     architecture_diagram_url: null,
-    github_url:
-      "https://github.com/Elvis-David-Quinteros-Siles/developer-portfolio",
+    github_url: "https://github.com/Elvis-David-Quinteros-Siles/developer-portfolio",
     demo_url: "/",
     video_url: null,
-    featured: true,
-    display_order: 9,
+    featured: false,
+    display_order: 10,
     images: [],
   },
 ];
@@ -853,9 +796,7 @@ export const fallbackExperience: Experience[] = [
     end_date: "2025-12-31",
     description:
       "Apoyo docente en Programación I y II (C++), Estructuras de Datos (Java, C++) y Base de Datos II (SQL Server, Python, Pandas).",
-    achievements: [
-      "Diseño de ejercicios prácticos y mentoría en proyectos de estudiantes.",
-    ],
+    achievements: ["Diseño de ejercicios prácticos y mentoría en proyectos de estudiantes."],
     tech: ["C++", "Java", "SQL Server", "Python", "Pandas"],
     display_order: 4,
   },
@@ -915,6 +856,15 @@ export const fallbackEducation: Education[] = [
     end_date: "2025-01-31",
     description:
       "Auxiliar de cátedra de 2023 a 2025 en programación, estructuras de datos y bases de datos.",
+  },
+  {
+    id: "edu-3",
+    institution: "Código Facilito · Udemy",
+    degree: "Cursos",
+    field: "Formación complementaria",
+    start_date: "2024-01-01",
+    end_date: "2024-12-31",
+    description: "Python y Docker profesional (Código Facilito); Java y Angular (Udemy).",
   },
 ];
 
@@ -1021,130 +971,8 @@ export const fallbackArchitectureTopics: ArchitectureTopic[] = [
   },
 ];
 
-export const fallbackPosts: Post[] = [
-  {
-    id: "post-1",
-    slug: "un-solo-escritor-por-tabla",
-    title:
-      "Un solo escritor por tabla: la regla que simplificó mi arquitectura",
-    excerpt:
-      "Go lee, Django escribe. Por qué darle la propiedad del esquema a un único servicio eliminó una clase entera de bugs de consistencia.",
-    coverUrl: null,
-    tags: ["arquitectura", "postgresql", "microservicios"],
-    publishedAt: "2025-06-14T09:00:00Z",
-    readingMinutes: 7,
-    content: `## El problema
-
-Cuando dos servicios escriben en la misma tabla, cada migración es una negociación
-y cada bug de consistencia es una investigación forense. En este portfolio decidí
-aplicar una regla radical: **cada tabla tiene exactamente un escritor**.
-
-## La regla en la práctica
-
-- **Django** es el dueño del esquema: migraciones, escrituras, validación de dominio.
-- **Go** consume las tablas como sistema externo: repositorios de *solo lectura*.
-- El formulario de contacto lo recibe Go... pero **delega la escritura a Django**
-  vía una mutation GraphQL interna con \`X-Internal-Token\`.
-
-\`\`\`text
-Cliente → Nginx → Gateway → Go (valida) → Django (persiste) → PostgreSQL
-\`\`\`
-
-## Qué gané
-
-1. Las migraciones tienen un único origen (Django ORM): cero drift de esquema.
-2. Los invariantes de dominio viven en un solo lugar.
-3. Razonar sobre consistencia es trivial: si la fila existe, la escribió Django.
-
-## Qué perdí
-
-Latencia: el hop Go→Django añade ~5ms y un modo de fallo (timeout de 5s → 503).
-Lo acepto con gusto: es un modo de fallo *explícito* en lugar de una corrupción silenciosa.
-
-> La consistencia no se debuggea. Se diseña.`,
-  },
-  {
-    id: "post-2",
-    slug: "rate-limiting-distribuido-redis",
-    title: "Rate limiting distribuido con Redis: del algoritmo al gateway",
-    excerpt:
-      "Sliding window con Redis para proteger un formulario de contacto (y todo lo demás): implementación, trampas y cómo responder un 429 decente.",
-    coverUrl: null,
-    tags: ["go", "redis", "gateway"],
-    publishedAt: "2025-04-02T09:00:00Z",
-    readingMinutes: 9,
-    content: `## Por qué en el gateway
-
-El rate limiting pertenece al borde: cuando la request llega al servicio de negocio
-ya pagaste el costo. En esta plataforma, el gateway consulta Redis **antes** de
-enrutar a Go o Django.
-
-## Sliding window en Redis
-
-\`\`\`go
-// pseudocódigo del middleware
-key := "rl:" + clientIP + ":" + route
-count, _ := redis.Incr(ctx, key)
-if count == 1 {
-    redis.Expire(ctx, key, window)
-}
-if count > limit {
-    w.WriteHeader(429)
-    w.Header().Set("Retry-After", strconv.Itoa(retryAfter))
-    return
-}
-\`\`\`
-
-Trampas reales:
-
-- **INCR + EXPIRE no es atómico**: usa un script Lua o \`SET ... EX NX\`.
-- El límite por IP muere detrás de un NAT corporativo: combina IP + ruta y sé generoso.
-- Devuelve \`Retry-After\`: el frontend puede mostrar "intenta en 30s" en lugar de un error críptico.
-
-## El 429 también es UX
-
-El frontend de este sitio trata el 429 como estado de primera clase: mensaje claro,
-sin perder lo que el usuario escribió. Un rate limit sin UX es solo un bug intermitente.`,
-  },
-  {
-    id: "post-3",
-    slug: "healthchecks-que-no-mienten",
-    title: "Healthchecks que no mienten",
-    excerpt:
-      "Liveness no es readiness, y devolver 200 sin comprobar nada es peor que no tener healthcheck. Cómo están cableados los 8 contenedores de este sitio.",
-    coverUrl: null,
-    tags: ["docker", "devops", "observabilidad"],
-    publishedAt: "2025-02-18T09:00:00Z",
-    readingMinutes: 6,
-    content: `## Liveness ≠ Readiness
-
-- **Liveness** (\`/healthz\`): ¿el proceso está vivo? Si falla, reinicia.
-- **Readiness** (\`/readyz\`): ¿puedo atender tráfico? Comprueba dependencias (DB, Redis).
-
-Confundirlos produce reinicios en cascada: si liveness comprueba la base de datos,
-una caída de Postgres reinicia *toda* la flota sin arreglar nada.
-
-## En docker-compose
-
-Cada servicio de esta plataforma declara su healthcheck, y \`depends_on\` usa
-\`condition: service_healthy\`:
-
-\`\`\`yaml
-go-api:
-  depends_on:
-    graphql-api:
-      condition: service_healthy  # garantiza esquema migrado
-\`\`\`
-
-Esto codifica el orden real de arranque: Go no arranca hasta que Django migró el
-esquema, porque *Django es el dueño del esquema*.
-
-## Regla de oro
-
-Un healthcheck debe poder fallar. Si nunca has visto el tuyo en rojo,
-probablemente no comprueba nada.`,
-  },
-];
+// Los artículos demo se ocultaron: vuelven a esta lista cuando haya artículos propios.
+export const fallbackPosts: Post[] = [];
 
 /** Búsqueda local de un proyecto por slug (fallback del detalle). */
 export function findFallbackProject(slug: string): Project | undefined {

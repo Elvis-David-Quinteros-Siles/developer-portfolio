@@ -224,7 +224,7 @@ class Command(BaseCommand):
                 demo_url="https://blog.edqs.online",
                 video_url="",
                 featured=True,
-                display_order=0,
+                display_order=2,
             ),
             dict(
                 slug="stocknova-inventario",
@@ -264,8 +264,8 @@ class Command(BaseCommand):
                 github_url="",
                 demo_url="https://stocknova.edqs.online",
                 video_url="",
-                featured=True,
-                display_order=1,
+                featured=False,
+                display_order=4,
             ),
             dict(
                 slug="atenea-asistente-ia",
@@ -310,8 +310,8 @@ class Command(BaseCommand):
                 github_url="",
                 demo_url="https://chatbot.edqs.online",
                 video_url="",
-                featured=True,
-                display_order=2,
+                featured=False,
+                display_order=5,
             ),
             dict(
                 slug="ecommerce-spring-boot-angular",
@@ -352,8 +352,8 @@ class Command(BaseCommand):
                 github_url="https://github.com/Elvis-David-Quinteros-Siles/ecommerce-spring-boot-angular",
                 demo_url="https://tienda.edqs.online",
                 video_url="",
-                featured=True,
-                display_order=3,
+                featured=False,
+                display_order=6,
             ),
             dict(
                 slug="anime-recommender-llmops",
@@ -389,8 +389,8 @@ class Command(BaseCommand):
                 github_url="https://github.com/Elvis-David-Quinteros-Siles/anime-recommender-llmops",
                 demo_url="https://anime.edqs.online",
                 video_url="",
-                featured=False,
-                display_order=4,
+                featured=True,
+                display_order=1,
             ),
             dict(
                 slug="holo-tarjetas-ar",
@@ -429,8 +429,8 @@ class Command(BaseCommand):
                 github_url="",
                 demo_url="https://holo.edqs.online/c/elvis",
                 video_url="",
-                featured=False,
-                display_order=5,
+                featured=True,
+                display_order=3,
             ),
             dict(
                 slug="infraestructura-core-observabilidad",
@@ -471,7 +471,7 @@ class Command(BaseCommand):
                 demo_url="",
                 video_url="",
                 featured=False,
-                display_order=6,
+                display_order=8,
             ),
             dict(
                 slug="servidor-correo-edqs",
@@ -518,7 +518,7 @@ class Command(BaseCommand):
                 demo_url="https://mail.edqs.online",
                 video_url="",
                 featured=False,
-                display_order=7,
+                display_order=9,
             ),
             dict(
                 slug="house-price-predictor-mlops",
@@ -574,7 +574,7 @@ class Command(BaseCommand):
                 demo_url="https://house.edqs.online",
                 video_url="",
                 featured=False,
-                display_order=8,
+                display_order=7,
             ),
             dict(
                 slug="portfolio-microservices",
@@ -611,8 +611,8 @@ class Command(BaseCommand):
                 github_url="https://github.com/Elvis-David-Quinteros-Siles/developer-portfolio",
                 demo_url="/",
                 video_url="",
-                featured=True,
-                display_order=9,
+                featured=False,
+                display_order=10,
             ),
             dict(
                 slug="aml-multiagent-platform",
@@ -678,7 +678,7 @@ class Command(BaseCommand):
                 demo_url="https://aml.edqs.online",
                 video_url="",
                 featured=True,
-                display_order=-1,
+                display_order=0,
             ),
         ]
         for data in projects:
@@ -820,6 +820,14 @@ class Command(BaseCommand):
                     "CI/CD (GitLab, Jenkins) y DevSecOps (SAST, DAST, SCA)."
                 ),
             ),
+            dict(
+                institution="Código Facilito · Udemy",
+                degree="Cursos",
+                field="Formación complementaria",
+                start_date=datetime.date(2024, 1, 1),
+                end_date=datetime.date(2024, 12, 31),
+                description="Python y Docker profesional (Código Facilito); Java y Angular (Udemy).",
+            ),
         ]
         for data in education:
             lookup = {
@@ -870,7 +878,7 @@ class Command(BaseCommand):
                 ),
                 cover_url="",
                 tags=["distributed-systems", "apis", "patterns"],
-                published=True,
+                published=False,  # contenido demo: oculto hasta tener artículos propios
                 published_at=now - datetime.timedelta(days=12),
                 reading_minutes=8,
             ),
@@ -910,7 +918,7 @@ class Command(BaseCommand):
                 ),
                 cover_url="",
                 tags=["distributed-systems", "patterns", "kafka"],
-                published=True,
+                published=False,  # contenido demo: oculto hasta tener artículos propios
                 published_at=now - datetime.timedelta(days=45),
                 reading_minutes=10,
             ),
@@ -952,7 +960,7 @@ class Command(BaseCommand):
                 ),
                 cover_url="",
                 tags=["observability", "django", "opentelemetry"],
-                published=True,
+                published=False,  # contenido demo: oculto hasta tener artículos propios
                 published_at=now - datetime.timedelta(days=90),
                 reading_minutes=9,
             ),

@@ -9,7 +9,8 @@ export const GET: APIRoute = async ({ site, url }) => {
 
   const entries: { path: string; changefreq: string; priority: string }[] = [
     { path: "/", changefreq: "monthly", priority: "1.0" },
-    { path: "/blog", changefreq: "weekly", priority: "0.8" },
+    // /blog solo entra al sitemap cuando hay artículos publicados
+    ...(posts.length > 0 ? [{ path: "/blog", changefreq: "weekly", priority: "0.8" }] : []),
     ...projects.map((slug) => ({
       path: `/projects/${encodeURIComponent(slug)}`,
       changefreq: "monthly",

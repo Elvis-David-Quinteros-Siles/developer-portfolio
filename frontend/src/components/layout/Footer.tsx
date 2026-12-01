@@ -32,11 +32,6 @@ export function Footer() {
 
         <nav aria-label="Enlaces del pie">
           <ul className="flex items-center gap-4">
-            <li>
-              <a href="/blog" className="text-sm text-muted transition-colors hover:text-accent">
-                Blog
-              </a>
-            </li>
             {profile.github_url && (
               <li>
                 <a
