@@ -36,7 +36,6 @@ export function Certifications() {
       aria-label="Certificaciones"
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
-      {/* Oculta mientras no haya certificaciones reales; si vuelve, renumerar Formación (07) y Contacto (08). */}
       <ParallaxWatermark text="06" />
       <ParallaxGlow tone="accent" className="-left-48 bottom-0" speed={0.25} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
@@ -65,7 +64,11 @@ export function Certifications() {
                           : " · sin vencimiento"}
                       </p>
                       <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-                        <Badge className="max-w-full truncate">{cert.credential_id}</Badge>
+                        {cert.credential_id ? (
+                          <Badge className="max-w-full truncate">{cert.credential_id}</Badge>
+                        ) : (
+                          <span />
+                        )}
                         {cert.credential_url && (
                           <a
                             href={cert.credential_url}

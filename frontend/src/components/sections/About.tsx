@@ -10,17 +10,17 @@ const PILLARS = [
   {
     icon: Wrench,
     title: "Especialidades",
-    text: "APIs en Go y Python/Django, GraphQL, PostgreSQL, sistemas event-driven y plataformas Kubernetes con GitOps.",
+    text: "Backend con Django y React/Next.js, seguridad de aplicaciones (SSO, 2FA, tokens cifrados), arquitecturas por eventos e integración de agentes de IA y LLMs (RAG, LangChain).",
   },
   {
     icon: Compass,
     title: "Cómo trabajo",
-    text: "Contratos primero, decisiones documentadas en ADRs y pipelines que convierten cada merge en un despliegue aburrido (en el buen sentido).",
+    text: "Pruebas automatizadas como red de seguridad (más de 900 en el SSO), desarrollo asistido por agentes de IA y despliegues reproducibles con Docker.",
   },
   {
     icon: Target,
     title: "Objetivo",
-    text: "Diseñar plataformas backend que un equipo pueda evolucionar sin miedo: observables, testeadas y con límites de dominio claros.",
+    text: "Construir sistemas seguros y observables que otros equipos puedan reutilizar: una plataforma común sobre la que nacen los siguientes sistemas.",
   },
 ] as const;
 
@@ -35,7 +35,7 @@ export function About() {
         <SectionHeading
           eyebrow="01 · sobre mí"
           title="Historia y filosofía"
-          description="Más de ocho años convirtiendo problemas de negocio en sistemas backend que aguantan producción."
+          description="De la docencia y el trabajo freelance al SSO institucional de la UAGRM en producción."
         />
 
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
@@ -43,10 +43,10 @@ export function About() {
             <Parallax speed={0.05} className="space-y-5 leading-relaxed text-muted">
               <p>{profile.bio}</p>
               <p>
-                Empecé entregando MVPs para startups y terminé diseñando plataformas: gateways con
-                rate limiting, pipelines de eventos y clusters Kubernetes reconciliados desde Git.
-                Cada etapa me dejó la misma lección: la arquitectura correcta es la que hace barato
-                el próximo cambio.
+                Empecé como auxiliar de cátedra y desarrollador freelance, pasé por el ERP
+                corporativo de Grupo Venado y hoy, en el DTIC de la UAGRM, soy el responsable del
+                inicio de sesión único que da acceso a sus sistemas, junto con la infraestructura
+                compartida y una librería base sobre la que se construyen los nuevos.
               </p>
               <figure className="relative mt-8 rounded-xl2 border border-line bg-surface/60 p-6">
                 <Quote className="absolute -top-3 left-6 size-6 text-accent" aria-hidden="true" />

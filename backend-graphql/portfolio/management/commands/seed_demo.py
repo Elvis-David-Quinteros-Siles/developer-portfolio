@@ -64,22 +64,22 @@ class Command(BaseCommand):
         if Profile.objects.exists() and not refresh:
             return 0
         defaults = dict(
-            full_name="Elvis Quinteros",
-            headline="Ingeniero de Software Backend · Arquitectura de Sistemas Distribuidos",
+            full_name="Elvis David Quinteros Siles",
+            headline="Ingeniero de Software · IA aplicada y Backend",
             bio=(
-                "Ingeniero de software con más de 8 años diseñando y operando sistemas "
-                "backend de alta disponibilidad. Especializado en arquitecturas orientadas "
-                "a eventos, APIs (REST y GraphQL) y plataformas cloud-native sobre "
-                "Kubernetes. Me interesa la intersección entre diseño de dominio (DDD), "
-                "observabilidad y entrega continua: sistemas que se pueden razonar, medir "
-                "y evolucionar con seguridad."
+                "Desarrollador con enfoque en backend e IA aplicada, responsable del inicio "
+                "de sesión único (SSO) institucional de la UAGRM en producción. Especializado "
+                "en Django y React/Next.js, con experiencia en seguridad de aplicaciones (2FA, "
+                "tokens cifrados, control de sesiones), arquitecturas por eventos e integración "
+                "de agentes de IA y modelos de lenguaje (RAG, LangChain). Despliegue con Docker; "
+                "certificado en Scrum y Diplomado en DevSecOps."
             ),
             photo_url="",  # sin foto en media/: el Hero muestra su placeholder
             cv_url="/cv.pdf",  # servido por el frontend (public/cv.pdf)
             github_url="https://github.com/10ElvisDqs",
             linkedin_url="https://www.linkedin.com/in/elvis-david-quinteros-siles-2939a6225",
             email="dquinteros630@gmail.com",
-            location="Santa Cruz de la Sierra, Bolivia",
+            location="Warnes, Santa Cruz, Bolivia",
             philosophy=(
                 "Creo en la arquitectura como una disciplina de decisiones explícitas: "
                 "cada dependencia, cada contrato y cada trade-off debe estar escrito y "
@@ -102,45 +102,50 @@ class Command(BaseCommand):
     def _seed_skills(self, refresh: bool) -> int:
         created = 0
         data = {
-            ("Lenguajes", "lenguajes", 1): [
-                ("Go", "simple-icons:go", 5, "6.0", "Servicios de alto rendimiento, CLIs y workers concurrentes"),
-                ("Python", "simple-icons:python", 5, "8.0", "Backends Django/FastAPI, tooling y automatización"),
-                ("TypeScript", "simple-icons:typescript", 4, "5.0", "APIs Node y tipado de contratos compartidos"),
-                ("SQL", "simple-icons:postgresql", 5, "8.0", "Modelado, tuning de consultas y planes de ejecución"),
+            ("Backend", "backend", 1): [
+                ("Django (DRF, GraphQL)", "simple-icons:django", 5, "3.0", "SSO institucional, APIs REST/GraphQL, Celery y librería core propia (SSO, permisos, auditoría)"),
+                ("APIs REST", "lucide:network", 5, "4.0", "Integración entre módulos de ERP, sistemas institucionales y aplicaciones externas"),
+                ("ASP.NET Core", "simple-icons:dotnet", 3, "2.0", "APIs RESTful en proyectos freelance"),
+                ("Laravel", "simple-icons:laravel", 3, "2.0", "APIs RESTful en proyectos freelance"),
+                ("Spring Boot", "simple-icons:springboot", 3, "2.0", "APIs RESTful; e-commerce con pagos PayPal verificados en el backend"),
+                ("Nest.js", "simple-icons:nestjs", 3, "2.0", "APIs RESTful con TypeScript"),
             ],
-            ("Backend & APIs", "backend-apis", 2): [
-                ("Django", "simple-icons:django", 5, "7.0", "ORM avanzado, Celery y despliegues productivos"),
-                ("GraphQL", "simple-icons:graphql", 4, "4.0", "Schemas federables, DataLoaders y diseño de contratos"),
-                ("gRPC", "simple-icons:trpc", 3, "3.0", "Comunicación interna de baja latencia entre servicios"),
-                ("REST / OpenAPI", "simple-icons:openapiinitiative", 5, "8.0", "Diseño contract-first y versionado de APIs"),
+            ("Frontend", "frontend", 2): [
+                ("React", "simple-icons:react", 4, "3.0", "Interfaces de los sistemas del DTIC y proyectos propios"),
+                ("Next.js", "simple-icons:nextdotjs", 4, "2.0", "Frontend del SSO AdminCentral y del blog full stack"),
+                ("TypeScript", "simple-icons:typescript", 4, "3.0", "Tipado estricto en frontend y Nest.js"),
+                ("Angular", "simple-icons:angular", 3, "2.0", "Panel y tienda del e-commerce con Spring Boot"),
             ],
-            ("Datos & Mensajería", "datos-mensajeria", 3): [
-                ("PostgreSQL", "simple-icons:postgresql", 5, "8.0", "Particionado, índices parciales/GIN y replicación"),
-                ("Redis", "simple-icons:redis", 4, "6.0", "Cache, rate-limiting y colas ligeras"),
-                ("Apache Kafka", "simple-icons:apachekafka", 4, "4.0", "Event streaming, exactly-once y esquemas Avro"),
-                ("RabbitMQ", "simple-icons:rabbitmq", 3, "3.0", "Colas de trabajo y patrones de reintento"),
+            ("Bases de datos", "databases", 3): [
+                ("PostgreSQL", "simple-icons:postgresql", 5, "4.0", "Base principal de los sistemas del DTIC; modelado y optimización de consultas"),
+                ("SQL Server", "simple-icons:microsoftsqlserver", 4, "4.0", "ERP Suite Venado y docencia en Base de Datos II"),
+                ("MySQL", "simple-icons:mysql", 4, "3.0", "Proyectos freelance"),
+                ("Redis", "simple-icons:redis", 4, "2.0", "Sesiones, cache y broker de tareas"),
+                ("MongoDB", "simple-icons:mongodb", 3, "1.0", "Integraciones del ERP Suite Venado"),
+                ("Informix", "lucide:database", 2, "1.0", "Consultas sobre bases de datos Informix"),
             ],
-            ("DevOps & Cloud", "devops-cloud", 4): [
-                ("Docker", "simple-icons:docker", 5, "7.0", "Imágenes multi-stage, hardening y compose"),
-                ("Kubernetes", "simple-icons:kubernetes", 4, "5.0", "Operación de clusters, HPA y GitOps"),
-                ("Terraform", "simple-icons:terraform", 4, "4.0", "Infraestructura como código multi-cloud"),
-                ("GitHub Actions", "simple-icons:githubactions", 4, "5.0", "Pipelines CI/CD con gates de calidad"),
+            ("DevOps / Infraestructura", "devops", 4): [
+                ("Docker", "simple-icons:docker", 5, "3.0", "Despliegues con contenedores sin root, compose y multi-stage"),
+                ("Nginx", "simple-icons:nginx", 4, "2.0", "Proxy inverso, TLS y publicación de servicios"),
+                ("RabbitMQ", "simple-icons:rabbitmq", 4, "1.0", "Bus de eventos compartido entre los sistemas del DTIC"),
+                ("MinIO / SeaweedFS", "lucide:harddrive", 4, "2.0", "Almacenamiento de objetos con URLs prefirmadas y credenciales por sistema"),
+                ("Observabilidad", "simple-icons:grafana", 4, "1.0", "Prometheus, Grafana y Loki: métricas, logs y alertas"),
+                ("CI/CD", "simple-icons:jenkins", 3, "1.5", "Jenkins, GitLab CI y GitHub Actions"),
+                ("Kubernetes", "simple-icons:kubernetes", 3, "1.0", "k3s con GitOps (Argo CD) en proyectos propios"),
+                ("Nube (Azure, AWS, GCP)", "lucide:cloud", 3, "1.0", "Diplomado en DevSecOps"),
             ],
-            ("Arquitectura & Metodologías", "arquitectura-metodologias", 5): [
-                ("Domain-Driven Design", "simple-icons:diagramsdotnet", 4, "5.0", "Bounded contexts, agregados y lenguaje ubicuo"),
-                ("Arquitectura Hexagonal", "simple-icons:hexo", 4, "5.0", "Puertos y adaptadores; dominio independiente del framework"),
-                ("CQRS / Event Sourcing", "simple-icons:eventstore", 3, "3.0", "Separación de lectura/escritura y proyecciones"),
+            ("IA y productividad", "ia-automatizacion", 5): [
+                ("Desarrollo asistido por agentes", "lucide:bot", 5, "1.5", "Claude Code en el día a día, de la especificación a las pruebas"),
+                ("RAG", "lucide:brain", 4, "1.5", "Chatbot institucional de WhatsApp sobre documentos de la UAGRM"),
+                ("LangChain / LangGraph", "lucide:workflow", 4, "1.5", "Agentes de IA para triage AML y recomendador con LLM"),
+                ("LLMs locales (Ollama)", "simple-icons:ollama", 3, "1.5", "Modelos self-hosted y embeddings privados"),
             ],
-            ("Observabilidad & Calidad", "observabilidad-calidad", 6): [
-                ("Prometheus", "simple-icons:prometheus", 4, "4.0", "Métricas, alerting y SLOs"),
-                ("Grafana", "simple-icons:grafana", 4, "4.0", "Dashboards y correlación métricas/logs/trazas"),
-                ("OpenTelemetry", "simple-icons:opentelemetry", 3, "2.5", "Trazabilidad distribuida extremo a extremo"),
-            ],
-            ("IA & Automatización", "ia-automatizacion", 7): [
-                ("IA Generativa / LLMs", "lucide:brain", 4, "2.0", "Integración de LLMs (Claude, GPT), prompt engineering y RAG"),
-                ("Automatización", "lucide:workflow", 4, "4.0", "Automatización de procesos y flujos de trabajo end-to-end"),
-                ("n8n", "simple-icons:n8n", 4, "2.0", "Workflows automatizados, integraciones API y agentes IA"),
-                ("Ollama", "simple-icons:ollama", 3, "1.5", "LLMs locales self-hosted, embeddings y despliegues privados"),
+            ("Seguridad / Metodologías", "seguridad-metodologias", 6): [
+                ("SSO", "lucide:keyround", 5, "1.0", "AdminCentral: autenticación centralizada de los sistemas del DTIC"),
+                ("2FA", "lucide:shieldcheck", 4, "1.0", "Segundo factor, sesión única con revocación y control de dispositivos"),
+                ("JWT / JWE", "lucide:lock", 4, "2.0", "Tokens cifrados por sistema y atados al cliente"),
+                ("DevSecOps (SAST, DAST, SCA)", "lucide:shieldcheck", 3, "1.5", "Diplomado en DevSecOps Essentials"),
+                ("Scrum", "lucide:users", 4, "2.0", "Scrum Foundation Professional (SFPC)"),
             ],
         }
         for (cat_name, cat_slug, order), skills in data.items():
@@ -687,57 +692,72 @@ class Command(BaseCommand):
         created = 0
         experiences = [
             dict(
-                company="Nubeo Technologies",
-                role="Arquitecto de Software Senior",
-                location="Remoto (LATAM)",
-                start_date=datetime.date(2022, 3, 1),
+                company="DTIC, UAGRM",
+                role="Desarrollador de Software",
+                location="Santa Cruz, Bolivia",
+                start_date=datetime.date(2026, 1, 1),
                 end_date=None,
                 description=(
-                    "Responsable de la arquitectura de la plataforma de pagos y del "
-                    "programa de modernización técnica (12 ingenieros, 3 squads)."
+                    "Único responsable de AdminCentral, el inicio de sesión único (SSO) institucional "
+                    "que da acceso a los sistemas del DTIC, y desarrollador de varios sistemas que se "
+                    "apoyan en él."
                 ),
                 achievements=[
-                    "Diseñé la arquitectura event-driven que procesa +1.200 tx/s con p99 < 180 ms",
-                    "Implanté ADRs y contract-testing como práctica estándar de los equipos",
-                    "Reduje el costo de infraestructura 32% con autoscaling y right-sizing en Kubernetes",
+                    "AdminCentral (SSO institucional): diseñé, desarrollé y mantengo la autenticación centralizada de los sistemas del DTIC (Django, Next.js, PostgreSQL, Redis, RabbitMQ). Conecté 5 sistemas —Certificaciones, Tribunal, Expociencia, Consanguinidad y Archivos— y capacité al equipo en su uso.",
+                    "Seguridad del SSO: tokens cifrados por sistema y atados al cliente, 2FA, sesión única con revocación en todos los sistemas, control de dispositivos, horarios de acceso y auditoría; respaldado por más de 900 pruebas automatizadas.",
+                    "Infraestructura compartida: unifiqué el almacenamiento y el bus de eventos (SeaweedFS, RabbitMQ) con métricas, logs y alertas (Prometheus, Grafana, Loki), reemplazando 4 instancias con credencial root compartida por un esquema con credenciales y respaldos verificados por sistema.",
+                    "Sistema de Auxiliares de Docencia (RR. HH.): flujo de informes de ayudantía con aprobación en cadena (docentes, directores de carrera, vicedecanos y decanos) y generación de planillas; atiende a ~1.950 auxiliares de las 18 facultades.",
+                    "Chatbot de WhatsApp con IA: asistente con RAG sobre documentos institucionales que atiende consultas de estudiantes; panel de administración y API para integrarlo en otras webs.",
+                    "Certificados Digitales: emisión masiva de certificados con plantillas, envío automático por correo y QR de validación pública, más una API para que otros sistemas (Portal Web, Tribunal de Justicia) emitan los suyos.",
+                    "Servicio de carga de archivos: servicio centralizado que el resto de sistemas consume guardando solo un identificador; subida directa con URLs prefirmadas, carga por partes, verificación del tipo real, escaneo antivirus y miniaturas.",
+                    "Base técnica y calidad: plantilla base y librería core (SSO, permisos y auditoría) para acelerar nuevos sistemas, con despliegue en Docker y Nginx sobre contenedores sin root.",
                 ],
-                tech=["Go", "Kafka", "PostgreSQL", "Kubernetes", "Terraform", "Prometheus"],
+                tech=["Django", "Next.js", "PostgreSQL", "Redis", "RabbitMQ", "SeaweedFS", "Prometheus", "Grafana", "Loki", "Docker", "Nginx"],
                 display_order=1,
             ),
             dict(
-                company="Andina Digital Labs",
-                role="Ingeniero Backend Senior",
-                location="Santa Cruz de la Sierra, Bolivia",
-                start_date=datetime.date(2019, 6, 1),
-                end_date=datetime.date(2022, 2, 28),
-                description=(
-                    "Desarrollo de APIs y servicios para banca digital: onboarding, "
-                    "scoring y notificaciones transaccionales."
-                ),
+                company="Grupo Venado · Área de Sistemas",
+                role="Pasante",
+                location="Santa Cruz, Bolivia",
+                start_date=datetime.date(2025, 3, 1),
+                end_date=datetime.date(2025, 9, 30),
+                description="Desarrollo sobre el ERP corporativo Suite Venado.",
                 achievements=[
-                    "Lideré la migración del core de notificaciones a colas con reintentos idempotentes (99.98% de entrega)",
-                    "Diseñé la API GraphQL de onboarding consumida por 4 clientes distintos",
-                    "Introduje observabilidad con OpenTelemetry, reduciendo el MTTR de 3 h a 25 min",
+                    "Desarrollo de nuevas funcionalidades del ERP Suite Venado, mejorando la usabilidad y automatización de procesos internos.",
+                    "Implementación de APIs RESTful con Django entre módulos del ERP y aplicaciones externas, con optimización de bases de datos PostgreSQL, SQL Server y MongoDB.",
                 ],
-                tech=["Python", "Django", "Celery", "GraphQL", "Redis", "RabbitMQ", "Docker"],
+                tech=["Django", "PostgreSQL", "SQL Server", "MongoDB"],
                 display_order=2,
             ),
             dict(
-                company="Soluciones Tigre SRL",
-                role="Desarrollador Backend",
-                location="Santa Cruz de la Sierra, Bolivia",
-                start_date=datetime.date(2016, 8, 1),
-                end_date=datetime.date(2019, 5, 31),
+                company="Freelance",
+                role="Desarrollador Full Stack",
+                location="Santa Cruz, Bolivia",
+                start_date=datetime.date(2023, 1, 1),
+                end_date=None,
+                description="Desarrollo de aplicaciones web y móviles, mejorando funcionalidad y experiencia de usuario.",
+                achievements=[
+                    "APIs RESTful con Laravel, ASP.NET Core, Spring Boot y Nest.js.",
+                    "Bases de datos PostgreSQL, MySQL y SQL Server con optimización de consultas, y despliegue con Docker.",
+                ],
+                tech=["Laravel", "ASP.NET Core", "Spring Boot", "Nest.js", "PostgreSQL", "MySQL", "SQL Server", "Docker"],
+                display_order=3,
+            ),
+            dict(
+                company="Ingeniería en Sistemas, UAGRM",
+                role="Auxiliar de Cátedra",
+                location="Montero, Bolivia",
+                start_date=datetime.date(2023, 1, 1),
+                end_date=datetime.date(2025, 12, 31),
                 description=(
-                    "Desarrollo de sistemas de gestión logística y facturación para "
-                    "clientes del sector retail y transporte."
+                    "Apoyo docente en Programación I y II (C++), Estructuras de Datos (Java, C++) y "
+                    "Base de Datos II (SQL Server, Python, Pandas)."
                 ),
                 achievements=[
-                    "Automaticé la facturación electrónica de 3 clientes grandes (de 2 días manuales a 1 hora)",
-                    "Optimicé consultas críticas de inventario (de 40 s a < 500 ms) con índices y particionado",
+                    "Diseño de ejercicios prácticos y mentoría en proyectos de estudiantes.",
                 ],
-                tech=["Python", "Django", "PostgreSQL", "Linux", "Nginx"],
-                display_order=3,
+                tech=["C++", "Java", "SQL Server", "Python", "Pandas"],
+                display_order=4,
             ),
         ]
         for data in experiences:
@@ -753,10 +773,24 @@ class Command(BaseCommand):
     # ------------------------------------------------------ certifications --
     def _seed_certifications(self, refresh: bool) -> int:
         created = 0
-        # Solo certificaciones reales y verificables. El contenido demo original traía credenciales
-        # inventadas (CKA, AWS SAA, PSM I): se eliminaron. Agregar aquí las reales, con su URL de
-        # verificación individual.
-        certifications: list[dict] = []
+        # Solo certificaciones reales. Las demo originales (CKA, AWS SAA, PSM I) eran inventadas.
+        certifications: list[dict] = [
+            dict(
+                name="Científico de Datos en Python",
+                issuer="DataCamp",
+                issue_date=datetime.date(2025, 11, 1),
+            ),
+            dict(
+                name="Ingeniero de Datos en Python",
+                issuer="DataCamp",
+                issue_date=datetime.date(2025, 5, 1),
+            ),
+            dict(
+                name="Scrum Foundation Professional Certificate (SFPC)",
+                issuer="Certiprof",
+                issue_date=datetime.date(2024, 1, 1),
+            ),
+        ]
         for data in certifications:
             lookup = {"name": data.pop("name"), "issuer": data.pop("issuer")}
             _, was_created = _upsert(Certification, lookup, data, refresh)
@@ -769,24 +803,21 @@ class Command(BaseCommand):
         education = [
             dict(
                 institution="Universidad Autónoma Gabriel René Moreno (UAGRM)",
-                degree="Ingeniería en Sistemas",
-                field="Ingeniería de Software",
-                start_date=datetime.date(2011, 2, 1),
-                end_date=datetime.date(2016, 12, 15),
-                description=(
-                    "Tesis: plataforma de monitoreo distribuido para laboratorios "
-                    "universitarios con colas de mensajes y tableros en tiempo real."
-                ),
+                degree="Licenciatura",
+                field="Ingeniería en Sistemas",
+                start_date=datetime.date(2020, 8, 1),
+                end_date=datetime.date(2025, 1, 31),
+                description="Auxiliar de cátedra de 2023 a 2025 en programación, estructuras de datos y bases de datos.",
             ),
             dict(
-                institution="Universidad Privada de Santa Cruz de la Sierra (UPSA)",
-                degree="Diplomado en Arquitectura de Software",
-                field="Arquitectura y diseño de sistemas distribuidos",
-                start_date=datetime.date(2020, 3, 1),
-                end_date=datetime.date(2020, 12, 10),
+                institution="UAGRM School of Engineering (SOE)",
+                degree="Diplomado",
+                field="DevSecOps Essentials",
+                start_date=datetime.date(2025, 4, 1),
+                end_date=datetime.date(2025, 8, 31),
                 description=(
-                    "Énfasis en DDD, microservicios, mensajería y patrones de "
-                    "integración empresarial (EIP)."
+                    "Nube (Azure, AWS, GCP), IaC (Terraform, Ansible), Docker y Kubernetes, "
+                    "CI/CD (GitLab, Jenkins) y DevSecOps (SAST, DAST, SCA)."
                 ),
             ),
         ]

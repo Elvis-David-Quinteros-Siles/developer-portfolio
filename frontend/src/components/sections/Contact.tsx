@@ -101,11 +101,11 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
       aria-label="Contacto"
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
-      <ParallaxWatermark text="07" />
+      <ParallaxWatermark text="08" />
       <ParallaxGlow tone="violet" className="bottom-0 left-1/2 -translate-x-1/2" speed={0.35} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
-          eyebrow="07 · contacto"
+          eyebrow="08 · contacto"
           title="Hablemos"
           description="¿Un proyecto, una vacante o una duda de arquitectura? Respondo en menos de 48h."
         />
