@@ -465,7 +465,7 @@ class Command(BaseCommand):
                     "no por carpeta) y visibilidad centralizada de métricas, logs y alertas."
                 ),
                 stack=["RabbitMQ", "Prometheus", "Alertmanager", "Grafana", "Loki", "Alloy", "Docker"],
-                image_url="",
+                image_url="/projects/infraestructura-core-observabilidad.webp",
                 architecture_diagram_url="",
                 github_url="",
                 demo_url="",

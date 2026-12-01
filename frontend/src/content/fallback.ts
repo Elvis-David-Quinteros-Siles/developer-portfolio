@@ -657,7 +657,7 @@ export const fallbackProjects: Project[] = [
       "Alloy",
       "Docker",
     ],
-    image_url: null,
+    image_url: "/projects/infraestructura-core-observabilidad.webp",
     architecture_diagram_url: null,
     github_url: null,
     demo_url: null,
