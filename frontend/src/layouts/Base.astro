@@ -20,7 +20,7 @@ interface Props {
   /** Título de la página; se le añade « · Elvis Quinteros». Sin él, el título base. */
   title?: string;
   description?: string;
-  /** Imagen Open Graph (ruta absoluta o URL). */
+  /** Imagen Open Graph (ruta absoluta o URL). Por defecto, la del idioma. */
   image?: string;
   type?: "website" | "article";
   /** Páginas de error: no se indexan ni declaran canonical. */
@@ -32,7 +32,7 @@ interface Props {
 const {
   title,
   description = t.layout.meta.description,
-  image = "/og.png",
+  image = t.layout.meta.ogImage,
   type = "website",
   noindex = false,
   jsonLd,
@@ -76,7 +76,7 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />
     {
-      image === "/og.png" && (
+      image === t.layout.meta.ogImage && (
         <>
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />

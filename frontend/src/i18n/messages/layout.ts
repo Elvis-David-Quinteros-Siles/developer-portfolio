@@ -7,6 +7,8 @@ export const layout = defineMessages({
       title: "Elvis Quinteros — Backend Engineer · Software Architect · DevOps",
       description:
         "Portfolio de Elvis Quinteros: ingeniería backend, arquitectura de software (Clean Architecture, DDD, microservicios) y DevOps (Docker, Kubernetes, CI/CD).",
+      /** Imagen Open Graph por defecto (la genera scripts/generate-og.mjs). */
+      ogImage: "/og.png",
     },
     skipToContent: "Saltar al contenido",
     nav: {
@@ -48,6 +50,7 @@ export const layout = defineMessages({
       title: "Elvis Quinteros — Backend Engineer · Software Architect · DevOps",
       description:
         "Elvis Quinteros' portfolio: backend engineering, software architecture (Clean Architecture, DDD, microservices) and DevOps (Docker, Kubernetes, CI/CD).",
+      ogImage: "/og-en.png",
     },
     skipToContent: "Skip to content",
     nav: {
