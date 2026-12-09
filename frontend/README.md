@@ -97,6 +97,9 @@ const { t, href, format } = useI18n();
   en `messages/index.ts`.
 - **Idioma nuevo:** añadirlo a `LOCALES` y `LOCALE_META`; el typecheck marca cada
   catálogo y cada `Record<Locale, …>` (p. ej. `content/index.ts`) que falte.
+- **CV por idioma:** `layout.nav.cvHref` (`/cv.pdf`, `/cv-en.pdf`). El CV en
+  inglés se genera desde `brand/cv-en.html` con `scripts/render-cv.py` (el
+  comando con Docker está en la cabecera del HTML).
 - **Contenido de la API:** se pide con `?lang=<locale>` (salvo el idioma por
   defecto), las claves de React Query (`lib/queryKeys.ts`) y la caché SSR
   incluyen el idioma, y el fallback local sale de `content/index.ts`.

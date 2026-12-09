@@ -66,7 +66,7 @@ export const layout = defineMessages({
         architecture: "Architecture",
         contact: "Contact",
       },
-      cvHref: "/cv.pdf",
+      cvHref: "/cv-en.pdf",
       cvAriaLabel: "Download CV as PDF",
       cvMobile: "Download CV",
       openMenu: "Open menu",
