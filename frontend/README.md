@@ -101,8 +101,13 @@ const { t, href, format } = useI18n();
   inglés se genera desde `brand/cv-en.html` con `scripts/render-cv.py` (el
   comando con Docker está en la cabecera del HTML).
 - **Contenido de la API:** se pide con `?lang=<locale>` (salvo el idioma por
-  defecto), las claves de React Query (`lib/queryKeys.ts`) y la caché SSR
-  incluyen el idioma, y el fallback local sale de `content/index.ts`.
+  defecto); la API devuelve cada campo traducido o, si falta, el español
+  (contrato en `docs/I18N-CONTENT.md`). Las claves de React Query
+  (`lib/queryKeys.ts`) y la caché SSR incluyen el idioma.
+- **Fallback local:** `content/fallback.ts` (español, a mano) y
+  `content/fallback.<lang>.ts`, generado desde la API con
+  `scripts/generate-fallback.py <lang>` (comando con Docker en su cabecera).
+  Regenerarlo tras cambiar traducciones.
 
 ## Estructura
 

@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { fallbackContent as es } from "@/content/fallback";
+import { fallbackContent as en } from "@/content/fallback.en";
 import type { PortfolioContent } from "@/content/types";
 import type { Post, Project } from "@/types/api";
 
@@ -9,11 +10,12 @@ export type { PortfolioContent } from "@/content/types";
  * Contenido local por idioma: lo que se pinta si la API no responde. Un
  * idioma nuevo añade aquí su módulo (el tipo obliga a que no falte ninguno).
  *
- * TODO(i18n fase 4): `en` apunta al español hasta tener content/fallback.en.ts.
+ * `es` se mantiene a mano; el resto lo genera scripts/generate-fallback.py
+ * desde la API, para que las traducciones vivan en un solo sitio.
  */
 const contentByLocale: Record<Locale, PortfolioContent> = {
   es,
-  en: es,
+  en,
 };
 
 export function getFallbackContent(locale: Locale): PortfolioContent {
