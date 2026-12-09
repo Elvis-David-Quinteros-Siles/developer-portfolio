@@ -10,9 +10,9 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
+import { LabIntro } from "@/components/sections/LabIntro";
 import { HoloAR } from "@/components/sections/HoloAR";
 import { Projects } from "@/components/sections/Projects";
-import { Showcase } from "@/components/sections/Showcase";
 import { Skills } from "@/components/sections/Skills";
 import { StockNova } from "@/components/sections/StockNova";
 
@@ -26,9 +26,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Showcase />
       <Experience />
       <Projects />
+      <LabIntro />
       <AmlMlops />
       <HoloAR />
       <AnimeRecommender />

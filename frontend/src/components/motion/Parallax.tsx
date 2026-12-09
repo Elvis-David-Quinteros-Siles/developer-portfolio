@@ -79,29 +79,3 @@ export function ParallaxGlow({ tone = "accent", className, speed = 0.3 }: Parall
     </div>
   );
 }
-
-interface ParallaxWatermarkProps {
-  /** Texto grande en mono (p.ej. "03"). */
-  text: string;
-  className?: string;
-}
-
-/**
- * Número de sección gigante en marca de agua; se mueve más lento que el
- * contenido para anclar la sensación de profundidad en todas las secciones.
- */
-export function ParallaxWatermark({ text, className }: ParallaxWatermarkProps) {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <Parallax
-        speed={0.35}
-        className={cn(
-          "absolute -top-6 right-3 select-none font-mono text-[11rem] font-bold leading-none tracking-tighter text-ink/[0.035] sm:text-[16rem] lg:right-8",
-          className,
-        )}
-      >
-        {text}
-      </Parallax>
-    </div>
-  );
-}

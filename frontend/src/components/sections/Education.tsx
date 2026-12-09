@@ -2,7 +2,7 @@ import { GraduationCap } from "lucide-react";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Languages } from "@/components/sections/Languages";
-import { ParallaxGlow, ParallaxWatermark } from "@/components/motion/Parallax";
+import { ParallaxGlow } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { useEducation } from "@/hooks/usePortfolioData";
 import type { Formatters } from "@/i18n/format";
@@ -31,7 +31,6 @@ export function Education() {
       aria-label={t.education.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden"
     >
-      <ParallaxWatermark text="07" />
       <ParallaxGlow tone="ember" className="-right-48 top-0" speed={0.2} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading

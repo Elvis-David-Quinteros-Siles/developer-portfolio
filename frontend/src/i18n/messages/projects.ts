@@ -11,6 +11,11 @@ export const projects = defineMessages({
         "Sistemas reales con problema, solución y resultado. Cada uno tiene su historia técnica completa.",
     },
     featured: "destacado",
+    viewCase: "Ver caso completo",
+    more: {
+      title: "Más proyectos",
+      ariaLabel: "Otros proyectos",
+    },
     cardAriaLabel: (title: string) => `Ver detalle del proyecto ${title}`,
     cover: {
       alt: (title: string) => `Portada del proyecto ${title}`,
@@ -26,6 +31,11 @@ export const projects = defineMessages({
         "Real systems with a problem, a solution and an outcome. Each one has its full technical story.",
     },
     featured: "featured",
+    viewCase: "Read the full case",
+    more: {
+      title: "More projects",
+      ariaLabel: "Other projects",
+    },
     cardAriaLabel: (title: string) => `View details of the ${title} project`,
     cover: {
       alt: (title: string) => `Cover of the ${title} project`,

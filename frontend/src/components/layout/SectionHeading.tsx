@@ -1,21 +1,57 @@
-import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
+import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
-  /** Etiqueta técnica en mono, p.ej. "02 · skills". */
+  /** Etiqueta en mono. Con número ("02 · stack") se muestra como índice. */
   eyebrow: string;
   title: string;
   description?: string;
+  className?: string;
+  /** "md" para subsecciones (las demos dentro del laboratorio). */
+  size?: "lg" | "md";
 }
 
-export function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
+/** "02 · stack" → { index: "02", label: "stack" }; sin número, todo es label. */
+function splitEyebrow(eyebrow: string): { index?: string; label: string } {
+  const match = /^(\d{2})\s*·\s*(.+)$/.exec(eyebrow);
+  const [, index, label] = match ?? [];
+  return index && label ? { index, label } : { label: eyebrow };
+}
+
+/**
+ * Encabezado de sección editorial: índice + filete dorado + etiqueta en mono,
+ * titular en serif de display y entradilla. Sin parallax: el texto que se lee
+ * no debe moverse con el scroll.
+ */
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  className,
+  size = "lg",
+}: SectionHeadingProps) {
+  const { index, label } = splitEyebrow(eyebrow);
+
   return (
-    <Parallax speed={-0.06} className="relative mb-12 max-w-2xl">
-      <Reveal>
-        <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
-        <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">{title}</h2>
-        {description && <p className="mt-3 leading-relaxed text-muted">{description}</p>}
-      </Reveal>
-    </Parallax>
+    <Reveal className={cn("relative mb-14 max-w-3xl", className)}>
+      <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
+        {index && <span className="text-accent">{index}</span>}
+        <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-accent to-transparent" />
+        <span className="text-muted">{label}</span>
+      </p>
+      <h2
+        className={cn(
+          "font-display text-balance leading-[1.02] text-ink",
+          size === "lg" ? "text-[2.6rem] sm:text-6xl" : "text-4xl sm:text-5xl",
+        )}
+      >
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted">
+          {description}
+        </p>
+      )}
+    </Reveal>
   );
 }

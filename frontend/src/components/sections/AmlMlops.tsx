@@ -52,9 +52,10 @@ export function AmlMlops() {
 
   return (
     <section id="aml-mlops" aria-label={m.ariaLabel} className="relative scroll-mt-20 overflow-hidden">
-      <ParallaxGlow tone="success" className="-left-40 top-1/3" speed={0.3} />
+      <ParallaxGlow tone="ember" className="-left-40 top-1/3" speed={0.3} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
+          size="md"
           eyebrow={m.eyebrow}
           title={m.title}
           description={m.description}

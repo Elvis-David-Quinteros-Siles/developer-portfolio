@@ -19,7 +19,7 @@ type NavLinkKey = keyof Messages["layout"]["nav"]["links"];
 const NAV_LINKS: ReadonlyArray<{ to: string; key: NavLinkKey }> = [
   { to: "/#experience", key: "experience" },
   { to: "/#projects", key: "projects" },
-  { to: "/#aml-mlops", key: "lab" },
+  { to: "/#lab", key: "lab" },
   { to: "/#skills", key: "skills" },
   { to: "/#about", key: "about" },
 ];

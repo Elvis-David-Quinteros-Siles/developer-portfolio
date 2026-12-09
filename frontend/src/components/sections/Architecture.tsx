@@ -14,7 +14,7 @@ import {
 import ReactMarkdown from "react-markdown";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
-import { Parallax, ParallaxGlow, ParallaxWatermark } from "@/components/motion/Parallax";
+import { Parallax, ParallaxGlow } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SystemDiagram } from "@/components/sections/SystemDiagram";
 import { Badge } from "@/components/ui/badge";
@@ -86,7 +86,6 @@ export function Architecture() {
       aria-label={architecture.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden"
     >
-      <ParallaxWatermark text="04" />
       <ParallaxGlow tone="ember" className="-right-56 top-1/3" speed={0.3} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading

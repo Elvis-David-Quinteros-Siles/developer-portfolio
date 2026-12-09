@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
-import { Parallax, ParallaxGlow, ParallaxWatermark } from "@/components/motion/Parallax";
+import { Parallax, ParallaxGlow } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -109,7 +109,6 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
       aria-label={m.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
-      <ParallaxWatermark text="08" />
       <ParallaxGlow tone="ember" className="bottom-0 left-1/2 -translate-x-1/2" speed={0.35} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading

@@ -1,7 +1,7 @@
 import { Compass, Quote, Target, Wrench } from "lucide-react";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
-import { Parallax, ParallaxGlow, ParallaxWatermark } from "@/components/motion/Parallax";
+import { Parallax, ParallaxGlow } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { Card, CardContent } from "@/components/ui/card";
 import { useProfile } from "@/hooks/usePortfolioData";
@@ -24,7 +24,6 @@ export function About() {
       aria-label={about.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden"
     >
-      <ParallaxWatermark text="05" />
       <ParallaxGlow tone="ember" className="-left-40 top-1/3" speed={0.25} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading

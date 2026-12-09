@@ -84,7 +84,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 pb-12 pt-28 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:pb-16 lg:pt-36">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 pb-12 pt-28 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:pb-16 lg:pt-36">
         <motion.div
           variants={container}
           initial="hidden"
@@ -126,8 +126,8 @@ export function Hero() {
               </span>
               {profile.full_name}
             </span>
-            <span className="block text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl">
-              {m.promiseLead} <span className="text-gradient">{m.promiseHighlight}</span>
+            <span className="font-display block text-balance text-[3.1rem] leading-[0.98] sm:text-7xl xl:text-[5.25rem]">
+              {m.promiseLead} <em>{m.promiseHighlight}</em>
             </span>
           </motion.h1>
 
@@ -155,20 +155,22 @@ export function Hero() {
                 {m.secondaryCta}
               </a>
             </Button>
-            {profile.github_url && (
-              <Button asChild variant="outline" size="icon" className="size-11">
-                <a href={profile.github_url} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                  <Github aria-hidden="true" />
-                </a>
-              </Button>
-            )}
-            {profile.linkedin_url && (
-              <Button asChild variant="outline" size="icon" className="size-11">
-                <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                  <Linkedin aria-hidden="true" />
-                </a>
-              </Button>
-            )}
+            <div className="flex gap-3">
+              {profile.github_url && (
+                <Button asChild variant="outline" size="icon" className="size-12">
+                  <a href={profile.github_url} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <Github aria-hidden="true" />
+                  </a>
+                </Button>
+              )}
+              {profile.linkedin_url && (
+                <Button asChild variant="outline" size="icon" className="size-12">
+                  <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <Linkedin aria-hidden="true" />
+                  </a>
+                </Button>
+              )}
+            </div>
           </motion.div>
           <motion.p variants={item} className="mt-3 font-mono text-xs text-faint">
             {m.reassurance}
@@ -195,7 +197,7 @@ export function Hero() {
             <div key={s.label} className="bg-surface/90 px-5 py-5 sm:px-6">
               <dt className="sr-only">{s.label}</dt>
               <dd>
-                <span className="block text-3xl font-bold tracking-tight text-accent sm:text-4xl">
+                <span className="font-display block text-5xl leading-none text-accent sm:text-6xl">
                   <CountUp value={s.value} suffix={s.suffix} />
                 </span>
                 <span className="mt-1 block text-sm leading-snug text-muted" aria-hidden="true">

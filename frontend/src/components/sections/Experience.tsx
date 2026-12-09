@@ -1,71 +1,113 @@
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ChevronDown } from "lucide-react";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
-import { Parallax, ParallaxGlow, ParallaxWatermark } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { useExperience } from "@/hooks/usePortfolioData";
 import { useI18n } from "@/i18n/I18nProvider";
+import { cn } from "@/lib/utils";
 
+/** Logros visibles por puesto; el resto queda a un clic (revelado progresivo). */
+const VISIBLE_ACHIEVEMENTS = 3;
+
+function Achievement({ text }: { text: string }) {
+  return (
+    <li className="flex gap-2.5 text-sm text-muted">
+      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+      <span className="leading-relaxed">{text}</span>
+    </li>
+  );
+}
+
+/**
+ * Trayectoria en dos columnas: fechas y empresa a la izquierda (se escanean
+ * de un vistazo), rol y logros a la derecha. El puesto actual se marca.
+ */
 export function Experience() {
   const { t, format } = useI18n();
+  const m = t.experience;
   const { data: experience } = useExperience();
   const sorted = [...experience].sort((a, b) => a.display_order - b.display_order);
 
   return (
-    <section
-      id="experience"
-      aria-label={t.experience.ariaLabel}
-      className="relative scroll-mt-20 overflow-hidden"
-    >
-      <ParallaxWatermark text="01" />
-      <ParallaxGlow tone="success" className="-left-56 bottom-0" speed={0.2} />
-      <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
+    <section id="experience" aria-label={m.ariaLabel} className="relative scroll-mt-20">
+      <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
         <SectionHeading
-          eyebrow={t.experience.heading.eyebrow}
-          title={t.experience.heading.title}
-          description={t.experience.heading.description}
+          eyebrow={m.heading.eyebrow}
+          title={m.heading.title}
+          description={m.heading.description}
         />
 
-        <ol className="relative ml-3 space-y-12 border-l border-line pl-8 sm:ml-6">
-          {sorted.map((exp, i) => (
-            <Reveal as="li" key={exp.id} delay={i * 0.08} className="relative">
-              <Parallax speed={i % 2 === 0 ? 0.04 : -0.04}>
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[2.42rem] top-1.5 size-3.5 rounded-full border-2 border-accent bg-bg shadow-[0_0_12px_rgb(var(--accent-rgb)/0.5)] sm:-left-[2.45rem]"
-                />
-                <p className="font-mono text-xs text-accent">
-                  {format.month(exp.start_date)} — {format.month(exp.end_date)}
-                </p>
-                <h3 className="mt-2 text-xl font-semibold text-ink">{exp.role}</h3>
-                <p className="mt-0.5 text-sm text-muted">
-                  {exp.company} <span className="text-faint">· {exp.location}</span>
-                </p>
-                <p className="mt-3 max-w-3xl leading-relaxed text-muted">{exp.description}</p>
+        <ol className="border-t border-line">
+          {sorted.map((exp, i) => {
+            const current = !exp.end_date;
+            const visible = exp.achievements.slice(0, VISIBLE_ACHIEVEMENTS);
+            const hidden = exp.achievements.slice(VISIBLE_ACHIEVEMENTS);
+            return (
+              <Reveal
+                as="li"
+                key={exp.id}
+                delay={i * 0.05}
+                className="grid gap-4 border-b border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10"
+              >
+                <div>
+                  <p className="font-mono text-xs text-muted">
+                    {format.month(exp.start_date)} — {format.month(exp.end_date)}
+                  </p>
+                  <p className="mt-2 font-semibold text-ink">{exp.company}</p>
+                  <p className="text-sm text-faint">{exp.location}</p>
+                  {current && (
+                    <Badge variant="success" className="mt-3">
+                      <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                      {m.current}
+                    </Badge>
+                  )}
+                </div>
 
-                {exp.achievements.length > 0 && (
-                  <ul className="mt-4 space-y-2">
-                    {exp.achievements.map((achievement) => (
-                      <li key={achievement} className="flex max-w-3xl gap-2.5 text-sm text-muted">
-                        <CheckCircle2
-                          className="mt-0.5 size-4 shrink-0 text-success"
+                <div className="max-w-3xl">
+                  <h3
+                    className={cn(
+                      "font-display text-3xl leading-tight",
+                      current ? "text-ink" : "text-ink/90",
+                    )}
+                  >
+                    {exp.role}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-muted">{exp.description}</p>
+
+                  {visible.length > 0 && (
+                    <ul className="mt-5 space-y-2.5">
+                      {visible.map((a) => (
+                        <Achievement key={a} text={a} />
+                      ))}
+                    </ul>
+                  )}
+                  {hidden.length > 0 && (
+                    <details className="group mt-2.5">
+                      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-sm font-medium text-accent hover:underline [&::-webkit-details-marker]:hidden">
+                        {m.showMore(hidden.length)}
+                        <ChevronDown
+                          className="size-4 transition-transform group-open:rotate-180"
                           aria-hidden="true"
                         />
-                        <span className="leading-relaxed">{achievement}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                      </summary>
+                      <ul className="mt-2.5 space-y-2.5">
+                        {hidden.map((a) => (
+                          <Achievement key={a} text={a} />
+                        ))}
+                      </ul>
+                    </details>
+                  )}
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {exp.tech.map((tech) => (
-                    <Badge key={tech}>{tech}</Badge>
-                  ))}
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {exp.tech.map((tech) => (
+                      <Badge key={tech}>{tech}</Badge>
+                    ))}
+                  </div>
                 </div>
-              </Parallax>
-            </Reveal>
-          ))}
+              </Reveal>
+            );
+          })}
         </ol>
       </div>
     </section>

@@ -29,7 +29,7 @@ export function CtaBand() {
             <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
               {m.eyebrow}
             </p>
-            <h2 className="text-balance text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="font-display text-balance text-4xl leading-[1.05] text-ink sm:text-5xl">
               {m.title}
             </h2>
             <p className="mt-4 max-w-xl text-pretty leading-relaxed text-muted">{m.text}</p>
