@@ -13,7 +13,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-surface/40">
+    <footer className="overflow-hidden border-t border-line bg-surface/40">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-10 sm:px-6 md:flex-row">
         <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
           <img
@@ -84,6 +84,13 @@ export function Footer() {
             </li>
           </ul>
         </nav>
+      </div>
+
+      {/* Firma: el nombre a todo el ancho, recortado por abajo, como cierre */}
+      <div aria-hidden="true" className="overflow-hidden">
+        <p className="font-display mx-auto max-w-[100rem] select-none whitespace-nowrap bg-gradient-to-b from-ink/25 to-transparent bg-clip-text px-4 text-center text-[17vw] leading-[0.8] text-transparent [margin-bottom:-0.12em]">
+          Elvis Quinteros
+        </p>
       </div>
     </footer>
   );

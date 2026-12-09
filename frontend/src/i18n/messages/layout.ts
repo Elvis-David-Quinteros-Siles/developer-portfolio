@@ -15,6 +15,7 @@ export const layout = defineMessages({
       ariaLabel: "Navegación principal",
       homeAriaLabel: "Elvis Quinteros — inicio",
       links: {
+        services: "Servicios",
         experience: "Experiencia",
         projects: "Proyectos",
         lab: "Laboratorio",
@@ -54,6 +55,7 @@ export const layout = defineMessages({
       ariaLabel: "Main navigation",
       homeAriaLabel: "Elvis Quinteros — home",
       links: {
+        services: "Services",
         experience: "Experience",
         projects: "Projects",
         lab: "Lab",

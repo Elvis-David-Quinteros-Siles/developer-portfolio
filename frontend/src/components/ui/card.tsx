@@ -6,7 +6,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        "card-sheen rounded-xl2 border border-line bg-surface/70 transition-colors duration-300 hover:border-line-strong",
+        "spotlight rounded-xl2 border border-line bg-surface/70 transition-colors duration-300 hover:border-line-strong",
         className,
       )}
       {...props}

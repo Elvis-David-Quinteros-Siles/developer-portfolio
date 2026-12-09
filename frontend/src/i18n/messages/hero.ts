@@ -26,6 +26,7 @@ export const hero = defineMessages({
       years: "años construyendo software",
       projects: "proyectos documentados aquí",
     },
+    stackLabel: "Tecnologías con las que trabajo",
     trustedBy: {
       label: "Software en producción para",
       names: ["UAGRM · DTIC", "Grupo Venado", "Clientes freelance"],
@@ -50,6 +51,7 @@ export const hero = defineMessages({
       years: "years building software",
       projects: "projects documented here",
     },
+    stackLabel: "Technologies I work with",
     trustedBy: {
       label: "Software in production for",
       names: ["UAGRM · DTIC", "Grupo Venado", "Freelance clients"],

@@ -3,6 +3,8 @@ import { ArrowRight, FileDown, Github, Linkedin, MapPin } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
 import { CountUp } from "@/components/motion/CountUp";
+import { WordReveal } from "@/components/motion/WordReveal";
+import { StackMarquee } from "@/components/sections/StackMarquee";
 import { Terminal } from "@/components/sections/Terminal";
 import { Button } from "@/components/ui/button";
 import { useExperience, useProfile, useProjects } from "@/hooks/usePortfolioData";
@@ -79,7 +81,7 @@ export function Hero() {
         aria-hidden="true"
       />
       <motion.div
-        className="absolute -top-40 left-1/2 h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent-rgb)/0.16),rgb(var(--ember-rgb)/0.06),transparent)] blur-2xl"
+        className="aurora"
         style={reduced ? undefined : { y: glowY, scale: glowScale }}
         aria-hidden="true"
       />
@@ -127,7 +129,7 @@ export function Hero() {
               {profile.full_name}
             </span>
             <span className="font-display block text-balance text-[3.1rem] leading-[0.98] sm:text-7xl xl:text-[5.25rem]">
-              {m.promiseLead} <em>{m.promiseHighlight}</em>
+              <WordReveal text={m.promiseLead} highlight={m.promiseHighlight} trigger="mount" />
             </span>
           </motion.h1>
 
@@ -221,6 +223,8 @@ export function Hero() {
           </ul>
         </div>
       </div>
+
+      <StackMarquee />
     </section>
   );
 }

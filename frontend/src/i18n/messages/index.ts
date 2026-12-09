@@ -20,6 +20,7 @@ import { notFound } from "@/i18n/messages/notFound";
 import { pages } from "@/i18n/messages/pages";
 import { projectDetail } from "@/i18n/messages/projectDetail";
 import { projects } from "@/i18n/messages/projects";
+import { services } from "@/i18n/messages/services";
 import { skills } from "@/i18n/messages/skills";
 import { stockNova } from "@/i18n/messages/stockNova";
 import { systemDiagram } from "@/i18n/messages/systemDiagram";
@@ -52,6 +53,7 @@ const catalogs = {
   pages,
   projectDetail,
   projects,
+  services,
   skills,
   stockNova,
   systemDiagram,

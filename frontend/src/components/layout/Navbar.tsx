@@ -13,10 +13,11 @@ type NavLinkKey = keyof Messages["layout"]["nav"]["links"];
 
 /**
  * Anclas de la portada, en el mismo orden que las secciones. Pocas a propósito
- * (ley de Hick): cinco destinos claros y un único CTA en vez de once enlaces
+ * (ley de Hick): seis destinos claros y un único CTA en vez de once enlaces
  * que compiten entre sí. Las demos del laboratorio cuelgan de "lab".
  */
 const NAV_LINKS: ReadonlyArray<{ to: string; key: NavLinkKey }> = [
+  { to: "/#services", key: "services" },
   { to: "/#experience", key: "experience" },
   { to: "/#projects", key: "projects" },
   { to: "/#lab", key: "lab" },

@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/Reveal";
+import { WordReveal } from "@/components/motion/WordReveal";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -45,7 +46,7 @@ export function SectionHeading({
           size === "lg" ? "text-[2.6rem] sm:text-6xl" : "text-4xl sm:text-5xl",
         )}
       >
-        {title}
+        <WordReveal text={title} />
       </h2>
       {description && (
         <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted">

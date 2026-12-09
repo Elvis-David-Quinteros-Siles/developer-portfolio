@@ -210,20 +210,117 @@ button:not(:disabled),
   color: transparent;
 }
 
-/* Borde superior iluminado en cards */
-.card-sheen {
+/* ----------------------------------------------------------------------------
+ * Efectos de autor
+ * -------------------------------------------------------------------------- */
+
+/* Spotlight: luz dorada que sigue al cursor dentro de la tarjeta. Shell
+ * actualiza --mx/--my en el elemento .spotlight bajo el puntero. */
+.spotlight {
   position: relative;
+  isolation: isolate;
 }
-.card-sheen::before {
+.spotlight::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.45), transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--accent-rgb) / 0.09),
+    transparent 45%
+  );
 }
-.card-sheen:hover::before {
+.spotlight:hover::after {
   opacity: 1;
+}
+/* Borde iluminado en la zona del cursor (máscara sobre un borde degradado) */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--accent-rgb) / 0.7),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Aurora del hero: dos manchas de luz que derivan muy despacio */
+.aurora {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 120%;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+}
+.aurora::before {
+  width: 46rem;
+  height: 26rem;
+  left: 8%;
+  top: 0;
+  background: radial-gradient(closest-side, rgb(var(--accent-rgb) / 0.32), transparent);
+  animation: aurora-a 22s ease-in-out infinite alternate;
+}
+.aurora::after {
+  width: 38rem;
+  height: 24rem;
+  right: 4%;
+  top: 12%;
+  background: radial-gradient(closest-side, rgb(var(--ember-rgb) / 0.24), transparent);
+  animation: aurora-b 26s ease-in-out infinite alternate;
+}
+@keyframes aurora-a {
+  to { transform: translate3d(18%, 14%, 0) scale(1.15); }
+}
+@keyframes aurora-b {
+  to { transform: translate3d(-22%, 8%, 0) scale(0.9); }
+}
+
+/* Cinta infinita (stack): dos copias del contenido desplazándose */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before,
+  .aurora::after,
+  .marquee-track {
+    animation: none;
+  }
 }

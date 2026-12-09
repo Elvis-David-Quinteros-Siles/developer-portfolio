@@ -89,7 +89,7 @@ function Stack({ items, max }: { items: string[]; max: number }) {
 }
 
 const cardLink =
-  "group block h-full overflow-hidden rounded-xl2 border border-line bg-surface transition-[border-color,box-shadow,transform] duration-300 hover:border-accent/40 hover:shadow-[0_30px_60px_-30px_rgb(var(--accent-rgb)/0.35)] motion-safe:hover:-translate-y-1";
+  "spotlight group block h-full overflow-hidden rounded-xl2 border border-line bg-surface transition-[border-color,box-shadow,transform] duration-300 hover:border-accent/40 hover:shadow-[0_30px_60px_-30px_rgb(var(--accent-rgb)/0.35)] motion-safe:hover:-translate-y-1";
 
 function LeadProject({ project }: { project: Project }) {
   const { t, href } = useI18n();

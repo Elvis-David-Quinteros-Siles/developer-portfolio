@@ -4,13 +4,16 @@ import { defineMessages } from "@/i18n/define";
 export const contact = defineMessages({
   es: {
     ariaLabel: "Contacto",
-    eyebrow: "08 · contacto",
-    title: "Hablemos",
+    eyebrow: "09 · contacto",
+    title: "Construyamos algo que dure",
     description:
       "¿Un proyecto, una vacante o una duda de arquitectura? Respondo en menos de 48h.",
     intro:
       "El mensaje viaja por la plataforma completa: gateway con rate limiting, validación en Go, persistencia en Django y notificación asíncrona vía Celery. Sí, un formulario de contacto con arquitectura de microservicios — este portfolio predica con el ejemplo.",
     remoteFriendly: "remoto friendly",
+    emailLabel: "Escríbeme directamente",
+    copyEmail: "Copiar email",
+    copied: "¡Copiado!",
     success: {
       title: "Mensaje enviado",
       body: "Gracias por escribir. Tu mensaje ya está en la cola — te responderé pronto.",
@@ -44,13 +47,16 @@ export const contact = defineMessages({
   },
   en: {
     ariaLabel: "Contact",
-    eyebrow: "08 · contact",
-    title: "Let's talk",
+    eyebrow: "09 · contact",
+    title: "Let's build something that lasts",
     description:
       "A project, a job opening or an architecture question? I reply within 48 hours.",
     intro:
       "Your message travels through the whole platform: a rate-limited gateway, validation in Go, persistence in Django and asynchronous notification via Celery. Yes, a contact form with a microservices architecture — this portfolio practices what it preaches.",
     remoteFriendly: "remote-friendly",
+    emailLabel: "Email me directly",
+    copyEmail: "Copy email",
+    copied: "Copied!",
     success: {
       title: "Message sent",
       body: "Thanks for reaching out. Your message is already in the queue — I'll get back to you soon.",

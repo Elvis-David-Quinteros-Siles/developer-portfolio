@@ -13,6 +13,7 @@ import { Hero } from "@/components/sections/Hero";
 import { LabIntro } from "@/components/sections/LabIntro";
 import { HoloAR } from "@/components/sections/HoloAR";
 import { Projects } from "@/components/sections/Projects";
+import { Services } from "@/components/sections/Services";
 import { Skills } from "@/components/sections/Skills";
 import { StockNova } from "@/components/sections/StockNova";
 
@@ -26,6 +27,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Services />
       <Experience />
       <Projects />
       <LabIntro />

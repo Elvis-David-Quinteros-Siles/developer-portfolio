@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { useSpotlight } from "@/hooks/useSpotlight";
 import type { Locale } from "@/i18n/config";
 import { I18nProvider, useI18n } from "@/i18n/I18nProvider";
 import { createQueryClient, type QuerySeed } from "@/lib/queryClient";
@@ -38,6 +39,7 @@ export function Shell({ locale, pathname, seed, children }: ShellProps & { child
 /** Navegación, contenido y pie; separado para poder leer el idioma del contexto. */
 function Frame({ pathname, children }: { pathname: string; children: ReactNode }) {
   const { t } = useI18n();
+  useSpotlight();
   return (
     <>
       <a

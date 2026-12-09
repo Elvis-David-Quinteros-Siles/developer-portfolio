@@ -1,5 +1,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertTriangle, CheckCircle2, Loader2, Mail, MapPin, Send, Timer } from "lucide-react";
+import {
+  AlertTriangle,
+  Check,
+  CheckCircle2,
+  Copy,
+  Loader2,
+  Mail,
+  MapPin,
+  Send,
+  Timer,
+} from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -59,6 +69,17 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
   const { data: profile } = useProfile();
   const mutation = useContactMutation();
   const [botTrapped, setBotTrapped] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
 
   const {
     register,
@@ -121,22 +142,30 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
           <Reveal>
             <div className="space-y-6">
               <p className="leading-relaxed text-muted">{m.intro}</p>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-sm">
-                  <span className="flex size-9 items-center justify-center rounded-lg border border-line bg-raised text-accent">
-                    <Mail className="size-4" aria-hidden="true" />
-                  </span>
-                  <a href={`mailto:${profile.email}`} className="text-muted hover:text-accent">
-                    {profile.email}
-                  </a>
-                </li>
-                <li className="flex items-center gap-3 text-sm">
-                  <span className="flex size-9 items-center justify-center rounded-lg border border-line bg-raised text-accent">
-                    <MapPin className="size-4" aria-hidden="true" />
-                  </span>
-                  <span className="text-muted">{profile.location} · {m.remoteFriendly}</span>
-                </li>
-              </ul>
+              <div className="rounded-xl2 border border-line bg-surface/60 p-6">
+                <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">
+                  <Mail className="size-3.5 text-accent" aria-hidden="true" />
+                  {m.emailLabel}
+                </p>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="font-display mt-3 block break-all text-[1.7rem] leading-tight text-ink transition-colors hover:text-accent sm:text-3xl"
+                >
+                  {profile.email}
+                </a>
+                <Button variant="outline" size="sm" className="mt-4" onClick={copyEmail}>
+                  {copied ? (
+                    <Check aria-hidden="true" className="text-success" />
+                  ) : (
+                    <Copy aria-hidden="true" />
+                  )}
+                  <span aria-live="polite">{copied ? m.copied : m.copyEmail}</span>
+                </Button>
+              </div>
+              <p className="flex items-center gap-2 text-sm text-muted">
+                <MapPin className="size-4 text-accent" aria-hidden="true" />
+                {profile.location} · {m.remoteFriendly}
+              </p>
             </div>
           </Reveal>
 
