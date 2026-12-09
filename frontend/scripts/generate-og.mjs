@@ -33,7 +33,7 @@ function chips(labels, x0, y) {
   return labels
     .map((label) => {
       const w = Math.round(label.length * CHAR_W + CHIP_PAD * 2);
-      const chip = `<rect x="${x}" y="${y}" width="${w}" height="42" rx="9" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)"/>
+      const chip = `<rect x="${x}" y="${y}" width="${w}" height="42" rx="9" fill="rgba(255,244,230,0.04)" stroke="rgba(255,244,230,0.12)"/>
     <text x="${x + w / 2}" y="${y + 28}" text-anchor="middle">${escapeXml(label)}</text>`;
       x += w + CHIP_GAP;
       return chip;
@@ -49,24 +49,24 @@ const svg = (headline) => `
 <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M 44 0 H 0 V 44" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <path d="M 44 0 H 0 V 44" fill="none" stroke="rgba(255,244,230,0.05)" stroke-width="1"/>
     </pattern>
     <radialGradient id="glow" cx="50%" cy="0%" r="85%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#f0b44c" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#f0b44c" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#f0b44c" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="1" stop-color="#a78bfa"/>
+      <stop offset="0" stop-color="#f0b44c"/>
+      <stop offset="1" stop-color="#ec8455"/>
     </linearGradient>
     <radialGradient id="fade" cx="50%" cy="35%" r="80%">
-      <stop offset="0%" stop-color="#0a0a0f" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0.9"/>
+      <stop offset="0%" stop-color="#0b0a09" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0b0a09" stop-opacity="0.9"/>
     </radialGradient>
   </defs>
 
-  <rect width="${W}" height="${H}" fill="#0a0a0f"/>
+  <rect width="${W}" height="${H}" fill="#0b0a09"/>
   <rect width="${W}" height="${H}" fill="url(#grid)"/>
   <rect width="${W}" height="${H}" fill="url(#fade)"/>
   <rect width="${W}" height="${H}" fill="url(#glow)"/>
@@ -74,18 +74,18 @@ const svg = (headline) => `
   <!-- el isotipo se compone después con sharp: es un PNG, no cabe en el SVG -->
 
   <!-- nombre -->
-  <text x="92" y="330" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="88" font-weight="700" fill="#e4e4e7" letter-spacing="-2">Elvis Quinteros</text>
+  <text x="92" y="330" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="88" font-weight="700" fill="#efe9e1" letter-spacing="-2">Elvis Quinteros</text>
 
   <!-- headline -->
-  <text x="92" y="402" font-family="'JetBrains Mono', Consolas, monospace" font-size="34" fill="#22d3ee">${escapeXml(headline)}</text>
+  <text x="92" y="402" font-family="'JetBrains Mono', Consolas, monospace" font-size="34" fill="#f0b44c">${escapeXml(headline)}</text>
 
   <!-- chips de stack -->
-  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="22" fill="#a1a1aa">
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="22" fill="#aca59c">
     ${chips(STACK, 92, 452)}
   </g>
 
   <!-- url -->
-  <text x="92" y="566" font-family="'JetBrains Mono', Consolas, monospace" font-size="24" fill="#6b6b76">${SITE}</text>
+  <text x="92" y="566" font-family="'JetBrains Mono', Consolas, monospace" font-size="24" fill="#8f877d">${SITE}</text>
 
   <!-- barra de acento inferior -->
   <rect x="0" y="${H - 6}" width="${W}" height="6" fill="url(#accent)"/>

@@ -72,7 +72,7 @@ export function Showcase() {
         href: href("/#architecture"),
         description: markdownToPlain(topic.description),
         thumbnail: topic.diagram_url || showcaseImage(topic.slug),
-        tone: "violet",
+        tone: "ember",
       }));
 
     const skillItems: ParallaxItem[] = [...skillCategories]

@@ -110,7 +110,7 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
       <ParallaxWatermark text="08" />
-      <ParallaxGlow tone="violet" className="bottom-0 left-1/2 -translate-x-1/2" speed={0.35} />
+      <ParallaxGlow tone="ember" className="bottom-0 left-1/2 -translate-x-1/2" speed={0.35} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           eyebrow={m.eyebrow}
@@ -299,6 +299,7 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                           </>
                         )}
                       </Button>
+                      <p className="mt-3 text-center text-xs text-faint">{m.privacyNote}</p>
                     </form>
                   )}
                 </CardContent>

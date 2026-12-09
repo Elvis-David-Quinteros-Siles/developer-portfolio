@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { FileDown, Menu, X } from "lucide-react";
+import { ArrowRight, FileDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -11,19 +11,17 @@ import { useUiStore } from "@/store/ui";
 
 type NavLinkKey = keyof Messages["layout"]["nav"]["links"];
 
-/** Anclas de la portada; el texto de cada una sale del catálogo de mensajes. */
+/**
+ * Anclas de la portada, en el mismo orden que las secciones. Pocas a propósito
+ * (ley de Hick): cinco destinos claros y un único CTA en vez de once enlaces
+ * que compiten entre sí. Las demos del laboratorio cuelgan de "lab".
+ */
 const NAV_LINKS: ReadonlyArray<{ to: string; key: NavLinkKey }> = [
-  { to: "/#about", key: "about" },
-  { to: "/#skills", key: "skills" },
   { to: "/#experience", key: "experience" },
   { to: "/#projects", key: "projects" },
-  { to: "/#aml-mlops", key: "mlops" },
-  { to: "/#holo", key: "ar" },
-  { to: "/#anime", key: "ai" },
-  { to: "/#stocknova", key: "inventory" },
-  { to: "/#blog-app", key: "blogApp" },
-  { to: "/#architecture", key: "architecture" },
-  { to: "/#contact", key: "contact" },
+  { to: "/#aml-mlops", key: "lab" },
+  { to: "/#skills", key: "skills" },
+  { to: "/#about", key: "about" },
 ];
 
 export function Navbar({ pathname }: { pathname: string }) {
@@ -87,14 +85,14 @@ export function Navbar({ pathname }: { pathname: string }) {
             height={32}
             // Decorativo: el nombre lo aportan el texto contiguo y el aria-label
             // del enlace. width/height evitan el salto de layout al cargar.
-            className="size-8 shrink-0 transition-[filter] duration-300 group-hover:drop-shadow-[0_0_10px_rgb(34_211_238/0.5)]"
+            className="size-8 shrink-0 transition-[filter] duration-300 group-hover:drop-shadow-[0_0_10px_rgb(var(--accent-rgb)/0.5)]"
           />
           <span className="hidden text-muted transition-colors group-hover:text-ink sm:inline">
             elvis<span className="text-accent">.</span>quinteros
           </span>
         </a>
 
-        <ul className="hidden items-center xl:flex">
+        <ul className="hidden items-center lg:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.to}>
               <a
@@ -113,17 +111,23 @@ export function Navbar({ pathname }: { pathname: string }) {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher pathname={pathname} />
-          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
+          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <a href={nav.cvHref} download aria-label={nav.cvAriaLabel}>
               <FileDown aria-hidden="true" />
               CV
+            </a>
+          </Button>
+          <Button asChild size="sm" className="hidden sm:inline-flex">
+            <a href={href("/#contact")} aria-label={nav.ctaAriaLabel}>
+              {nav.cta}
+              <ArrowRight aria-hidden="true" />
             </a>
           </Button>
           <Button
             ref={menuButtonRef}
             variant="ghost"
             size="icon"
-            className="xl:hidden"
+            className="lg:hidden"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={mobileMenuOpen ? nav.closeMenu : nav.openMenu}
@@ -138,7 +142,7 @@ export function Navbar({ pathname }: { pathname: string }) {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollYProgress }}
-        className="absolute inset-x-0 top-16 h-0.5 origin-left bg-gradient-to-r from-accent to-violet"
+        className="absolute inset-x-0 top-16 h-0.5 origin-left bg-gradient-to-r from-accent to-ember"
       />
 
       <AnimatePresence>
@@ -149,7 +153,7 @@ export function Navbar({ pathname }: { pathname: string }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-line xl:hidden"
+            className="overflow-hidden border-t border-line lg:hidden"
           >
             <ul className="space-y-1 px-4 py-4">
               {NAV_LINKS.map((link) => (
@@ -170,10 +174,18 @@ export function Navbar({ pathname }: { pathname: string }) {
                 <a
                   href={nav.cvHref}
                   download
-                  className="block rounded-lg px-3 py-2.5 text-sm text-accent transition-colors hover:bg-raised"
+                  className="block rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-raised hover:text-ink"
                 >
                   {nav.cvMobile}
                 </a>
+              </li>
+              <li className="pt-2">
+                <Button asChild className="w-full">
+                  <a href={href("/#contact")}>
+                    {nav.cta}
+                    <ArrowRight aria-hidden="true" />
+                  </a>
+                </Button>
               </li>
             </ul>
           </motion.div>

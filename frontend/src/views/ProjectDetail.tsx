@@ -95,7 +95,7 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
             <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               {project.title}
             </h1>
-            {project.featured && <Badge variant="violet">{m.featured}</Badge>}
+            {project.featured && <Badge variant="ember">{m.featured}</Badge>}
           </div>
           <p className="mt-3 max-w-3xl leading-relaxed text-muted">{project.summary}</p>
 

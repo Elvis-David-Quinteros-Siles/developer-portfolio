@@ -22,7 +22,7 @@ import { cn, initials } from "@/lib/utils";
  *   estática y compacta.
  */
 
-export type ParallaxTone = "accent" | "violet" | "success";
+export type ParallaxTone = "accent" | "ember" | "success";
 
 export interface ParallaxItem {
   id: string;
@@ -117,10 +117,10 @@ const TONE_STYLES: Record<ParallaxTone, { glow: string; text: string; badge: Par
     text: "text-accent",
     badge: "accent",
   },
-  violet: {
-    glow: "from-violet/25 via-violet/5",
-    text: "text-violet",
-    badge: "violet",
+  ember: {
+    glow: "from-ember/25 via-ember/5",
+    text: "text-ember",
+    badge: "ember",
   },
   success: {
     glow: "from-success/25 via-success/5",
@@ -203,7 +203,7 @@ function ParallaxCard({
   );
 
   const linkClass =
-    "group/card relative block size-full overflow-hidden rounded-xl2 border border-line bg-surface shadow-[0_1px_0_0_rgb(255_255_255/0.04)_inset] transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_24px_60px_-24px_rgb(34_211_238/0.35)] focus-visible:outline-2 focus-visible:outline-offset-4";
+    "group/card relative block size-full overflow-hidden rounded-xl2 border border-line bg-surface shadow-[0_1px_0_0_rgb(255_255_255/0.04)_inset] transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_24px_60px_-24px_rgb(var(--accent-rgb)/0.35)] focus-visible:outline-2 focus-visible:outline-offset-4";
 
   const link = (
     <a

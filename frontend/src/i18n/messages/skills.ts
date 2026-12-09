@@ -5,7 +5,7 @@ export const skills = defineMessages({
   es: {
     ariaLabel: "Tecnologías",
     heading: {
-      eyebrow: "02 · stack",
+      eyebrow: "03 · stack",
       title: "Tecnologías",
       description:
         "Herramientas que uso a diario, con nivel real y años de experiencia — sin inflar.",
@@ -17,7 +17,7 @@ export const skills = defineMessages({
   en: {
     ariaLabel: "Tech stack",
     heading: {
-      eyebrow: "02 · stack",
+      eyebrow: "03 · stack",
       title: "Tech stack",
       description:
         "Tools I use every day, with honest skill levels and years of experience — no padding.",

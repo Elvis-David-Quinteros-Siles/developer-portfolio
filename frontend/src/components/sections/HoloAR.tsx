@@ -31,7 +31,7 @@ export function HoloAR() {
 
   return (
     <section id="holo" aria-label={m.ariaLabel} className="relative scroll-mt-20 overflow-hidden">
-      <ParallaxGlow tone="violet" className="-left-40 top-1/3" speed={0.3} />
+      <ParallaxGlow tone="ember" className="-left-40 top-1/3" speed={0.3} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           eyebrow={m.eyebrow}
@@ -47,7 +47,7 @@ export function HoloAR() {
                 href={HOLO_VIEWER_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="mx-auto block w-full max-w-[240px] rounded-xl bg-white p-3 shadow-[0_0_40px_-12px_rgb(34_211_238/0.5)]"
+                className="mx-auto block w-full max-w-[240px] rounded-xl bg-white p-3 shadow-[0_0_40px_-12px_rgb(var(--accent-rgb)/0.5)]"
                 aria-label={m.qrAriaLabel}
               >
                 <img src={HOLO_QR_URL} alt={m.qrAlt} className="block w-full" width={240} height={240} />
@@ -75,7 +75,7 @@ export function HoloAR() {
 
           <Reveal delay={0.08}>
             <Card className="flex h-full flex-col p-6">
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-violet">{m.scanCardStep}</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-ember">{m.scanCardStep}</p>
               <div className="flex flex-1 items-center">
                 <img
                   src={HOLO_CARD_URL}

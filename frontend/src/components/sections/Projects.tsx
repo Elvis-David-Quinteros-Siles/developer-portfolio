@@ -21,9 +21,9 @@ export function Projects() {
       aria-label={t.projects.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
-      <ParallaxWatermark text="04" />
+      <ParallaxWatermark text="02" />
       <ParallaxGlow tone="accent" className="-left-40 top-1/4" speed={0.25} />
-      <ParallaxGlow tone="violet" className="-right-40 bottom-0" speed={0.35} />
+      <ParallaxGlow tone="ember" className="-right-40 bottom-0" speed={0.35} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           eyebrow={t.projects.heading.eyebrow}
@@ -40,7 +40,7 @@ export function Projects() {
                   className="group block h-full rounded-xl2 focus-visible:outline-2"
                   aria-label={t.projects.cardAriaLabel(project.title)}
                 >
-                  <Card className="h-full overflow-hidden transition-[border-color,transform,box-shadow] duration-300 motion-safe:group-hover:-translate-y-1 group-hover:shadow-[0_12px_40px_-16px_rgb(34_211_238/0.25)]">
+                  <Card className="h-full overflow-hidden transition-[border-color,transform,box-shadow] duration-300 motion-safe:group-hover:-translate-y-1 group-hover:shadow-[0_12px_40px_-16px_rgb(var(--accent-rgb)/0.25)]">
                     <ProjectCover
                       title={project.title}
                       imageUrl={project.image_url || showcaseImage(project.slug)}
@@ -52,7 +52,7 @@ export function Projects() {
                         </h3>
                         <span className="flex items-center gap-2">
                           {project.featured && (
-                            <Badge variant="violet">
+                            <Badge variant="ember">
                               <Star className="size-3" aria-hidden="true" />
                               {t.projects.featured}
                             </Badge>

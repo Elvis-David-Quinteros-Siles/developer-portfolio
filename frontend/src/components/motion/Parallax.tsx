@@ -44,11 +44,11 @@ export function Parallax({ children, className, speed = 0.15 }: ParallaxProps) {
   );
 }
 
-type Tone = "accent" | "violet" | "success";
+type Tone = "accent" | "ember" | "success";
 
 const TONE_BG: Record<Tone, string> = {
   accent: "bg-accent/10",
-  violet: "bg-violet/10",
+  ember: "bg-ember/10",
   success: "bg-success/10",
 };
 

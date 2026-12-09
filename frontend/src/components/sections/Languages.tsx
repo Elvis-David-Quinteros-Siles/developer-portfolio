@@ -10,7 +10,7 @@ export function Languages() {
 
   return (
     <Reveal className="mt-14">
-      <h3 className="flex items-center gap-2 font-mono text-sm text-violet">
+      <h3 className="flex items-center gap-2 font-mono text-sm text-ember">
         <LanguagesIcon className="size-4" aria-hidden="true" />
         {title}
       </h3>

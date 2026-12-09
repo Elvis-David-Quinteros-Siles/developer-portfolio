@@ -24,8 +24,8 @@ export function About() {
       aria-label={about.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden"
     >
-      <ParallaxWatermark text="01" />
-      <ParallaxGlow tone="violet" className="-left-40 top-1/3" speed={0.25} />
+      <ParallaxWatermark text="05" />
+      <ParallaxGlow tone="ember" className="-left-40 top-1/3" speed={0.25} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           eyebrow={about.heading.eyebrow}

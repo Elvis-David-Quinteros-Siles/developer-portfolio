@@ -52,7 +52,7 @@ export function Certifications() {
               <Parallax speed={i % 2 === 0 ? 0.05 : -0.05} className="h-full">
                 <Card className="h-full">
                   <CardContent className="flex h-full gap-4 p-5">
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent/25 to-violet/25 text-accent ring-1 ring-accent/30">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent/25 to-ember/25 text-accent ring-1 ring-accent/30">
                       <CertBadge url={cert.badge_url} />
                     </span>
                     <div className="flex min-w-0 flex-1 flex-col">

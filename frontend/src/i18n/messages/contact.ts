@@ -40,6 +40,7 @@ export const contact = defineMessages({
     },
     sending: "Enviando…",
     submit: "Enviar mensaje",
+    privacyNote: "Te respondo personalmente. Tu email solo se usa para contestarte.",
   },
   en: {
     ariaLabel: "Contact",
@@ -79,5 +80,6 @@ export const contact = defineMessages({
     },
     sending: "Sending…",
     submit: "Send message",
+    privacyNote: "I reply personally. Your email is only used to answer you.",
   },
 });

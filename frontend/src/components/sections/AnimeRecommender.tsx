@@ -77,7 +77,7 @@ export function AnimeRecommender() {
 
           <Reveal delay={0.08}>
             <Card className="flex h-full flex-col p-6">
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-violet">{m.tryWith}</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-ember">{m.tryWith}</p>
               <ul className="space-y-2">
                 {m.examples.map((example) => (
                   <li

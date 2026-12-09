@@ -22,7 +22,7 @@ function DiagramNode({ x, y, w = 130, h = 56, title, subtitle, accent = false }:
         height={h}
         rx={10}
         fill="var(--color-surface)"
-        stroke={accent ? "rgb(34 211 238 / 0.5)" : "var(--color-line-strong)"}
+        stroke={accent ? "rgb(var(--accent-rgb) / 0.5)" : "var(--color-line-strong)"}
         strokeWidth={1}
       />
       <text
@@ -65,7 +65,7 @@ function DiagramEdge({ d, label, lx, ly, animated = true, markerId }: EdgeProps)
       <path
         d={d}
         fill="none"
-        stroke={animated ? "rgb(34 211 238 / 0.55)" : "rgb(167 139 250 / 0.45)"}
+        stroke={animated ? "rgb(var(--accent-rgb) / 0.55)" : "rgb(var(--ember-rgb) / 0.45)"}
         strokeWidth={1.5}
         strokeDasharray="6 6"
         className={animated ? "animate-flow" : undefined}
@@ -98,7 +98,7 @@ export function SystemDiagram() {
   const { title, description, caption, edges, nodes } = useI18n().t.systemDiagram;
 
   return (
-    <figure className="overflow-x-auto rounded-xl2 border border-line bg-[#0c0c14]/80 p-4 sm:p-6">
+    <figure className="overflow-x-auto rounded-xl2 border border-line bg-[#0d0c0a]/80 p-4 sm:p-6">
       <svg
         viewBox="0 0 960 330"
         role="img"
@@ -118,7 +118,7 @@ export function SystemDiagram() {
             markerHeight={7}
             orient="auto-start-reverse"
           >
-            <path d="M 0 1 L 9 5 L 0 9 z" fill="rgb(34 211 238 / 0.7)" />
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="rgb(var(--accent-rgb) / 0.7)" />
           </marker>
         </defs>
 

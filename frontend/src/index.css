@@ -2,33 +2,36 @@
 @plugin "@tailwindcss/typography";
 
 /* ----------------------------------------------------------------------------
- * Design tokens — sistema propio dark-first (inspiración Stripe/Vercel/Linear)
+ * Design tokens — sistema propio dark-first (paleta obsidiana y oro)
  * -------------------------------------------------------------------------- */
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Fondo y superficies */
-  --color-bg: #0a0a0f;
-  --color-surface: #10101a;
-  --color-raised: #151522;
-  --color-overlay: #1b1b2b;
+  /* Paleta "Obsidiana y oro": negro cálido, oro como único acento de acción
+   * y cobre como segundo tono. El oro se reserva para lo que importa (CTA,
+   * cifras, estado activo): si todo brilla, nada destaca (efecto Von Restorff). */
 
-  /* Bordes 1px con transparencia */
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.14);
+  /* Fondo y superficies (negro con un punto cálido, no azulado) */
+  --color-bg: #0b0a09;
+  --color-surface: #12110f;
+  --color-raised: #1a1815;
+  --color-overlay: #221f1b;
 
-  /* Texto (escala zinc) */
-  --color-ink: #e4e4e7;
-  --color-muted: #a1a1aa;
-  /* AA 4.5:1 sobre bg/surface/raised/overlay (5.2–6.1:1); tomado del estilo
-   * "Modern Dark" (Linear) — un escalón por debajo de muted (~7:1). */
-  --color-faint: #8a8f98;
+  /* Bordes 1px con transparencia cálida */
+  --color-line: rgb(255 244 230 / 0.08);
+  --color-line-strong: rgb(255 244 230 / 0.15);
 
-  /* Acento eléctrico: cian, con violeta como segundo tono de gradiente */
-  --color-accent: #22d3ee;
-  --color-accent-dim: #0e7490;
-  --color-violet: #a78bfa;
+  /* Texto: marfil en lugar de blanco puro (menos fatiga, más "papel caro") */
+  --color-ink: #efe9e1;
+  --color-muted: #aca59c;
+  /* AA 4.5:1 sobre bg/surface/raised/overlay */
+  --color-faint: #8f877d;
+
+  /* Acento oro y segundo tono cobre */
+  --color-accent: #f0b44c;
+  --color-accent-dim: #a8731f;
+  --color-ember: #ec8455;
 
   /* Estado */
   --color-success: #34d399;
@@ -47,6 +50,14 @@
   @keyframes flow {
     to { stroke-dashoffset: -24; }
   }
+}
+
+/* Canales RGB de los acentos, para sombras y trazos con transparencia:
+ * `shadow-[0_0_24px_rgb(var(--accent-rgb)/0.5)]`. Cambiar la paleta es
+ * cambiar estas dos líneas y los tokens de arriba. */
+:root {
+  --accent-rgb: 240 180 76;
+  --ember-rgb: 236 132 85;
 }
 
 /* ----------------------------------------------------------------------------
@@ -89,7 +100,7 @@ button:not(:disabled),
 }
 
 ::selection {
-  background: rgb(34 211 238 / 0.25);
+  background: rgb(var(--accent-rgb) / 0.3);
   color: #fff;
 }
 
@@ -114,12 +125,12 @@ button:not(:disabled),
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #26263a;
+  background: #2a2620;
   border-radius: 8px;
   border: 2px solid var(--color-bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #33334d;
+  background: #3a342b;
 }
 
 /* ----------------------------------------------------------------------------
@@ -129,27 +140,27 @@ button:not(:disabled),
 /* Grid de fondo tipo blueprint, desvanecido radialmente */
 .bg-blueprint {
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    linear-gradient(rgb(255 244 230 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 244 230 / 0.03) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
 }
 
 /* Navbar / paneles con glass */
 .glass {
-  background: rgb(10 10 15 / 0.72);
+  background: rgb(11 10 9 / 0.72);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
 /* Glow discreto del acento */
 .glow-accent {
-  box-shadow: 0 0 48px -12px rgb(34 211 238 / 0.35);
+  box-shadow: 0 0 48px -12px rgb(var(--accent-rgb) / 0.35);
 }
 
-/* Texto con gradiente cian→violeta */
+/* Texto con gradiente oro→cobre */
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-accent), var(--color-violet));
+  background: linear-gradient(100deg, var(--color-accent), var(--color-ember));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -164,7 +175,7 @@ button:not(:disabled),
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(34 211 238 / 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.45), transparent);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;

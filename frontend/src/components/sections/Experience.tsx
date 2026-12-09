@@ -18,7 +18,7 @@ export function Experience() {
       aria-label={t.experience.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden"
     >
-      <ParallaxWatermark text="03" />
+      <ParallaxWatermark text="01" />
       <ParallaxGlow tone="success" className="-left-56 bottom-0" speed={0.2} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
@@ -33,7 +33,7 @@ export function Experience() {
               <Parallax speed={i % 2 === 0 ? 0.04 : -0.04}>
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[2.42rem] top-1.5 size-3.5 rounded-full border-2 border-accent bg-bg shadow-[0_0_12px_rgb(34_211_238/0.5)] sm:-left-[2.45rem]"
+                  className="absolute -left-[2.42rem] top-1.5 size-3.5 rounded-full border-2 border-accent bg-bg shadow-[0_0_12px_rgb(var(--accent-rgb)/0.5)] sm:-left-[2.45rem]"
                 />
                 <p className="font-mono text-xs text-accent">
                   {format.month(exp.start_date)} — {format.month(exp.end_date)}

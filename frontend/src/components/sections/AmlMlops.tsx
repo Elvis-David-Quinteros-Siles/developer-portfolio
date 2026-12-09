@@ -86,7 +86,7 @@ export function AmlMlops() {
 
           <Reveal delay={0.08}>
             <Card className="flex h-full flex-col p-6">
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-violet">{m.cycleLabel}</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-ember">{m.cycleLabel}</p>
               <pre className="overflow-x-auto rounded-lg border border-line-strong p-4 font-mono text-xs leading-relaxed text-ink">
                 {m.cycle.join("\n")}
               </pre>

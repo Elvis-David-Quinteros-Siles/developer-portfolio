@@ -8,6 +8,7 @@ import { blogPlatform } from "@/i18n/messages/blogPlatform";
 import { certifications } from "@/i18n/messages/certifications";
 import { common } from "@/i18n/messages/common";
 import { contact } from "@/i18n/messages/contact";
+import { conversion } from "@/i18n/messages/conversion";
 import { education } from "@/i18n/messages/education";
 import { experience } from "@/i18n/messages/experience";
 import { hero } from "@/i18n/messages/hero";
@@ -39,6 +40,7 @@ const catalogs = {
   certifications,
   common,
   contact,
+  conversion,
   education,
   experience,
   hero,

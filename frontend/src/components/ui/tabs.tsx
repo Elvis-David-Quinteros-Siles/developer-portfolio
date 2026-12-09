@@ -21,7 +21,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "rounded-lg px-3.5 py-1.5 text-sm text-muted transition-colors hover:text-ink data-[state=active]:bg-raised data-[state=active]:text-accent data-[state=active]:shadow-[inset_0_0_0_1px_rgb(34_211_238/0.25)]",
+        "rounded-lg px-3.5 py-1.5 text-sm text-muted transition-colors hover:text-ink data-[state=active]:bg-raised data-[state=active]:text-accent data-[state=active]:shadow-[inset_0_0_0_1px_rgb(var(--accent-rgb)/0.25)]",
         className,
       )}
       {...props}
