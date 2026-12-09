@@ -9,6 +9,7 @@ import {
   ShoppingCart,
   Truck,
   Warehouse,
+  type LucideIcon,
 } from "lucide-react";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
@@ -17,6 +18,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { Messages } from "@/i18n/messages";
 
 /** App en producción (proyecto ~/stocknova, servido en stocknova.edqs.online). */
 const APP_URL = "https://stocknova.edqs.online";
@@ -24,24 +27,19 @@ const APP_URL = "https://stocknova.edqs.online";
 const DEMO_EMAIL = "demo@edqs.online";
 const DEMO_PASSWORD = "demo-stocknova";
 
-const MODULES = [
-  { icon: Package, text: "Productos con precios por tipo de cliente, imágenes e importación desde Excel." },
-  { icon: Warehouse, text: "Stock por almacén y sucursal, con umbrales y estado de existencias." },
-  { icon: ShoppingCart, text: "Ventas, cotizaciones, pagos parciales, compras y devoluciones." },
-  { icon: Truck, text: "Transferencias entre almacenes con control de salida y entrada." },
-  { icon: ArrowLeftRight, text: "Conversión entre unidades de medida de un mismo producto." },
-  { icon: ClipboardList, text: "Kardex por producto y exportación de reportes a Excel y PDF." },
-  { icon: ChartColumn, text: "Dashboard con KPIs de ventas, compras y pagos pendientes." },
-  { icon: ShieldCheck, text: "Autenticación JWT con roles y permisos granulares por módulo." },
-] as const;
+type Module = keyof Messages["stockNova"]["modules"];
 
-const FLOW = [
-  "nginx (TLS) → contenedor frontend",
-  "/        → SPA Vue 3 + Vuetify",
-  "/api     → Laravel 11 (php-fpm) + worker de colas",
-  "/storage → MinIO (imágenes, S3-compatible)",
-  "Laravel  → PostgreSQL 16 (red dedicada)",
-] as const;
+/** Icono de cada módulo; el texto sale del catálogo (mismo orden). */
+const MODULE_ICONS = {
+  products: Package,
+  stock: Warehouse,
+  sales: ShoppingCart,
+  transfers: Truck,
+  units: ArrowLeftRight,
+  kardex: ClipboardList,
+  dashboard: ChartColumn,
+  auth: ShieldCheck,
+} satisfies Record<Module, LucideIcon>;
 
 const STACK = ["Laravel 11", "Vue 3", "Vuetify", "PostgreSQL", "MinIO", "JWT", "Docker", "GitLab CI"];
 
@@ -50,27 +48,33 @@ const STACK = ["Laravel 11", "Vue 3", "Vuetify", "PostgreSQL", "MinIO", "JWT", "
  * despliegue y acceso a la app.
  */
 export function StockNova() {
+  const { t, href } = useI18n();
+  const m = t.stockNova;
+
   return (
-    <section id="stocknova" aria-label="Sistema de inventario Stocknova" className="relative scroll-mt-20 overflow-hidden">
+    <section id="stocknova" aria-label={m.ariaLabel} className="relative scroll-mt-20 overflow-hidden">
       <ParallaxGlow tone="accent" className="-left-40 top-1/3" speed={0.3} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
-          eyebrow="lab · full-stack"
-          title="Stocknova: inventario multi-almacén"
-          description="Sistema de gestión de inventario y ventas para negocios con varias sucursales. API REST en Laravel, panel en Vue y almacenamiento de objetos en MinIO, desplegado con Docker detrás de Nginx."
+          eyebrow={m.eyebrow}
+          title={m.title}
+          description={m.description}
         />
 
         <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <Reveal>
             <Card className="flex h-full flex-col p-6">
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">módulos</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">{m.modulesLabel}</p>
               <ul className="grid gap-3 sm:grid-cols-2">
-                {MODULES.map(({ icon: Icon, text }) => (
-                  <li key={text} className="flex gap-3 text-sm leading-relaxed text-muted">
-                    <Icon className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-                    {text}
-                  </li>
-                ))}
+                {(Object.keys(MODULE_ICONS) as Module[]).map((key) => {
+                  const Icon = MODULE_ICONS[key];
+                  return (
+                    <li key={key} className="flex gap-3 text-sm leading-relaxed text-muted">
+                      <Icon className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+                      {m.modules[key]}
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
@@ -83,31 +87,31 @@ export function StockNova() {
 
           <Reveal delay={0.08}>
             <Card className="flex h-full flex-col p-6">
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-violet">arquitectura</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-violet">{t.common.architectureLabel}</p>
               <pre className="overflow-x-auto rounded-lg border border-line-strong p-4 font-mono text-xs leading-relaxed text-ink">
-                {FLOW.join("\n")}
+                {m.flow.join("\n")}
               </pre>
-              <p className="mt-6 mb-2 font-mono text-xs uppercase tracking-[0.2em] text-violet">cuenta demo · solo lectura</p>
+              <p className="mt-6 mb-2 font-mono text-xs uppercase tracking-[0.2em] text-violet">{m.demoAccount}</p>
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg border border-line-strong p-4 font-mono text-sm">
-                <dt className="text-muted">usuario</dt>
+                <dt className="text-muted">{m.user}</dt>
                 <dd className="text-ink select-all">{DEMO_EMAIL}</dd>
-                <dt className="text-muted">clave</dt>
+                <dt className="text-muted">{m.password}</dt>
                 <dd className="text-ink select-all">{DEMO_PASSWORD}</dd>
               </dl>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                Puedes recorrer todos los módulos; las operaciones de escritura están bloqueadas en la API.
+                {m.demoNote}
               </p>
               <div className="mt-auto flex flex-wrap gap-3 pt-6">
                 <Button asChild>
                   <a href={APP_URL} target="_blank" rel="noreferrer">
                     <ExternalLink aria-hidden="true" />
-                    Abrir app
+                    {t.common.openApp}
                   </a>
                 </Button>
                 <Button asChild variant="outline">
-                  <a href="/#contact">
+                  <a href={href("/#contact")}>
                     <Mail aria-hidden="true" />
-                    Contactar
+                    {m.contact}
                   </a>
                 </Button>
               </div>

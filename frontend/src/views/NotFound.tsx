@@ -1,8 +1,11 @@
 import { ArrowLeft, TerminalSquare } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function NotFound({ pathname }: { pathname: string }) {
+  const { t, href } = useI18n();
+  const m = t.notFound;
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center px-4 pb-32 pt-40 sm:px-6">
@@ -31,19 +34,19 @@ export default function NotFound({ pathname }: { pathname: string }) {
       </div>
 
       <h1 className="mt-10 text-center text-3xl font-bold tracking-tight text-ink">
-        Página no encontrada
+        {m.title}
       </h1>
       <p className="mt-3 max-w-md text-center text-muted">
-        Esta ruta no existe en el servidor — ni siquiera el gateway sabe qué hacer con ella.
+        {m.body}
       </p>
       <p className="mt-2 flex items-center gap-1.5 text-center font-mono text-xs text-faint">
         <TerminalSquare className="size-3.5 text-accent" aria-hidden="true" />
-        pista: la terminal de la portada acepta comandos de verdad
+        {m.hint}
       </p>
       <Button asChild className="mt-8">
-        <a href="/">
+        <a href={href("/")}>
           <ArrowLeft aria-hidden="true" />
-          Volver al inicio
+          {m.back}
         </a>
       </Button>
     </div>

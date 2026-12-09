@@ -5,28 +5,31 @@
  * nginx edge). Cada respuesta se cachea en memoria TTL_MS: así una ráfaga de
  * visitas no agota el rate limit del gateway, que ve todas estas peticiones
  * desde la misma IP. Si la API falla se sirve lo último bueno y, si no hay
- * nada, el contenido local de content/fallback.ts: la web nunca sale vacía.
+ * nada, el contenido local de content/ (por idioma): la web nunca sale vacía.
+ *
+ * Todo se cachea por idioma. El blog aún no está traducido: sus artículos se
+ * sirven en el idioma original desde cualquier ruta.
  */
-import {
-  fallbackArchitectureTopics,
-  fallbackCertifications,
-  fallbackEducation,
-  fallbackExperience,
-  fallbackPosts,
-  fallbackProfile,
-  fallbackProjects,
-  fallbackSkillCategories,
-  findFallbackPost,
-  findFallbackProject,
-} from "@/content/fallback";
+import { findFallbackPost, findFallbackProject, getFallbackContent } from "@/content";
 import { fetchPost, fetchPosts } from "@/features/blog/graphql";
-import { createApi } from "@/lib/api";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
+import { createApi, type Api } from "@/lib/api";
 import type { QuerySeed } from "@/lib/queryClient";
+import { queryKeys } from "@/lib/queryKeys";
 import type { Post, PostSummary, Project } from "@/types/api";
 
 const INTERNAL_URL = (process.env.API_INTERNAL_URL ?? "http://gateway:8080").replace(/\/$/, "");
 const GRAPHQL_URL = `${INTERNAL_URL}/graphql`;
-const api = createApi(`${INTERNAL_URL}/api/v1`);
+
+const apis = new Map<Locale, Api>();
+function apiFor(locale: Locale): Api {
+  let client = apis.get(locale);
+  if (!client) {
+    client = createApi(`${INTERNAL_URL}/api/v1`, locale);
+    apis.set(locale, client);
+  }
+  return client;
+}
 
 const TTL_MS = 60_000;
 const cache = new Map<string, { at: number; value: unknown }>();
@@ -43,47 +46,56 @@ async function cached<T>(key: string, load: () => Promise<T>, fallback: T): Prom
   }
 }
 
-const getProfile = () => cached("profile", api.profile, fallbackProfile);
-const getProjects = () => cached("projects", () => api.projects(), fallbackProjects);
+const getProfile = (locale: Locale) =>
+  cached(`${locale}:profile`, apiFor(locale).profile, getFallbackContent(locale).profile);
+const getProjects = (locale: Locale) =>
+  cached(
+    `${locale}:projects`,
+    () => apiFor(locale).projects(),
+    getFallbackContent(locale).projects,
+  );
 
 /** Semilla mínima de todas las páginas: el Footer necesita el perfil. */
-export async function loadLayoutSeed(): Promise<QuerySeed> {
-  return [[["profile"], await getProfile()]];
+export async function loadLayoutSeed(locale: Locale): Promise<QuerySeed> {
+  return [[queryKeys.profile(locale), await getProfile(locale)]];
 }
 
-/** Las claves coinciden con las de hooks/usePortfolioData.ts. */
-export async function loadHomeSeed(): Promise<QuerySeed> {
+/** Precarga todo lo que pinta la portada, con las mismas claves que los hooks. */
+export async function loadHomeSeed(locale: Locale): Promise<QuerySeed> {
+  const api = apiFor(locale);
+  const content = getFallbackContent(locale);
   const [profile, projects, skills, experience, architecture, certifications, education] =
     await Promise.all([
-      getProfile(),
-      getProjects(),
-      cached("skills", api.skills, fallbackSkillCategories),
-      cached("experience", api.experience, fallbackExperience),
-      cached("architecture", api.architecture, fallbackArchitectureTopics),
-      cached("certifications", api.certifications, fallbackCertifications),
-      cached("education", api.education, fallbackEducation),
+      getProfile(locale),
+      getProjects(locale),
+      cached(`${locale}:skills`, api.skills, content.skills),
+      cached(`${locale}:experience`, api.experience, content.experience),
+      cached(`${locale}:architecture`, api.architecture, content.architecture),
+      cached(`${locale}:certifications`, api.certifications, content.certifications),
+      cached(`${locale}:education`, api.education, content.education),
     ]);
   return [
-    [["profile"], profile],
-    [["projects", { featured: false }], projects],
-    [["skills"], skills],
-    [["experience"], experience],
-    [["architecture"], architecture],
-    [["certifications"], certifications],
-    [["education"], education],
+    [queryKeys.profile(locale), profile],
+    [queryKeys.projects(locale), projects],
+    [queryKeys.skills(locale), skills],
+    [queryKeys.experience(locale), experience],
+    [queryKeys.architecture(locale), architecture],
+    [queryKeys.certifications(locale), certifications],
+    [queryKeys.education(locale), education],
   ];
 }
 
-export async function loadProject(slug: string): Promise<Project | undefined> {
+export async function loadProject(locale: Locale, slug: string): Promise<Project | undefined> {
   return cached<Project | undefined>(
-    `project:${slug}`,
-    () => api.project(slug),
-    findFallbackProject(slug),
+    `${locale}:project:${slug}`,
+    () => apiFor(locale).project(slug),
+    findFallbackProject(locale, slug),
   );
 }
 
+/** Los slugs no dependen del idioma: se leen del catálogo por defecto. */
 export async function loadProjectSlugs(): Promise<string[]> {
-  return (await getProjects()).map((p) => p.slug);
+  return (await getProjects(DEFAULT_LOCALE)).map((p) => p.slug);
 }
 
 export const BLOG_PAGE_SIZE = 9;
@@ -98,7 +110,7 @@ export interface BlogInitial {
 
 export async function loadBlog(): Promise<BlogInitial> {
   const fallback: BlogInitial = {
-    posts: fallbackPosts,
+    posts: getFallbackContent(DEFAULT_LOCALE).posts,
     hasNextPage: false,
     endCursor: null,
     usingFallback: true,
@@ -126,7 +138,7 @@ export async function loadPostSlugs(): Promise<string[]> {
       const conn = await fetchPosts(GRAPHQL_URL, { first: 100, after: null, tag: null });
       return conn.edges.map((e) => e.node.slug);
     },
-    fallbackPosts.map((p) => p.slug),
+    getFallbackContent(DEFAULT_LOCALE).posts.map((p) => p.slug),
   );
 }
 
@@ -142,6 +154,6 @@ export async function loadPost(slug: string): Promise<Post | undefined> {
       if (!post) throw new Error(`post no encontrado: ${slug}`);
       return post;
     },
-    findFallbackPost(slug),
+    findFallbackPost(DEFAULT_LOCALE, slug),
   );
 }

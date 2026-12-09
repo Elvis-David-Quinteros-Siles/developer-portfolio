@@ -1,21 +1,24 @@
 ---
 import ProjectIsland from "@/islands/ProjectIsland";
 import Base from "@/layouts/Base.astro";
+import { getPageI18n } from "@/i18n/server";
 import { loadLayoutSeed, loadProject } from "@/lib/server-data";
 
+const { locale, t, pathname } = getPageI18n(Astro);
 const slug = Astro.params.slug ?? "";
-const [project, seed] = await Promise.all([loadProject(slug), loadLayoutSeed()]);
+const [project, seed] = await Promise.all([loadProject(locale, slug), loadLayoutSeed(locale)]);
 if (!project) Astro.response.status = 404;
 ---
 
 <Base
-  title={project?.title ?? "Proyecto no encontrado"}
+  title={project?.title ?? t.pages.project.notFoundTitle}
   description={project?.summary}
   noindex={!project}
 >
   <ProjectIsland
     client:load
-    pathname={Astro.url.pathname}
+    locale={locale}
+    pathname={pathname}
     seed={seed}
     slug={slug}
     project={project}

@@ -2,6 +2,8 @@ import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import { useProfile, useProjects, useSkillCategories } from "@/hooks/usePortfolioData";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { Messages } from "@/i18n/messages";
 
 interface TermLine {
   kind: "cmd" | "out" | "ok" | "err";
@@ -25,17 +27,31 @@ const LOOP_PAUSE_MS = 4200;
 
 const PROMPT = "elvis@portfolio:~$";
 
-const HELP: TermLine[] = [
-  { kind: "out", text: "comandos disponibles:" },
-  { kind: "out", text: "  help           esta ayuda" },
-  { kind: "out", text: "  whoami         quién está detrás de esto" },
-  { kind: "out", text: "  skills         top tecnologías" },
-  { kind: "out", text: "  projects       lista de proyectos" },
-  { kind: "out", text: "  open <slug>    abre el detalle de un proyecto" },
-  { kind: "out", text: "  contact        ir al formulario de contacto" },
-  { kind: "out", text: "  cv             descargar el CV en PDF" },
-  { kind: "out", text: "  clear          limpiar la pantalla" },
+type HelpMessages = Messages["terminal"]["help"];
+
+/** Comandos de la ayuda en orden: sintaxis (fija) y clave de su descripción. */
+const COMMANDS: ReadonlyArray<{ usage: string; key: keyof HelpMessages["commands"] }> = [
+  { usage: "help", key: "help" },
+  { usage: "whoami", key: "whoami" },
+  { usage: "skills", key: "skills" },
+  { usage: "projects", key: "projects" },
+  { usage: "open <slug>", key: "open" },
+  { usage: "contact", key: "contact" },
+  { usage: "cv", key: "cv" },
+  { usage: "clear", key: "clear" },
 ];
+
+function helpLines(help: HelpMessages): TermLine[] {
+  return [
+    { kind: "out", text: help.title },
+    ...COMMANDS.map(
+      ({ usage, key }): TermLine => ({
+        kind: "out",
+        text: `  ${usage.padEnd(15)}${help.commands[key]}`,
+      }),
+    ),
+  ];
+}
 
 function levelBar(level: number): string {
   return "▮".repeat(level) + "▯".repeat(Math.max(0, 5 - level));
@@ -48,6 +64,8 @@ function levelBar(level: number): string {
  */
 export function Terminal() {
   const reduced = useReducedMotion();
+  const { t, href } = useI18n();
+  const msg = t.terminal;
   const { data: profile } = useProfile();
   const { data: projects } = useProjects();
   const { data: skillCategories } = useSkillCategories();
@@ -103,7 +121,7 @@ export function Terminal() {
     if (!interactive) {
       setInteractive(true);
       setEntries([
-        { kind: "ok", text: "modo interactivo activado — escribe 'help' para ver los comandos" },
+        { kind: "ok", text: msg.activated },
       ]);
     }
     inputRef.current?.focus();
@@ -128,7 +146,7 @@ export function Terminal() {
 
     switch (lower) {
       case "help":
-        output.push(...HELP);
+        output.push(...helpLines(msg.help));
         break;
 
       case "whoami":
@@ -150,10 +168,10 @@ export function Terminal() {
           ...top.map(
             (s): TermLine => ({
               kind: "out",
-              text: `${s.name.padEnd(18)} ${levelBar(s.level)}  ${s.years} años`,
+              text: `${s.name.padEnd(18)} ${levelBar(s.level)}  ${msg.skills.years(s.years)}`,
             }),
           ),
-          { kind: "ok", text: "→ lista completa en la sección Tecnologías" },
+          { kind: "ok", text: msg.skills.more },
         );
         break;
       }
@@ -163,27 +181,28 @@ export function Terminal() {
           ...projects.map(
             (p): TermLine => ({ kind: "out", text: `${p.slug.padEnd(26)} ${p.title}` }),
           ),
-          { kind: "ok", text: "→ usa: open <slug>" },
+          { kind: "ok", text: msg.projectsHint },
         );
         break;
 
       case "open": {
         const slug = args[0];
         if (!slug) {
-          output.push({ kind: "err", text: "uso: open <slug> — mira 'projects' para los slugs" });
+          output.push({ kind: "err", text: msg.open.usage });
         } else if (projects.some((p) => p.slug === slug)) {
-          output.push({ kind: "ok", text: `abriendo /projects/${slug} …` });
+          const path = href(`/projects/${slug}`);
+          output.push({ kind: "ok", text: msg.open.opening(path) });
           setEntries((prev) => [...prev, ...output]);
-          window.location.assign(`/projects/${slug}`);
+          window.location.assign(path);
           return;
         } else {
-          output.push({ kind: "err", text: `proyecto no encontrado: ${slug} — prueba 'projects'` });
+          output.push({ kind: "err", text: msg.open.notFound(slug) });
         }
         break;
       }
 
       case "contact":
-        output.push({ kind: "ok", text: "desplazando al formulario de contacto…" });
+        output.push({ kind: "ok", text: msg.scrollingToContact });
         document.getElementById("contact")?.scrollIntoView({
           behavior: reduced ? "auto" : "smooth",
           block: "start",
@@ -191,16 +210,17 @@ export function Terminal() {
         break;
 
       case "cv": {
-        output.push({ kind: "ok", text: "descargando cv.pdf…" });
+        const cvHref = t.layout.nav.cvHref;
+        output.push({ kind: "ok", text: msg.downloadingCv(cvHref.split("/").pop() ?? cvHref) });
         const a = document.createElement("a");
-        a.href = "/cv.pdf";
+        a.href = cvHref;
         a.download = "";
         a.click();
         break;
       }
 
       default:
-        output.push({ kind: "err", text: `comando no encontrado: ${name} — prueba 'help'` });
+        output.push({ kind: "err", text: msg.commandNotFound(name) });
     }
 
     setEntries((prev) => [...prev, ...output]);
@@ -275,7 +295,7 @@ export function Terminal() {
 
   return (
     <section
-      aria-label="Terminal interactiva: haz click o pulsa Tab hasta el campo de comandos y escribe 'help'"
+      aria-label={msg.ariaLabel}
       className="glow-accent w-full overflow-hidden rounded-xl2 border border-line-strong bg-[#0c0c14]/95 shadow-2xl"
       onClick={activate}
     >
@@ -286,7 +306,7 @@ export function Terminal() {
         <span className="ml-3 font-mono text-xs text-faint">elvis@platform ~ zsh</span>
         {!interactive && (
           <span className="ml-auto hidden font-mono text-[0.65rem] text-faint sm:inline">
-            click para interactuar
+            {msg.clickToInteract}
           </span>
         )}
       </div>
@@ -313,13 +333,13 @@ export function Terminal() {
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={onKeyDown}
             onFocus={activate}
-            aria-label="Entrada de comandos de la terminal. Escribe help y pulsa Enter para ver los comandos disponibles"
+            aria-label={msg.inputAriaLabel}
             autoComplete="off"
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="send"
-            placeholder={interactive ? "" : "escribe 'help'…"}
+            placeholder={interactive ? "" : msg.placeholder}
             className="min-w-0 flex-1 border-none bg-transparent p-0 font-mono text-[0.8rem] text-ink caret-accent outline-none placeholder:text-faint focus:outline-none focus-visible:outline-none"
           />
         </div>

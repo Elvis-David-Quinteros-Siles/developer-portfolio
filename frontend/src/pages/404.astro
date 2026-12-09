@@ -1,11 +1,13 @@
 ---
 import NotFoundIsland from "@/islands/NotFoundIsland";
 import Base from "@/layouts/Base.astro";
+import { getPageI18n } from "@/i18n/server";
 import { loadLayoutSeed } from "@/lib/server-data";
 
-const seed = await loadLayoutSeed();
+const { locale, pathname } = getPageI18n(Astro);
+const seed = await loadLayoutSeed(locale);
 ---
 
 <Base title="404" noindex>
-  <NotFoundIsland client:load pathname={Astro.url.pathname} seed={seed} />
+  <NotFoundIsland client:load locale={locale} pathname={pathname} seed={seed} />
 </Base>

@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import type {
   ArchitectureTopic,
   Certification,
@@ -60,17 +61,33 @@ async function request<T>(base: string, path: string, init?: RequestInit): Promi
   }
 }
 
-export function createApi(base: string) {
+/** Añade la query string sin parámetros vacíos: withQuery("/p", { a: "1", b: undefined }) → "/p?a=1". */
+function withQuery(path: string, params: Record<string, string | undefined>): string {
+  const query = new URLSearchParams(
+    Object.entries(params).filter((entry): entry is [string, string] => entry[1] !== undefined),
+  ).toString();
+  return query ? `${path}?${query}` : path;
+}
+
+/**
+ * Cliente REST para un idioma. El contenido se pide con `?lang=`; el idioma
+ * por defecto no lo envía, así sus URLs (y la caché del gateway) no cambian.
+ */
+export function createApi(base: string, locale: Locale = DEFAULT_LOCALE) {
+  const lang = locale === DEFAULT_LOCALE ? undefined : locale;
+  const get = <T>(path: string, params: Record<string, string | undefined> = {}) =>
+    request<T>(base, withQuery(path, { ...params, lang }));
+
   return {
-    profile: () => request<Profile>(base, "/profile"),
+    profile: () => get<Profile>("/profile"),
     projects: (featured?: boolean) =>
-      request<Project[]>(base, `/projects${featured ? "?featured=true" : ""}`),
-    project: (slug: string) => request<Project>(base, `/projects/${encodeURIComponent(slug)}`),
-    skills: () => request<SkillCategory[]>(base, "/skills"),
-    experience: () => request<Experience[]>(base, "/experience"),
-    architecture: () => request<ArchitectureTopic[]>(base, "/architecture"),
-    certifications: () => request<Certification[]>(base, "/certifications"),
-    education: () => request<Education[]>(base, "/education"),
+      get<Project[]>("/projects", { featured: featured ? "true" : undefined }),
+    project: (slug: string) => get<Project>(`/projects/${encodeURIComponent(slug)}`),
+    skills: () => get<SkillCategory[]>("/skills"),
+    experience: () => get<Experience[]>("/experience"),
+    architecture: () => get<ArchitectureTopic[]>("/architecture"),
+    certifications: () => get<Certification[]>("/certifications"),
+    education: () => get<Education[]>("/education"),
     contact: (input: ContactInput) =>
       request<ContactAccepted>(base, "/contact", {
         method: "POST",
@@ -80,4 +97,16 @@ export function createApi(base: string) {
   };
 }
 
-export const api = createApi(BROWSER_API_BASE);
+export type Api = ReturnType<typeof createApi>;
+
+const browserApis = new Map<Locale, Api>();
+
+/** Cliente del navegador (rutas relativas) para un idioma, uno por idioma. */
+export function browserApi(locale: Locale): Api {
+  let client = browserApis.get(locale);
+  if (!client) {
+    client = createApi(BROWSER_API_BASE, locale);
+    browserApis.set(locale, client);
+  }
+  return client;
+}

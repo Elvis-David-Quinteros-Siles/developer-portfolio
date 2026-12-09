@@ -1,15 +1,9 @@
 import { useMutation, useQuery, type UseQueryResult } from "@tanstack/react-query";
 
-import {
-  fallbackArchitectureTopics,
-  fallbackCertifications,
-  fallbackEducation,
-  fallbackExperience,
-  fallbackProfile,
-  fallbackProjects,
-  fallbackSkillCategories,
-} from "@/content/fallback";
-import { api } from "@/lib/api";
+import { getFallbackContent } from "@/content";
+import { useI18n } from "@/i18n/I18nProvider";
+import { browserApi } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 import type {
   ArchitectureTopic,
   Certification,
@@ -44,49 +38,71 @@ function useResilientQuery<T>(
   return { ...query, data: query.data ?? fallback };
 }
 
+/** API, contenido local y claves del idioma activo. */
+function useLocaleSources() {
+  const { locale } = useI18n();
+  return { locale, api: browserApi(locale), content: getFallbackContent(locale) };
+}
+
 export function useProfile() {
-  return useResilientQuery<Profile>(["profile"], api.profile, fallbackProfile);
+  const { locale, api, content } = useLocaleSources();
+  return useResilientQuery<Profile>(queryKeys.profile(locale), api.profile, content.profile);
 }
 
 export function useProjects(featured?: boolean) {
-  const fallback = featured ? fallbackProjects.filter((p) => p.featured) : fallbackProjects;
+  const { locale, api, content } = useLocaleSources();
+  const fallback = featured ? content.projects.filter((p) => p.featured) : content.projects;
   return useResilientQuery<Project[]>(
-    ["projects", { featured: featured ?? false }],
+    queryKeys.projects(locale, featured ?? false),
     () => api.projects(featured),
     fallback,
   );
 }
 
 export function useSkillCategories() {
-  return useResilientQuery<SkillCategory[]>(["skills"], api.skills, fallbackSkillCategories);
+  const { locale, api, content } = useLocaleSources();
+  return useResilientQuery<SkillCategory[]>(queryKeys.skills(locale), api.skills, content.skills);
 }
 
 export function useExperience() {
-  return useResilientQuery<Experience[]>(["experience"], api.experience, fallbackExperience);
+  const { locale, api, content } = useLocaleSources();
+  return useResilientQuery<Experience[]>(
+    queryKeys.experience(locale),
+    api.experience,
+    content.experience,
+  );
 }
 
 export function useArchitectureTopics() {
+  const { locale, api, content } = useLocaleSources();
   return useResilientQuery<ArchitectureTopic[]>(
-    ["architecture"],
+    queryKeys.architecture(locale),
     api.architecture,
-    fallbackArchitectureTopics,
+    content.architecture,
   );
 }
 
 export function useCertifications() {
+  const { locale, api, content } = useLocaleSources();
   return useResilientQuery<Certification[]>(
-    ["certifications"],
+    queryKeys.certifications(locale),
     api.certifications,
-    fallbackCertifications,
+    content.certifications,
   );
 }
 
 export function useEducation() {
-  return useResilientQuery<Education[]>(["education"], api.education, fallbackEducation);
+  const { locale, api, content } = useLocaleSources();
+  return useResilientQuery<Education[]>(
+    queryKeys.education(locale),
+    api.education,
+    content.education,
+  );
 }
 
 /** Mutación de contacto — el 429 y demás errores se manejan en el formulario. */
 export function useContactMutation() {
+  const { api } = useLocaleSources();
   return useMutation<ContactAccepted, Error, ContactInput>({
     mutationFn: (input) => api.contact(input),
   });

@@ -1,17 +1,19 @@
 ---
 import HomeIsland from "@/islands/HomeIsland";
 import Base from "@/layouts/Base.astro";
+import { getPageI18n } from "@/i18n/server";
 import { loadHomeSeed } from "@/lib/server-data";
 
-const seed = await loadHomeSeed();
+const { locale, t, pathname, localizedPath } = getPageI18n(Astro);
+const seed = await loadHomeSeed(locale);
 const site = Astro.site ?? new URL(Astro.url.origin);
 
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Elvis Quinteros",
-  jobTitle: "Backend Engineer · Software Architect · DevOps",
-  url: new URL("/", site).href,
+  jobTitle: t.pages.home.jobTitle,
+  url: new URL(localizedPath, site).href,
   sameAs: [
     "https://github.com/10ElvisDqs",
     "https://github.com/Elvis-David-Quinteros-Siles",
@@ -31,5 +33,5 @@ const person = {
 ---
 
 <Base jsonLd={person}>
-  <HomeIsland client:load pathname={Astro.url.pathname} seed={seed} />
+  <HomeIsland client:load locale={locale} pathname={pathname} seed={seed} />
 </Base>

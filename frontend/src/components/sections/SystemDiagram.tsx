@@ -1,5 +1,7 @@
 import { useId } from "react";
 
+import { useI18n } from "@/i18n/I18nProvider";
+
 interface NodeProps {
   x: number;
   y: number;
@@ -93,6 +95,7 @@ function DiagramEdge({ d, label, lx, ly, animated = true, markerId }: EdgeProps)
 export function SystemDiagram() {
   const id = useId();
   const markerId = `arrow-${id}`;
+  const { title, description, caption, edges, nodes } = useI18n().t.systemDiagram;
 
   return (
     <figure className="overflow-x-auto rounded-xl2 border border-line bg-[#0c0c14]/80 p-4 sm:p-6">
@@ -102,13 +105,8 @@ export function SystemDiagram() {
         aria-labelledby={`${id}-title ${id}-desc`}
         className="min-w-[720px]"
       >
-        <title id={`${id}-title`}>Arquitectura de esta plataforma</title>
-        <desc id={`${id}-desc`}>
-          El cliente entra por Nginx, que enruta al gateway. El gateway aplica rate limiting y envía
-          REST a la API Go y GraphQL a Django. El contacto viaja de Go a Django mediante una
-          mutation interna, Django persiste en PostgreSQL y encola notificaciones en Redis para
-          Celery.
-        </desc>
+        <title id={`${id}-title`}>{title}</title>
+        <desc id={`${id}-desc`}>{description}</desc>
 
         <defs>
           <marker
@@ -144,7 +142,7 @@ export function SystemDiagram() {
         <DiagramEdge
           markerId={markerId}
           d="M 605 123 V 205"
-          label="mutation interna"
+          label={edges.internalMutation}
           lx={676}
           ly={168}
         />
@@ -166,24 +164,27 @@ export function SystemDiagram() {
           markerId={markerId}
           animated={false}
           d="M 680 262 C 730 275, 750 285, 788 290"
-          label="colas"
+          label={edges.queues}
           lx={738}
           ly={297}
         />
 
         {/* Nodos */}
-        <DiagramNode x={10} y={137} w={110} title="Cliente" subtitle="navegador" />
+        <DiagramNode
+          x={10}
+          y={137}
+          w={110}
+          title={nodes.client.title}
+          subtitle={nodes.client.subtitle}
+        />
         <DiagramNode x={158} y={137} title="Nginx" subtitle="edge :80" accent />
         <DiagramNode x={326} y={137} w={140} title="Gateway" subtitle="rate-limit · CORS" accent />
-        <DiagramNode x={528} y={52} w={152} title="Go API" subtitle="REST · lectura" />
-        <DiagramNode x={528} y={222} w={152} title="Django" subtitle="GraphQL · escritor" />
-        <DiagramNode x={776} y={137} w={150} title="PostgreSQL" subtitle="db portfolio" accent />
-        <DiagramNode x={788} y={268} w={138} h={48} title="Redis · Celery" subtitle="async jobs" />
+        <DiagramNode x={528} y={52} w={152} title="Go API" subtitle={nodes.goApi} />
+        <DiagramNode x={528} y={222} w={152} title="Django" subtitle={nodes.django} />
+        <DiagramNode x={776} y={137} w={150} title="PostgreSQL" subtitle={nodes.postgres} accent />
+        <DiagramNode x={788} y={268} w={138} h={48} title="Redis · Celery" subtitle={nodes.queue} />
       </svg>
-      <figcaption className="mt-3 font-mono text-xs text-faint">
-        Este mismo sitio: solo Nginx expone puerto; redes segmentadas edge / internal / data. Django
-        es el único escritor del esquema (ADR-0003).
-      </figcaption>
+      <figcaption className="mt-3 font-mono text-xs text-faint">{caption}</figcaption>
     </figure>
   );
 }

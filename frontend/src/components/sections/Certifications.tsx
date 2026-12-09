@@ -7,7 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useCertifications } from "@/hooks/usePortfolioData";
-import { formatMonth } from "@/lib/utils";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Insignia de la certificación; si falta o no carga, el ícono genérico (nunca una imagen rota). */
 function CertBadge({ url }: { url: string | null | undefined }) {
@@ -25,6 +25,7 @@ function CertBadge({ url }: { url: string | null | undefined }) {
 }
 
 export function Certifications() {
+  const { t, format } = useI18n();
   const { data: certifications } = useCertifications();
 
   // Sin certificaciones reales cargadas, la sección no aparece (mejor nada que un placeholder).
@@ -33,16 +34,16 @@ export function Certifications() {
   return (
     <section
       id="certifications"
-      aria-label="Certificaciones"
+      aria-label={t.certifications.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
       <ParallaxWatermark text="06" />
       <ParallaxGlow tone="accent" className="-left-48 bottom-0" speed={0.25} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
-          eyebrow="06 · credenciales"
-          title="Certificaciones"
-          description="Validación externa de lo que practico a diario."
+          eyebrow={t.certifications.heading.eyebrow}
+          title={t.certifications.heading.title}
+          description={t.certifications.heading.description}
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -58,10 +59,10 @@ export function Certifications() {
                       <h3 className="font-semibold leading-snug text-ink">{cert.name}</h3>
                       <p className="mt-1 text-sm text-muted">{cert.issuer}</p>
                       <p className="mt-2 font-mono text-xs text-faint">
-                        {formatMonth(cert.issue_date)}
+                        {format.month(cert.issue_date)}
                         {cert.expires_at
-                          ? ` → ${formatMonth(cert.expires_at)}`
-                          : " · sin vencimiento"}
+                          ? ` → ${format.month(cert.expires_at)}`
+                          : ` · ${t.certifications.noExpiry}`}
                       </p>
                       <div className="mt-auto flex items-center justify-between gap-3 pt-3">
                         {cert.credential_id ? (
@@ -76,7 +77,7 @@ export function Certifications() {
                             rel="noopener noreferrer"
                             className="inline-flex shrink-0 items-center gap-1 text-xs text-accent hover:underline"
                           >
-                            Verificar
+                            {t.certifications.verify}
                             <ExternalLink className="size-3" aria-hidden="true" />
                           </a>
                         )}

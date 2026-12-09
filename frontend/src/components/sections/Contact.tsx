@@ -13,30 +13,36 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useContactMutation, useProfile } from "@/hooks/usePortfolioData";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { Messages } from "@/i18n/messages";
 import { ApiError } from "@/lib/api";
 
-const contactSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, "El nombre debe tener al menos 2 caracteres")
-    .max(120, "El nombre no puede superar 120 caracteres"),
-  email: z.email("Introduce un email válido"),
-  subject: z
-    .string()
-    .trim()
-    .min(3, "El asunto debe tener al menos 3 caracteres")
-    .max(200, "El asunto no puede superar 200 caracteres"),
-  message: z
-    .string()
-    .trim()
-    .min(10, "El mensaje debe tener al menos 10 caracteres")
-    .max(5000, "El mensaje no puede superar 5000 caracteres"),
-  /** Honeypot: campo invisible para humanos; si llega relleno, es un bot. */
-  website: z.string().max(0, "").optional(),
-});
+type ValidationMessages = Messages["contact"]["validation"];
 
-type ContactForm = z.infer<typeof contactSchema>;
+/** Esquema del formulario con los mensajes de validación del idioma activo. */
+function createContactSchema(m: ValidationMessages) {
+  return z.object({
+    name: z.string().trim().min(2, m.nameMin).max(120, m.nameMax),
+    email: z.email(m.email),
+    subject: z.string().trim().min(3, m.subjectMin).max(200, m.subjectMax),
+    message: z.string().trim().min(10, m.messageMin).max(5000, m.messageMax),
+    /** Honeypot: campo invisible para humanos; si llega relleno, es un bot. */
+    website: z.string().max(0, "").optional(),
+  });
+}
+
+/** Un esquema por catálogo de mensajes (es decir, por idioma). */
+const schemaCache = new WeakMap<ValidationMessages, ReturnType<typeof createContactSchema>>();
+function contactSchemaFor(m: ValidationMessages) {
+  let schema = schemaCache.get(m);
+  if (!schema) {
+    schema = createContactSchema(m);
+    schemaCache.set(m, schema);
+  }
+  return schema;
+}
+
+type ContactForm = z.infer<ReturnType<typeof createContactSchema>>;
 
 interface ContactProps {
   /**
@@ -48,6 +54,8 @@ interface ContactProps {
 }
 
 export function Contact({ getRecaptchaToken }: ContactProps) {
+  const { t } = useI18n();
+  const m = t.contact;
   const { data: profile } = useProfile();
   const mutation = useContactMutation();
   const [botTrapped, setBotTrapped] = useState(false);
@@ -58,7 +66,7 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
     reset,
     formState: { errors, isSubmitting },
   } = useForm<ContactForm>({
-    resolver: zodResolver(contactSchema),
+    resolver: zodResolver(contactSchemaFor(m.validation)),
     // Valida al salir de cada campo (no en cada tecla ni solo al enviar)
     mode: "onTouched",
     defaultValues: {
@@ -98,27 +106,22 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
   return (
     <section
       id="contact"
-      aria-label="Contacto"
+      aria-label={m.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
       <ParallaxWatermark text="08" />
       <ParallaxGlow tone="violet" className="bottom-0 left-1/2 -translate-x-1/2" speed={0.35} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
-          eyebrow="08 · contacto"
-          title="Hablemos"
-          description="¿Un proyecto, una vacante o una duda de arquitectura? Respondo en menos de 48h."
+          eyebrow={m.eyebrow}
+          title={m.title}
+          description={m.description}
         />
 
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <div className="space-y-6">
-              <p className="leading-relaxed text-muted">
-                El mensaje viaja por la plataforma completa: gateway con rate limiting, validación
-                en Go, persistencia en Django y notificación asíncrona vía Celery. Sí, un formulario
-                de contacto con arquitectura de microservicios — este portfolio predica con el
-                ejemplo.
-              </p>
+              <p className="leading-relaxed text-muted">{m.intro}</p>
               <ul className="space-y-3">
                 <li className="flex items-center gap-3 text-sm">
                   <span className="flex size-9 items-center justify-center rounded-lg border border-line bg-raised text-accent">
@@ -132,7 +135,7 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                   <span className="flex size-9 items-center justify-center rounded-lg border border-line bg-raised text-accent">
                     <MapPin className="size-4" aria-hidden="true" />
                   </span>
-                  <span className="text-muted">{profile.location} · remoto friendly</span>
+                  <span className="text-muted">{profile.location} · {m.remoteFriendly}</span>
                 </li>
               </ul>
             </div>
@@ -148,9 +151,9 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                       className="flex flex-col items-center gap-3 py-10 text-center"
                     >
                       <CheckCircle2 className="size-12 text-success" aria-hidden="true" />
-                      <h3 className="text-lg font-semibold text-ink">Mensaje enviado</h3>
+                      <h3 className="text-lg font-semibold text-ink">{m.success.title}</h3>
                       <p className="max-w-sm text-sm text-muted">
-                        Gracias por escribir. Tu mensaje ya está en la cola — te responderé pronto.
+                        {m.success.body}
                       </p>
                       <Button
                         variant="ghost"
@@ -160,18 +163,18 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                           setBotTrapped(false);
                         }}
                       >
-                        Enviar otro mensaje
+                        {m.success.sendAnother}
                       </Button>
                     </div>
                   ) : (
                     <form onSubmit={(e) => void onSubmit(e)} noValidate>
                       <div className="grid gap-5 sm:grid-cols-2">
                         <div>
-                          <Label htmlFor="contact-name">Nombre</Label>
+                          <Label htmlFor="contact-name">{m.fields.name.label}</Label>
                           <Input
                             id="contact-name"
                             autoComplete="name"
-                            placeholder="Tu nombre"
+                            placeholder={m.fields.name.placeholder}
                             aria-invalid={Boolean(errors.name)}
                             aria-describedby={errors.name ? "contact-name-error" : undefined}
                             {...register("name")}
@@ -187,12 +190,12 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                           )}
                         </div>
                         <div>
-                          <Label htmlFor="contact-email">Email</Label>
+                          <Label htmlFor="contact-email">{m.fields.email.label}</Label>
                           <Input
                             id="contact-email"
                             type="email"
                             autoComplete="email"
-                            placeholder="tu@email.com"
+                            placeholder={m.fields.email.placeholder}
                             aria-invalid={Boolean(errors.email)}
                             aria-describedby={errors.email ? "contact-email-error" : undefined}
                             {...register("email")}
@@ -210,10 +213,10 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                       </div>
 
                       <div className="mt-5">
-                        <Label htmlFor="contact-subject">Asunto</Label>
+                        <Label htmlFor="contact-subject">{m.fields.subject.label}</Label>
                         <Input
                           id="contact-subject"
-                          placeholder="¿De qué quieres hablar?"
+                          placeholder={m.fields.subject.placeholder}
                           aria-invalid={Boolean(errors.subject)}
                           aria-describedby={errors.subject ? "contact-subject-error" : undefined}
                           {...register("subject")}
@@ -230,10 +233,10 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                       </div>
 
                       <div className="mt-5">
-                        <Label htmlFor="contact-message">Mensaje</Label>
+                        <Label htmlFor="contact-message">{m.fields.message.label}</Label>
                         <Textarea
                           id="contact-message"
-                          placeholder="Cuéntame sobre tu proyecto o propuesta…"
+                          placeholder={m.fields.message.placeholder}
                           aria-invalid={Boolean(errors.message)}
                           aria-describedby={errors.message ? "contact-message-error" : undefined}
                           {...register("message")}
@@ -251,7 +254,7 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
 
                       {/* Honeypot: oculto para humanos, irresistible para bots */}
                       <div className="sr-only" aria-hidden="true">
-                        <label htmlFor="contact-website">No rellenes este campo</label>
+                        <label htmlFor="contact-website">{m.fields.honeypot}</label>
                         <input
                           id="contact-website"
                           type="text"
@@ -269,11 +272,7 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                           {isRateLimited ? (
                             <>
                               <Timer className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                              <span>
-                                Has enviado demasiados mensajes en poco tiempo. El rate limit del
-                                gateway está haciendo su trabajo — espera un minuto y vuelve a
-                                intentarlo.
-                              </span>
+                              <span>{m.errors.rateLimited}</span>
                             </>
                           ) : (
                             <>
@@ -281,10 +280,7 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                                 className="mt-0.5 size-4 shrink-0"
                                 aria-hidden="true"
                               />
-                              <span>
-                                No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme
-                                directamente a {profile.email}.
-                              </span>
+                              <span>{m.errors.generic(profile.email)}</span>
                             </>
                           )}
                         </div>
@@ -294,12 +290,12 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
                         {sending ? (
                           <>
                             <Loader2 className="animate-spin" aria-hidden="true" />
-                            Enviando…
+                            {m.sending}
                           </>
                         ) : (
                           <>
                             <Send aria-hidden="true" />
-                            Enviar mensaje
+                            {m.submit}
                           </>
                         )}
                       </Button>

@@ -2,10 +2,13 @@ import { Github, Linkedin, Mail } from "lucide-react";
 
 import { GITHUB_PROJECTS_URL } from "@/content/links";
 import { useProfile } from "@/hooks/usePortfolioData";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const APP_NAME = import.meta.env.VITE_APP_NAME ?? "Portfolio";
 
 export function Footer() {
+  const { t } = useI18n();
+  const footer = t.layout.footer;
   const { data: profile } = useProfile();
   const year = new Date().getFullYear();
 
@@ -25,12 +28,12 @@ export function Footer() {
               © {year} {profile.full_name} — {APP_NAME}
             </p>
             <p className="mt-1 text-xs text-faint">
-              React · Go · Django · GraphQL · PostgreSQL · Docker — diseñado y construido desde cero
+              {footer.builtWith}
             </p>
           </div>
         </div>
 
-        <nav aria-label="Enlaces del pie">
+        <nav aria-label={footer.ariaLabel}>
           <ul className="flex items-center gap-4">
             {profile.github_url && (
               <li>
@@ -50,8 +53,8 @@ export function Footer() {
                 href={GITHUB_PROJECTS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub (proyectos)"
-                title="GitHub (proyectos)"
+                aria-label={footer.githubProjects}
+                title={footer.githubProjects}
                 className="text-muted transition-colors hover:text-accent"
               >
                 <Github className="size-5" aria-hidden="true" />
@@ -73,7 +76,7 @@ export function Footer() {
             <li>
               <a
                 href={`mailto:${profile.email}`}
-                aria-label="Enviar email"
+                aria-label={footer.sendEmail}
                 className="text-muted transition-colors hover:text-accent"
               >
                 <Mail className="size-5" aria-hidden="true" />

@@ -18,6 +18,7 @@ import { SystemDiagram } from "@/components/sections/SystemDiagram";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useI18n } from "@/i18n/I18nProvider";
 import type { Project } from "@/types/api";
 
 function StoryCard({
@@ -56,16 +57,19 @@ function StoryCard({
 
 /** El servidor resuelve el proyecto (API o fallback); undefined → 404. */
 export default function ProjectDetail({ slug, project }: { slug: string; project?: Project }) {
+  const { t, href } = useI18n();
+  const m = t.projectDetail;
+
   if (!project) {
     return (
       <div className="mx-auto max-w-5xl px-4 pb-24 pt-40 text-center sm:px-6">
         <p className="font-mono text-sm text-accent">404</p>
-        <h1 className="mt-2 text-3xl font-bold text-ink">Proyecto no encontrado</h1>
-        <p className="mt-3 text-muted">El proyecto «{slug}» no existe o fue retirado.</p>
+        <h1 className="mt-2 text-3xl font-bold text-ink">{m.notFound.title}</h1>
+        <p className="mt-3 text-muted">{m.notFound.body(slug)}</p>
         <Button asChild variant="outline" className="mt-8">
-          <a href="/#projects">
+          <a href={href("/#projects")}>
             <ArrowLeft aria-hidden="true" />
-            Volver a proyectos
+            {m.notFound.back}
           </a>
         </Button>
       </div>
@@ -79,11 +83,11 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
     <article className="mx-auto max-w-5xl px-4 pb-24 pt-28 sm:px-6">
       <Reveal>
         <a
-          href="/#projects"
+          href={href("/#projects")}
           className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
-          Proyectos
+          {m.back}
         </a>
 
         <header className="mt-6">
@@ -91,7 +95,7 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
             <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               {project.title}
             </h1>
-            {project.featured && <Badge variant="violet">destacado</Badge>}
+            {project.featured && <Badge variant="violet">{m.featured}</Badge>}
           </div>
           <p className="mt-3 max-w-3xl leading-relaxed text-muted">{project.summary}</p>
 
@@ -106,7 +110,7 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
               <Button asChild variant="outline">
                 <a href={project.github_url} target="_blank" rel="noopener noreferrer">
                   <Github aria-hidden="true" />
-                  Código
+                  {m.links.code}
                 </a>
               </Button>
             )}
@@ -114,7 +118,7 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
               <Button asChild variant="outline">
                 <a href={project.demo_url} target="_blank" rel="noopener noreferrer">
                   <ExternalLink aria-hidden="true" />
-                  Demo
+                  {m.links.demo}
                 </a>
               </Button>
             )}
@@ -122,7 +126,7 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
               <Button asChild variant="outline">
                 <a href={project.video_url} target="_blank" rel="noopener noreferrer">
                   <PlayCircle aria-hidden="true" />
-                  Video
+                  {m.links.video}
                 </a>
               </Button>
             )}
@@ -169,25 +173,25 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
 
       <div className="mt-12 grid gap-4 md:grid-cols-3">
         <Reveal delay={0}>
-          <StoryCard icon={CircleAlert} tone="danger" title="Problema" text={project.problem} />
+          <StoryCard icon={CircleAlert} tone="danger" title={m.story.problem} text={project.problem} />
         </Reveal>
         <Reveal delay={0.08}>
-          <StoryCard icon={Lightbulb} tone="accent" title="Solución" text={project.solution} />
+          <StoryCard icon={Lightbulb} tone="accent" title={m.story.solution} text={project.solution} />
         </Reveal>
         <Reveal delay={0.16}>
-          <StoryCard icon={Trophy} tone="success" title="Resultado" text={project.outcome} />
+          <StoryCard icon={Trophy} tone="success" title={m.story.outcome} text={project.outcome} />
         </Reveal>
       </div>
 
       {/* La sección solo aparece cuando hay un diagrama que mostrar. */}
       {(project.architecture_diagram_url || isThisPlatform) && (
         <Reveal className="mt-14">
-          <h2 className="mb-5 text-xl font-semibold text-ink">Arquitectura</h2>
+          <h2 className="mb-5 text-xl font-semibold text-ink">{m.architecture}</h2>
           {project.architecture_diagram_url ? (
             <figure className="overflow-hidden rounded-xl2 border border-line bg-surface/60">
               <img
                 src={project.architecture_diagram_url}
-                alt={`Diagrama de arquitectura de ${project.title}`}
+                alt={m.architectureAlt(project.title)}
                 loading="lazy"
                 decoding="async"
                 className="w-full"
@@ -201,13 +205,13 @@ export default function ProjectDetail({ slug, project }: { slug: string; project
 
       {gallery.length > 0 && (
         <Reveal className="mt-14">
-          <h2 className="mb-5 text-xl font-semibold text-ink">Capturas</h2>
+          <h2 className="mb-5 text-xl font-semibold text-ink">{m.gallery}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {gallery.map((image) => (
               <figure key={image.id} className="overflow-hidden rounded-xl2 border border-line">
                 <img
                   src={image.url}
-                  alt={image.caption || `Captura de ${project.title}`}
+                  alt={image.caption || m.screenshotAlt(project.title)}
                   loading="lazy"
                   decoding="async"
                   className="aspect-video w-full object-cover"

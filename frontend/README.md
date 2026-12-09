@@ -65,6 +65,41 @@ Multi-stage: `node:22-alpine` (npm ci → lint → `astro check` + build) →
 - `/robots.txt` y `/sitemap.xml` dinámicos (`src/pages/*.ts`): el sitemap lista
   proyectos y artículos de la base de datos.
 - Estado 404 real (con `noindex`) para rutas, proyectos y artículos inexistentes.
+- Multilingüe: `<link rel="alternate" hreflang>` (es, en, x-default) en cada
+  página y `xhtml:link` en el sitemap, con una URL canónica por idioma.
+
+## Idiomas (i18n)
+
+Español en `/` e inglés en `/en/` (`/en/projects/x`, `/en/blog`…). Todo vive en
+`src/i18n/`:
+
+| Pieza                 | Responsabilidad                                                     |
+|-----------------------|---------------------------------------------------------------------|
+| `config.ts`           | Única fuente de verdad: `LOCALES`, `DEFAULT_LOCALE`, metadatos      |
+| `routing.ts`          | Funciones puras: `splitLocale`, `localizePath`, `alternatePaths`    |
+| `../middleware.ts`    | `/en/x` se reescribe a `/x` con `locals.locale = "en"`: cada página existe una sola vez |
+| `define.ts`           | `defineMessages({ es, en })`: el español fija la forma y el compilador exige el resto |
+| `messages/<ns>.ts`    | Un catálogo por sección/vista, con todos sus idiomas juntos         |
+| `messages/index.ts`   | Registro de catálogos → `getMessages(locale)`                       |
+| `I18nProvider.tsx`    | Contexto React: `useI18n()` → `{ locale, t, href, format }`         |
+| `server.ts`           | `getPageI18n(Astro)` para las páginas `.astro`                      |
+| `format.ts`           | Fechas con meses del catálogo (Intl daría distinto en Node y navegador) |
+
+```tsx
+const { t, href, format } = useI18n();
+<a href={href("/#contact")}>{t.layout.nav.links.contact}</a>
+<time>{format.month(exp.start_date)}</time>
+```
+
+- **Textos nuevos:** añadir la clave en `es` y en `en` del catálogo de la sección.
+  Si falta en un idioma, `npm run build` falla.
+- **Sección nueva:** crear `messages/<ns>.ts` con `defineMessages` y registrarlo
+  en `messages/index.ts`.
+- **Idioma nuevo:** añadirlo a `LOCALES` y `LOCALE_META`; el typecheck marca cada
+  catálogo y cada `Record<Locale, …>` (p. ej. `content/index.ts`) que falte.
+- **Contenido de la API:** se pide con `?lang=<locale>` (salvo el idioma por
+  defecto), las claves de React Query (`lib/queryKeys.ts`) y la caché SSR
+  incluyen el idioma, y el fallback local sale de `content/index.ts`.
 
 ## Estructura
 
@@ -84,8 +119,10 @@ src/
 │                    # Certifications, Education, Contact
 ├── features/blog/   # cliente GraphQL + PostCard
 ├── hooks/           # usePortfolioData (queries resilientes)
-├── lib/             # api.ts (REST tipado), server-data.ts (SSR), queryClient.ts, utils.ts
-├── content/         # fallback.ts (dataset espejo del seed)
+├── lib/             # api.ts (REST tipado), server-data.ts (SSR), queryClient.ts, queryKeys.ts, utils.ts
+├── i18n/            # idiomas: config, rutas, catálogos de mensajes, provider (ver «Idiomas»)
+├── middleware.ts    # prefijo de idioma → Astro.locals.locale
+├── content/         # fallback.ts (dataset espejo del seed) + index.ts (fallback por idioma)
 ├── store/           # ui.ts (Zustand)
 └── types/           # tipos espejo de docs/DATABASE.md
 ```

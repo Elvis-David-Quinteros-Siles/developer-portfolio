@@ -10,9 +10,11 @@ import "@/index.css";
 
 import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
-const BASE_TITLE = "Elvis Quinteros — Backend Engineer · Software Architect · DevOps";
-const BASE_DESCRIPTION =
-  "Portfolio de Elvis Quinteros: ingeniería backend, arquitectura de software (Clean Architecture, DDD, microservicios) y DevOps (Docker, Kubernetes, CI/CD).";
+import { DEFAULT_LOCALE, LOCALE_META, LOCALES } from "@/i18n/config";
+import { getPageI18n } from "@/i18n/server";
+
+const { locale, t, localizedPath, alternates } = getPageI18n(Astro);
+const meta = LOCALE_META[locale];
 
 interface Props {
   /** Título de la página; se le añade « · Elvis Quinteros». Sin él, el título base. */
@@ -29,7 +31,7 @@ interface Props {
 
 const {
   title,
-  description = BASE_DESCRIPTION,
+  description = t.layout.meta.description,
   image = "/og.png",
   type = "website",
   noindex = false,
@@ -37,15 +39,19 @@ const {
 } = Astro.props;
 
 const site = Astro.site ?? new URL(Astro.url.origin);
-const fullTitle = title ? `${title} · Elvis Quinteros` : BASE_TITLE;
-const canonical = new URL(Astro.url.pathname, site).href;
+const fullTitle = title ? `${title} · Elvis Quinteros` : t.layout.meta.title;
+const canonical = new URL(localizedPath, site).href;
+const hreflangs = [
+  ...LOCALES.map((l) => ({ lang: LOCALE_META[l].htmlLang, href: new URL(alternates[l], site).href })),
+  { lang: "x-default", href: new URL(alternates[DEFAULT_LOCALE], site).href },
+];
 const imageUrl = new URL(image, site).href;
 // `<` escapado: un título de la API con "</script>" no puede cerrar la etiqueta
 const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang={meta.htmlLang} class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,6 +62,7 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <meta name="description" content={description} />
     <meta name="author" content="Elvis Quinteros" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && hreflangs.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="author" href="/humans.txt" />
@@ -77,7 +84,12 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
       )
     }
     <meta property="og:image:alt" content={fullTitle} />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      LOCALES.filter((l) => l !== locale).map((l) => (
+        <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
+      ))
+    }
     <meta property="og:site_name" content="Elvis Quinteros" />
 
     <!-- Twitter Card -->

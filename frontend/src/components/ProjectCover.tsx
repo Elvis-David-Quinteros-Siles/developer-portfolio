@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { useI18n } from "@/i18n/I18nProvider";
 import { cn, initials } from "@/lib/utils";
 
 interface ProjectCoverProps {
@@ -13,6 +14,7 @@ interface ProjectCoverProps {
  * (gradiente + iniciales en mono) si no hay imagen o falla la carga.
  */
 export function ProjectCover({ title, imageUrl, className }: ProjectCoverProps) {
+  const { cover } = useI18n().t.projects;
   const [failed, setFailed] = useState(false);
   const showImage = imageUrl && !failed;
 
@@ -26,7 +28,7 @@ export function ProjectCover({ title, imageUrl, className }: ProjectCoverProps) 
       {showImage ? (
         <img
           src={imageUrl}
-          alt={`Portada del proyecto ${title}`}
+          alt={cover.alt(title)}
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
@@ -35,7 +37,7 @@ export function ProjectCover({ title, imageUrl, className }: ProjectCoverProps) 
       ) : (
         <div
           role="img"
-          aria-label={`Portada generada del proyecto ${title}`}
+          aria-label={cover.generatedAlt(title)}
           className="bg-blueprint flex size-full items-center justify-center bg-gradient-to-br from-raised via-surface to-bg"
         >
           <span

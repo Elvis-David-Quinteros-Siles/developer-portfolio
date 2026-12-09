@@ -7,16 +7,18 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useProjects } from "@/hooks/usePortfolioData";
+import { useI18n } from "@/i18n/I18nProvider";
 import { showcaseImage } from "@/lib/utils";
 
 export function Projects() {
+  const { t, href } = useI18n();
   const { data: projects } = useProjects();
   const sorted = [...projects].sort((a, b) => a.display_order - b.display_order);
 
   return (
     <section
       id="projects"
-      aria-label="Proyectos"
+      aria-label={t.projects.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
       <ParallaxWatermark text="04" />
@@ -24,9 +26,9 @@ export function Projects() {
       <ParallaxGlow tone="violet" className="-right-40 bottom-0" speed={0.35} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
-          eyebrow="04 · proyectos"
-          title="Proyectos destacados"
-          description="Sistemas reales con problema, solución y resultado. Cada uno tiene su historia técnica completa."
+          eyebrow={t.projects.heading.eyebrow}
+          title={t.projects.heading.title}
+          description={t.projects.heading.description}
         />
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -34,9 +36,9 @@ export function Projects() {
             <Reveal key={project.id} delay={(i % 2) * 0.08}>
               <Parallax speed={i % 2 === 0 ? 0.06 : -0.06} className="h-full">
                 <a
-                  href={`/projects/${project.slug}`}
+                  href={href(`/projects/${project.slug}`)}
                   className="group block h-full rounded-xl2 focus-visible:outline-2"
-                  aria-label={`Ver detalle del proyecto ${project.title}`}
+                  aria-label={t.projects.cardAriaLabel(project.title)}
                 >
                   <Card className="h-full overflow-hidden transition-[border-color,transform,box-shadow] duration-300 motion-safe:group-hover:-translate-y-1 group-hover:shadow-[0_12px_40px_-16px_rgb(34_211_238/0.25)]">
                     <ProjectCover
@@ -52,7 +54,7 @@ export function Projects() {
                           {project.featured && (
                             <Badge variant="violet">
                               <Star className="size-3" aria-hidden="true" />
-                              destacado
+                              {t.projects.featured}
                             </Badge>
                           )}
                           <ArrowUpRight

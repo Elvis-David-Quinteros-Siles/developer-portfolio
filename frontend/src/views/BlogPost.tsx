@@ -5,21 +5,24 @@ import remarkGfm from "remark-gfm";
 import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatDate } from "@/lib/utils";
+import { useI18n } from "@/i18n/I18nProvider";
 import type { Post } from "@/types/api";
 
 /** El servidor resuelve el artículo (API o fallback); undefined → 404. */
 export default function BlogPost({ slug, post }: { slug: string; post?: Post }) {
+  const { t, href, format } = useI18n();
+  const m = t.blog;
+
   if (!post) {
     return (
       <div className="mx-auto max-w-3xl px-4 pb-24 pt-40 text-center sm:px-6">
         <p className="font-mono text-sm text-accent">404</p>
-        <h1 className="mt-2 text-3xl font-bold text-ink">Artículo no encontrado</h1>
-        <p className="mt-3 text-muted">El artículo «{slug}» no existe o fue despublicado.</p>
+        <h1 className="mt-2 text-3xl font-bold text-ink">{m.notFound.title}</h1>
+        <p className="mt-3 text-muted">{m.notFound.body(slug)}</p>
         <Button asChild variant="outline" className="mt-8">
-          <a href="/blog">
+          <a href={href("/blog")}>
             <ArrowLeft aria-hidden="true" />
-            Volver al blog
+            {m.notFound.back}
           </a>
         </Button>
       </div>
@@ -30,11 +33,11 @@ export default function BlogPost({ slug, post }: { slug: string; post?: Post }) 
     <article className="mx-auto max-w-3xl px-4 pb-24 pt-28 sm:px-6">
       <Reveal>
         <a
-          href="/blog"
+          href={href("/blog")}
           className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
-          Blog
+          {m.back}
         </a>
 
         <header className="mt-6">
@@ -49,10 +52,10 @@ export default function BlogPost({ slug, post }: { slug: string; post?: Post }) 
             {post.title}
           </h1>
           <p className="mt-4 flex items-center gap-2 font-mono text-xs text-faint">
-            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            <time dateTime={post.publishedAt}>{format.date(post.publishedAt)}</time>
             <span aria-hidden="true">·</span>
             <Clock className="size-3" aria-hidden="true" />
-            {post.readingMinutes} min de lectura
+            {m.readingTime(post.readingMinutes)}
           </p>
         </header>
 

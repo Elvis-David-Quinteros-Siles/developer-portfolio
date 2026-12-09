@@ -1,13 +1,15 @@
 import { GraduationCap } from "lucide-react";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
+import { Languages } from "@/components/sections/Languages";
 import { ParallaxGlow, ParallaxWatermark } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { useEducation } from "@/hooks/usePortfolioData";
-import { formatMonth } from "@/lib/utils";
+import type { Formatters } from "@/i18n/format";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Un año calendario completo (1 ene – 31 dic) se muestra solo como el año: "2024". */
-function formatPeriod(start: string, end: string | null): string {
+function formatPeriod(start: string, end: string | null, format: Formatters): string {
   if (
     end &&
     start.endsWith("-01-01") &&
@@ -16,25 +18,26 @@ function formatPeriod(start: string, end: string | null): string {
   ) {
     return start.slice(0, 4);
   }
-  return `${formatMonth(start)} — ${formatMonth(end)}`;
+  return `${format.month(start)} — ${format.month(end)}`;
 }
 
 export function Education() {
+  const { t, format } = useI18n();
   const { data: education } = useEducation();
 
   return (
     <section
       id="education"
-      aria-label="Educación"
+      aria-label={t.education.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden"
     >
       <ParallaxWatermark text="07" />
       <ParallaxGlow tone="violet" className="-right-48 top-0" speed={0.2} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
-          eyebrow="07 · formación"
-          title="Educación"
-          description="Base académica y formación continua."
+          eyebrow={t.education.heading.eyebrow}
+          title={t.education.heading.title}
+          description={t.education.heading.description}
         />
 
         <ol className="relative ml-3 space-y-10 border-l border-line pl-8 sm:ml-6">
@@ -47,7 +50,7 @@ export function Education() {
                 <GraduationCap className="size-3.5" />
               </span>
               <p className="font-mono text-xs text-violet">
-                {formatPeriod(edu.start_date, edu.end_date)}
+                {formatPeriod(edu.start_date, edu.end_date, format)}
               </p>
               <h3 className="mt-2 text-lg font-semibold text-ink">
                 {edu.degree} · {edu.field}
@@ -57,6 +60,8 @@ export function Education() {
             </Reveal>
           ))}
         </ol>
+
+        <Languages />
       </div>
     </section>
   );

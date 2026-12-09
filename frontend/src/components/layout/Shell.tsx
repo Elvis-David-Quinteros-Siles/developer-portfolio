@@ -4,10 +4,14 @@ import { useState, type ReactNode } from "react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import type { Locale } from "@/i18n/config";
+import { I18nProvider, useI18n } from "@/i18n/I18nProvider";
 import { createQueryClient, type QuerySeed } from "@/lib/queryClient";
 
 export interface ShellProps {
-  /** Ruta actual (la pasa Astro): marca el enlace activo del Navbar. */
+  /** Idioma de la página (Astro.locals.locale, lo fija el middleware). */
+  locale: Locale;
+  /** Ruta actual sin prefijo de idioma: enlace activo y selector de idioma. */
   pathname: string;
   /** Datos ya resueltos en el servidor para los hooks de usePortfolioData. */
   seed: QuerySeed;
@@ -17,22 +21,34 @@ export interface ShellProps {
  * Esqueleto común de cada isla de página: providers, navegación y pie. Cada
  * página de Astro hidrata una sola isla, así que el contexto se monta aquí.
  */
-export function Shell({ pathname, seed, children }: ShellProps & { children: ReactNode }) {
+export function Shell({ locale, pathname, seed, children }: ShellProps & { children: ReactNode }) {
   const [queryClient] = useState(() => createQueryClient(seed));
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <MotionConfig reducedMotion="user">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
-        >
-          Saltar al contenido
-        </a>
-        <Navbar pathname={pathname} />
-        <main id="main">{children}</main>
-        <Footer />
-      </MotionConfig>
-    </QueryClientProvider>
+    <I18nProvider locale={locale}>
+      <QueryClientProvider client={queryClient}>
+        <MotionConfig reducedMotion="user">
+          <Frame pathname={pathname}>{children}</Frame>
+        </MotionConfig>
+      </QueryClientProvider>
+    </I18nProvider>
+  );
+}
+
+/** Navegación, contenido y pie; separado para poder leer el idioma del contexto. */
+function Frame({ pathname, children }: { pathname: string; children: ReactNode }) {
+  const { t } = useI18n();
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
+      >
+        {t.layout.skipToContent}
+      </a>
+      <Navbar pathname={pathname} />
+      <main id="main">{children}</main>
+      <Footer />
+    </>
   );
 }

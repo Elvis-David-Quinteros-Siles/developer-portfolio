@@ -2,14 +2,8 @@ import { useMemo } from "react";
 
 import { HeroParallax, type ParallaxItem } from "@/components/ui/hero-parallax";
 import { useArchitectureTopics, useProjects, useSkillCategories } from "@/hooks/usePortfolioData";
+import { useI18n } from "@/i18n/I18nProvider";
 import { markdownToPlain, showcaseImage } from "@/lib/utils";
-import type { ArchitectureTopic } from "@/types/api";
-
-const CATEGORY_KIND: Record<ArchitectureTopic["category"], string> = {
-  patterns: "patrón",
-  infra: "infraestructura",
-  observability: "observabilidad",
-};
 
 /** Intercala varias listas (a1, b1, c1, a2, b2, …) hasta agotar todas. */
 function interleave<T>(...lists: T[][]): T[] {
@@ -25,17 +19,19 @@ function interleave<T>(...lists: T[][]): T[] {
 }
 
 function ShowcaseHeader() {
+  const { header } = useI18n().t.showcase;
   return (
     <div className="relative left-0 top-0 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-28">
-      <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">00 · showcase</p>
+      <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+        {header.eyebrow}
+      </p>
       <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-5xl md:text-7xl">
-        Sistemas que se pueden
+        {header.titleLead}
         <br />
-        <span className="text-gradient">levantar y defender</span>
+        <span className="text-gradient">{header.titleHighlight}</span>
       </h2>
       <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:mt-8 md:text-xl">
-        Proyectos, patrones de arquitectura y el stack con el que los construyo. Cada tarjeta lleva
-        a la historia técnica completa: problema, decisión y resultado.
+        {header.description}
       </p>
     </div>
   );
@@ -47,6 +43,8 @@ function ShowcaseHeader() {
  * un vistazo visual antes de las secciones detalladas.
  */
 export function Showcase() {
+  const { t, href } = useI18n();
+  const { kinds, skillsDescription } = t.showcase;
   const { data: projects } = useProjects();
   const { data: topics } = useArchitectureTopics();
   const { data: skillCategories } = useSkillCategories();
@@ -57,8 +55,8 @@ export function Showcase() {
       .map((p) => ({
         id: `project-${p.id}`,
         title: p.title,
-        kind: "proyecto",
-        href: `/projects/${p.slug}`,
+        kind: kinds.project,
+        href: href(`/projects/${p.slug}`),
         description: p.summary,
         tags: p.stack,
         thumbnail: p.image_url || showcaseImage(p.slug),
@@ -67,13 +65,13 @@ export function Showcase() {
 
     const topicItems: ParallaxItem[] = [...topics]
       .sort((a, b) => a.display_order - b.display_order)
-      .map((t) => ({
-        id: `topic-${t.id}`,
-        title: t.title,
-        kind: CATEGORY_KIND[t.category],
-        href: "/#architecture",
-        description: markdownToPlain(t.description),
-        thumbnail: t.diagram_url || showcaseImage(t.slug),
+      .map((topic) => ({
+        id: `topic-${topic.id}`,
+        title: topic.title,
+        kind: kinds[topic.category],
+        href: href("/#architecture"),
+        description: markdownToPlain(topic.description),
+        thumbnail: topic.diagram_url || showcaseImage(topic.slug),
         tone: "violet",
       }));
 
@@ -82,9 +80,9 @@ export function Showcase() {
       .map((c) => ({
         id: `skills-${c.id}`,
         title: c.name,
-        kind: "stack",
-        href: "/#skills",
-        description: `${c.skills.length} tecnologías · nivel y años en la sección Stack`,
+        kind: kinds.stack,
+        href: href("/#skills"),
+        description: skillsDescription(c.skills.length),
         tags: [...c.skills]
           .sort((a, b) => b.level - a.level)
           .slice(0, 4)
@@ -94,12 +92,12 @@ export function Showcase() {
       }));
 
     return interleave(projectItems, topicItems, skillItems).slice(0, 15);
-  }, [projects, topics, skillCategories]);
+  }, [projects, topics, skillCategories, kinds, skillsDescription, href]);
 
   if (items.length < 6) return null;
 
   return (
-    <section id="showcase" aria-label="Showcase de proyectos, arquitectura y stack">
+    <section id="showcase" aria-label={t.showcase.ariaLabel}>
       <HeroParallax items={items} header={<ShowcaseHeader />} />
     </section>
   );

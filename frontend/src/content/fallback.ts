@@ -9,6 +9,8 @@ import type {
   SkillCategory,
 } from "@/types/api";
 
+import type { PortfolioContent } from "@/content/types";
+
 /**
  * Contenido estático local, espejo del seed de la base de datos.
  * Si la API no responde, la web renderiza este contenido: NUNCA se ve rota.
@@ -974,12 +976,14 @@ export const fallbackArchitectureTopics: ArchitectureTopic[] = [
 // Los artículos demo se ocultaron: vuelven a esta lista cuando haya artículos propios.
 export const fallbackPosts: Post[] = [];
 
-/** Búsqueda local de un proyecto por slug (fallback del detalle). */
-export function findFallbackProject(slug: string): Project | undefined {
-  return fallbackProjects.find((p) => p.slug === slug);
-}
-
-/** Búsqueda local de un post por slug (fallback del blog). */
-export function findFallbackPost(slug: string): Post | undefined {
-  return fallbackPosts.find((p) => p.slug === slug);
-}
+/** Todo el contenido en español, agrupado (lo consume content/index.ts). */
+export const fallbackContent: PortfolioContent = {
+  profile: fallbackProfile,
+  projects: fallbackProjects,
+  skills: fallbackSkillCategories,
+  experience: fallbackExperience,
+  architecture: fallbackArchitectureTopics,
+  certifications: fallbackCertifications,
+  education: fallbackEducation,
+  posts: fallbackPosts,
+};

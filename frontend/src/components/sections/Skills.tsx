@@ -35,6 +35,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSkillCategories } from "@/hooks/usePortfolioData";
+import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 import type { Skill } from "@/types/api";
 
@@ -90,13 +91,14 @@ function skillIcon(iconSlug: string): LucideIcon {
 }
 
 function LevelDots({ level, name }: { level: number; name: string }) {
+  const { levelAriaLabel } = useI18n().t.skills;
   return (
     <div
       role="meter"
       aria-valuemin={1}
       aria-valuemax={5}
       aria-valuenow={level}
-      aria-label={`Nivel de ${name}: ${level} de 5`}
+      aria-label={levelAriaLabel(name, level)}
       className="flex items-center gap-1"
     >
       {Array.from({ length: 5 }, (_, i) => (
@@ -115,6 +117,7 @@ function LevelDots({ level, name }: { level: number; name: string }) {
 
 function SkillCard({ skill, index }: { skill: Skill; index: number }) {
   const Icon = skillIcon(skill.icon);
+  const { years } = useI18n().t.skills;
   return (
     <Reveal delay={Math.min(index * 0.05, 0.3)}>
       <Card className="h-full">
@@ -126,9 +129,7 @@ function SkillCard({ skill, index }: { skill: Skill; index: number }) {
               </span>
               <div>
                 <h3 className="font-semibold leading-tight text-ink">{skill.name}</h3>
-                <p className="mt-0.5 font-mono text-[0.7rem] text-faint">
-                  {skill.years} {skill.years === 1 ? "año" : "años"}
-                </p>
+                <p className="mt-0.5 font-mono text-[0.7rem] text-faint">{years(skill.years)}</p>
               </div>
             </div>
             <LevelDots level={skill.level} name={skill.name} />
@@ -141,6 +142,7 @@ function SkillCard({ skill, index }: { skill: Skill; index: number }) {
 }
 
 export function Skills() {
+  const { skills } = useI18n().t;
   const { data: categories } = useSkillCategories();
   const [selected, setSelected] = useState<string>();
   const sorted = [...categories].sort((a, b) => a.display_order - b.display_order);
@@ -155,21 +157,21 @@ export function Skills() {
   return (
     <section
       id="skills"
-      aria-label="Tecnologías"
+      aria-label={skills.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
       <ParallaxWatermark text="02" />
       <ParallaxGlow tone="accent" className="-right-48 top-0" speed={0.3} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
-          eyebrow="02 · stack"
-          title="Tecnologías"
-          description="Herramientas que uso a diario, con nivel real y años de experiencia — sin inflar."
+          eyebrow={skills.heading.eyebrow}
+          title={skills.heading.title}
+          description={skills.heading.description}
         />
 
         <Tabs value={active} onValueChange={setSelected}>
           <Reveal>
-            <TabsList aria-label="Categorías de tecnologías">
+            <TabsList aria-label={skills.tabsAriaLabel}>
               {sorted.map((cat) => (
                 <TabsTrigger key={cat.slug} value={cat.slug}>
                   {cat.name}

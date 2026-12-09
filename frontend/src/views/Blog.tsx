@@ -4,9 +4,11 @@ import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { fallbackPosts } from "@/content/fallback";
+import { getFallbackContent } from "@/content";
 import { PostCard } from "@/features/blog/PostCard";
 import { fetchPosts } from "@/features/blog/graphql";
+import { DEFAULT_LOCALE } from "@/i18n/config";
+import { useI18n } from "@/i18n/I18nProvider";
 import type { BlogInitial } from "@/lib/server-data";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +21,7 @@ const GRAPHQL_ENDPOINT = "/graphql";
  * tag y «cargar más» piden el resto al GraphQL desde el navegador.
  */
 export default function Blog({ initial }: { initial: BlogInitial }) {
+  const m = useI18n().t.blog;
   const [tag, setTag] = useState<string | null>(null);
   const [page, setPage] = useState(initial);
   const [loading, setLoading] = useState(false);
@@ -43,7 +46,10 @@ export default function Blog({ initial }: { initial: BlogInitial }) {
         usingFallback: false,
       }));
     } catch {
-      const source = initial.usingFallback ? initial.posts : fallbackPosts;
+      // Los artículos aún no están traducidos: se sirven en su idioma original
+      const source = initial.usingFallback
+        ? initial.posts
+        : getFallbackContent(DEFAULT_LOCALE).posts;
       setPage({
         posts: nextTag ? source.filter((p) => p.tags.includes(nextTag)) : source,
         hasNextPage: false,
@@ -71,9 +77,9 @@ export default function Blog({ initial }: { initial: BlogInitial }) {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6">
       <SectionHeading
-        eyebrow="~/blog"
-        title="Blog técnico"
-        description="Notas de ingeniería: arquitectura, backend y operaciones. Escritas desde producción, no desde la teoría."
+        eyebrow={m.eyebrow}
+        title={m.title}
+        description={m.description}
       />
 
       <Reveal className="mb-10 flex flex-wrap items-center gap-2">
@@ -88,7 +94,7 @@ export default function Blog({ initial }: { initial: BlogInitial }) {
               : "border-line text-muted hover:text-ink",
           )}
         >
-          todos
+          {m.allTags}
         </button>
         {allTags.map((t) => (
           <button
@@ -116,7 +122,7 @@ export default function Blog({ initial }: { initial: BlogInitial }) {
         </div>
       ) : posts.length === 0 ? (
         <p className="rounded-xl2 border border-dashed border-line p-10 text-center font-mono text-sm text-faint">
-          // no hay artículos {tag ? `con el tag #${tag}` : "publicados"} todavía
+          {m.empty(tag)}
         </p>
       ) : (
         <>
@@ -131,7 +137,7 @@ export default function Blog({ initial }: { initial: BlogInitial }) {
           {hasNextPage && (
             <div className="mt-12 text-center">
               <Button variant="outline" onClick={loadMore} disabled={loading}>
-                {loading ? "Cargando…" : "Cargar más artículos"}
+                {loading ? m.loading : m.loadMore}
               </Button>
             </div>
           )}

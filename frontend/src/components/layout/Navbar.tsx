@@ -3,24 +3,32 @@ import { FileDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { LanguageSwitcher } from "@/i18n/components/LanguageSwitcher";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { Messages } from "@/i18n/messages";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/store/ui";
 
-const NAV_LINKS = [
-  { to: "/#about", label: "Sobre mí" },
-  { to: "/#skills", label: "Tecnologías" },
-  { to: "/#experience", label: "Experiencia" },
-  { to: "/#projects", label: "Proyectos" },
-  { to: "/#aml-mlops", label: "MLOps" },
-  { to: "/#holo", label: "AR" },
-  { to: "/#anime", label: "IA" },
-  { to: "/#stocknova", label: "Inventario" },
-  { to: "/#blog-app", label: "Blog app" },
-  { to: "/#architecture", label: "Arquitectura" },
-  { to: "/#contact", label: "Contacto" },
-] as const;
+type NavLinkKey = keyof Messages["layout"]["nav"]["links"];
+
+/** Anclas de la portada; el texto de cada una sale del catálogo de mensajes. */
+const NAV_LINKS: ReadonlyArray<{ to: string; key: NavLinkKey }> = [
+  { to: "/#about", key: "about" },
+  { to: "/#skills", key: "skills" },
+  { to: "/#experience", key: "experience" },
+  { to: "/#projects", key: "projects" },
+  { to: "/#aml-mlops", key: "mlops" },
+  { to: "/#holo", key: "ar" },
+  { to: "/#anime", key: "ai" },
+  { to: "/#stocknova", key: "inventory" },
+  { to: "/#blog-app", key: "blogApp" },
+  { to: "/#architecture", key: "architecture" },
+  { to: "/#contact", key: "contact" },
+];
 
 export function Navbar({ pathname }: { pathname: string }) {
+  const { t, href } = useI18n();
+  const nav = t.layout.nav;
   const { mobileMenuOpen, setMobileMenuOpen, toggleMobileMenu } = useUiStore();
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -64,13 +72,13 @@ export function Navbar({ pathname }: { pathname: string }) {
       )}
     >
       <nav
-        aria-label="Navegación principal"
+        aria-label={nav.ariaLabel}
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
       >
         <a
-          href="/"
+          href={href("/")}
           className="group flex items-center gap-2 font-mono text-sm font-semibold tracking-tight"
-          aria-label="Elvis Quinteros — inicio"
+          aria-label={nav.homeAriaLabel}
         >
           <img
             src="/logo-mark.png"
@@ -90,22 +98,23 @@ export function Navbar({ pathname }: { pathname: string }) {
           {NAV_LINKS.map((link) => (
             <li key={link.to}>
               <a
-                href={link.to}
+                href={href(link.to)}
                 aria-current={isActive(link.to) ? "page" : undefined}
                 className={cn(
                   "whitespace-nowrap rounded-lg px-2.5 py-2 text-sm transition-colors hover:text-ink",
                   isActive(link.to) ? "text-accent" : "text-muted",
                 )}
               >
-                {link.label}
+                {nav.links[link.key]}
               </a>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher pathname={pathname} />
           <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
-            <a href="/cv.pdf" download aria-label="Descargar CV en PDF">
+            <a href={nav.cvHref} download aria-label={nav.cvAriaLabel}>
               <FileDown aria-hidden="true" />
               CV
             </a>
@@ -117,7 +126,7 @@ export function Navbar({ pathname }: { pathname: string }) {
             className="xl:hidden"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
-            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={mobileMenuOpen ? nav.closeMenu : nav.openMenu}
             onClick={toggleMobileMenu}
           >
             {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
@@ -146,24 +155,24 @@ export function Navbar({ pathname }: { pathname: string }) {
               {NAV_LINKS.map((link) => (
                 <li key={link.to}>
                   <a
-                    href={link.to}
+                    href={href(link.to)}
                     aria-current={isActive(link.to) ? "page" : undefined}
                     className={cn(
                       "block rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-raised hover:text-ink",
                       isActive(link.to) ? "text-accent" : "text-muted",
                     )}
                   >
-                    {link.label}
+                    {nav.links[link.key]}
                   </a>
                 </li>
               ))}
               <li>
                 <a
-                  href="/cv.pdf"
+                  href={nav.cvHref}
                   download
                   className="block rounded-lg px-3 py-2.5 text-sm text-accent transition-colors hover:bg-raised"
                 >
-                  Descargar CV
+                  {nav.cvMobile}
                 </a>
               </li>
             </ul>

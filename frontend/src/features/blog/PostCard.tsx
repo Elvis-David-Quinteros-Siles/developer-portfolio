@@ -2,15 +2,16 @@ import { Clock } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { formatDate } from "@/lib/utils";
+import { useI18n } from "@/i18n/I18nProvider";
 import type { PostSummary } from "@/types/api";
 
 export function PostCard({ post }: { post: PostSummary }) {
+  const { t, href, format } = useI18n();
   return (
     <a
-      href={`/blog/${post.slug}`}
+      href={href(`/blog/${post.slug}`)}
       className="group block h-full rounded-xl2"
-      aria-label={`Leer el artículo ${post.title}`}
+      aria-label={t.blog.readArticle(post.title)}
     >
       <Card className="flex h-full flex-col overflow-hidden">
         {post.coverUrl ? (
@@ -44,10 +45,10 @@ export function PostCard({ post }: { post: PostSummary }) {
           </h2>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{post.excerpt}</p>
           <p className="mt-4 flex items-center gap-2 font-mono text-xs text-faint">
-            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            <time dateTime={post.publishedAt}>{format.date(post.publishedAt)}</time>
             <span aria-hidden="true">·</span>
             <Clock className="size-3" aria-hidden="true" />
-            {post.readingMinutes} min de lectura
+            {t.blog.readingTime(post.readingMinutes)}
           </p>
         </CardContent>
       </Card>

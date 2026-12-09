@@ -6,6 +6,7 @@ import { Terminal } from "@/components/sections/Terminal";
 import { Button } from "@/components/ui/button";
 import { GITHUB_PROJECTS_URL } from "@/content/links";
 import { useProfile } from "@/hooks/usePortfolioData";
+import { useI18n } from "@/i18n/I18nProvider";
 import { initials } from "@/lib/utils";
 
 const container: Variants = {
@@ -23,6 +24,7 @@ const item: Variants = {
 };
 
 export function Hero() {
+  const { t } = useI18n();
   const { data: profile } = useProfile();
   const [photoFailed, setPhotoFailed] = useState(false);
 
@@ -46,7 +48,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      aria-label="Presentación"
+      aria-label={t.hero.ariaLabel}
       className="relative overflow-hidden"
     >
       <motion.div
@@ -73,7 +75,7 @@ export function Hero() {
                 {profile.photo_url && !photoFailed ? (
                   <img
                     src={profile.photo_url}
-                    alt={`Foto de ${profile.full_name}`}
+                    alt={t.hero.photoAlt(profile.full_name)}
                     className="size-full rounded-full object-cover"
                     loading="eager"
                     onError={() => setPhotoFailed(true)}
@@ -91,7 +93,7 @@ export function Hero() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-success/60" />
                 <span className="relative inline-flex size-2 rounded-full bg-success" />
               </span>
-              disponible
+              {t.hero.available}
             </p>
           </motion.div>
 
@@ -115,9 +117,9 @@ export function Hero() {
 
           <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
-              <a href="/cv.pdf" download>
+              <a href={t.layout.nav.cvHref} download>
                 <FileDown aria-hidden="true" />
-                Descargar CV
+                {t.layout.nav.cvMobile}
               </a>
             </Button>
             {profile.github_url && (
@@ -131,7 +133,7 @@ export function Hero() {
             <Button asChild variant="outline" size="lg">
               <a href={GITHUB_PROJECTS_URL} target="_blank" rel="noopener noreferrer">
                 <Github aria-hidden="true" />
-                GitHub · Proyectos
+                {t.hero.githubProjects}
               </a>
             </Button>
             {profile.linkedin_url && (
@@ -144,7 +146,7 @@ export function Hero() {
             )}
             <Button asChild variant="ghost" size="lg">
               <a href="#contact">
-                Contacto
+                {t.layout.nav.links.contact}
                 <ArrowRight aria-hidden="true" />
               </a>
             </Button>

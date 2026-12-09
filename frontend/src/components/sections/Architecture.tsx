@@ -20,6 +20,7 @@ import { SystemDiagram } from "@/components/sections/SystemDiagram";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useArchitectureTopics } from "@/hooks/usePortfolioData";
+import { useI18n } from "@/i18n/I18nProvider";
 import type { ArchitectureTopic } from "@/types/api";
 
 const TOPIC_ICONS: Record<string, LucideIcon> = {
@@ -33,12 +34,6 @@ const TOPIC_ICONS: Record<string, LucideIcon> = {
   kubernetes: Ship,
   cicd: GitBranch,
   observability: Activity,
-};
-
-const CATEGORY_LABELS: Record<ArchitectureTopic["category"], string> = {
-  patterns: "Patrones",
-  infra: "Infraestructura",
-  observability: "Observabilidad",
 };
 
 function TopicCard({ topic, index }: { topic: ArchitectureTopic; index: number }) {
@@ -78,6 +73,7 @@ function TopicCard({ topic, index }: { topic: ArchitectureTopic; index: number }
 }
 
 export function Architecture() {
+  const { architecture } = useI18n().t;
   const { data: topics } = useArchitectureTopics();
   const sorted = [...topics].sort((a, b) => a.display_order - b.display_order);
   const categories = (["patterns", "infra", "observability"] as const).filter((cat) =>
@@ -87,16 +83,16 @@ export function Architecture() {
   return (
     <section
       id="architecture"
-      aria-label="Arquitectura"
+      aria-label={architecture.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden"
     >
       <ParallaxWatermark text="05" />
       <ParallaxGlow tone="violet" className="-right-56 top-1/3" speed={0.3} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
-          eyebrow="05 · arquitectura"
-          title="Arquitectura de software"
-          description="No es teoría: este portfolio corre sobre estos principios. El diagrama de abajo es el sistema real que está sirviendo esta página."
+          eyebrow={architecture.heading.eyebrow}
+          title={architecture.heading.title}
+          description={architecture.heading.description}
         />
 
         <Reveal className="mb-14">
@@ -109,7 +105,7 @@ export function Architecture() {
           {categories.map((category) => (
             <div key={category}>
               <Reveal className="mb-5 flex items-center gap-3">
-                <Badge variant="accent">{CATEGORY_LABELS[category]}</Badge>
+                <Badge variant="accent">{architecture.categories[category]}</Badge>
                 <span className="h-px flex-1 bg-line" aria-hidden="true" />
               </Reveal>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

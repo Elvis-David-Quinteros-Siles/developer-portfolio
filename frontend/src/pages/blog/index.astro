@@ -1,14 +1,13 @@
 ---
 import BlogIsland from "@/islands/BlogIsland";
 import Base from "@/layouts/Base.astro";
+import { getPageI18n } from "@/i18n/server";
 import { loadBlog, loadLayoutSeed } from "@/lib/server-data";
 
-const [initial, seed] = await Promise.all([loadBlog(), loadLayoutSeed()]);
+const { locale, t, pathname } = getPageI18n(Astro);
+const [initial, seed] = await Promise.all([loadBlog(), loadLayoutSeed(locale)]);
 ---
 
-<Base
-  title="Blog"
-  description="Notas de ingeniería: arquitectura, backend y operaciones. Escritas desde producción, no desde la teoría."
->
-  <BlogIsland client:load pathname={Astro.url.pathname} seed={seed} initial={initial} />
+<Base title={t.pages.blog.title} description={t.pages.blog.description}>
+  <BlogIsland client:load locale={locale} pathname={pathname} seed={seed} initial={initial} />
 </Base>
