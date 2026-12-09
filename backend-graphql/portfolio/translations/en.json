@@ -1,0 +1,304 @@
+{
+  "profile": {
+    "profile": {
+      "headline": "Software Engineer · Applied AI & Backend",
+      "bio": "Developer focused on backend and applied AI, responsible for UAGRM's institutional single sign-on (SSO) in production. Specialized in Django and React/Next.js, with experience in application security (2FA, encrypted tokens, session control), event-driven architectures and the integration of AI agents and language models (RAG, LangChain). Deployment with Docker; Scrum certified and holder of a postgraduate diploma in DevSecOps.",
+      "philosophy": "I see architecture as a discipline of explicit decisions: every dependency, every contract and every trade-off should be written down and defensible. Domain first, framework second. Software that is simple on the outside, rigorous on the inside, and always observable in production."
+    }
+  },
+  "skill_category": {
+    "databases": {
+      "name": "Databases"
+    },
+    "devops": {
+      "name": "DevOps / Infrastructure"
+    },
+    "ia-automatizacion": {
+      "name": "AI and productivity"
+    },
+    "seguridad-metodologias": {
+      "name": "Security / Methodologies"
+    }
+  },
+  "skill": {
+    "backend/Django (DRF, GraphQL)": {
+      "description": "Institutional SSO, REST/GraphQL APIs, Celery and an in-house core library (SSO, permissions, auditing)"
+    },
+    "backend/APIs REST": {
+      "name": "REST APIs",
+      "description": "Integration between ERP modules, institutional systems and external applications"
+    },
+    "backend/ASP.NET Core": {
+      "description": "RESTful APIs in freelance projects"
+    },
+    "backend/Laravel": {
+      "description": "RESTful APIs in freelance projects"
+    },
+    "backend/Spring Boot": {
+      "description": "RESTful APIs; e-commerce with PayPal payments verified on the backend"
+    },
+    "backend/Nest.js": {
+      "description": "RESTful APIs with TypeScript"
+    },
+    "frontend/React": {
+      "description": "Interfaces for DTIC's systems and personal projects"
+    },
+    "frontend/Next.js": {
+      "description": "Frontend of the AdminCentral SSO and the full stack blog"
+    },
+    "frontend/TypeScript": {
+      "description": "Strict typing on the frontend and in Nest.js"
+    },
+    "frontend/Angular": {
+      "description": "Admin panel and storefront of the Spring Boot e-commerce"
+    },
+    "databases/PostgreSQL": {
+      "description": "Main database of DTIC's systems; data modeling and query optimization"
+    },
+    "databases/SQL Server": {
+      "description": "ERP Suite Venado and teaching Databases II"
+    },
+    "databases/MySQL": {
+      "description": "Freelance projects"
+    },
+    "databases/Redis": {
+      "description": "Sessions, caching and task broker"
+    },
+    "databases/MongoDB": {
+      "description": "ERP Suite Venado integrations"
+    },
+    "databases/Informix": {
+      "description": "Queries on Informix databases"
+    },
+    "devops/Docker": {
+      "description": "Deployments with rootless containers, Compose and multi-stage builds"
+    },
+    "devops/Nginx": {
+      "description": "Reverse proxy, TLS and service publishing"
+    },
+    "devops/RabbitMQ": {
+      "description": "Event bus shared across DTIC's systems"
+    },
+    "devops/MinIO / SeaweedFS": {
+      "description": "Object storage with presigned URLs and per-system credentials"
+    },
+    "devops/Observabilidad": {
+      "name": "Observability",
+      "description": "Prometheus, Grafana and Loki: metrics, logs and alerts"
+    },
+    "devops/CI/CD": {
+      "description": "Jenkins, GitLab CI and GitHub Actions"
+    },
+    "devops/Kubernetes": {
+      "description": "k3s with GitOps (Argo CD) in personal projects"
+    },
+    "devops/Nube (Azure, AWS, GCP)": {
+      "name": "Cloud (Azure, AWS, GCP)",
+      "description": "Postgraduate diploma in DevSecOps"
+    },
+    "ia-automatizacion/Desarrollo asistido por agentes": {
+      "name": "Agent-assisted development",
+      "description": "Claude Code in day-to-day work, from specification to testing"
+    },
+    "ia-automatizacion/RAG": {
+      "description": "Institutional WhatsApp chatbot over UAGRM documents"
+    },
+    "ia-automatizacion/LangChain / LangGraph": {
+      "description": "AI agents for AML triage and an LLM-powered recommender"
+    },
+    "ia-automatizacion/LLMs locales (Ollama)": {
+      "name": "Local LLMs (Ollama)",
+      "description": "Self-hosted models and private embeddings"
+    },
+    "seguridad-metodologias/SSO": {
+      "description": "AdminCentral: centralized authentication for DTIC's systems"
+    },
+    "seguridad-metodologias/2FA": {
+      "description": "Second factor, single session with revocation and device control"
+    },
+    "seguridad-metodologias/JWT / JWE": {
+      "description": "Per-system encrypted tokens bound to the client"
+    },
+    "seguridad-metodologias/DevSecOps (SAST, DAST, SCA)": {
+      "description": "Postgraduate diploma in DevSecOps Essentials"
+    }
+  },
+  "project": {
+    "aml-multiagent-platform": {
+      "title": "AML alert triage with AI agents and immutable auditing",
+      "summary": "Multi-agent platform that performs the first analysis of money-laundering alerts: explainable risk, drafts that cite the data, a human decision and an audit trail that not even the administrator can alter without it being noticed.",
+      "description": "## Context\n\nCompliance manually reviews hundreds of alerts a month and most of them are false positives, but missing a real case carries an enormous regulatory cost. This platform does the first pass: it assesses the risk, an agent drafts the investigation report and it only dismisses on its own what is clearly benign. Anything doubtful is decided by an analyst.\n\n## Features\n\n- Explainable risk: deterministic rules and a typology graph in Neo4j, with the weight of each rule.\n- LangGraph agents that only see a fact sheet and must cite it; a deterministic guardrail verifies citations, amounts and identifiers.\n- Human-in-the-loop: a report to the FIU is never decided without an analyst and a justification.\n- Six-step saga with compensations, in both choreography and orchestration (behind a feature flag).\n- Three-layer auditing: per-alert hash chain, anchors in S3 Object Lock (COMPLIANCE mode) and an RFC 3161 timestamp.\n- Analyst inbox in React 19 with shadcn/ui, dark theme and mobile view.\n\n## MLOps and LLMOps\n\nThe agent is governed like any model at a bank ([see the evidence](https://aml.edqs.online/mlops/)):\n\n- **Champion vs challenger in CI:** prompts, rules, guardrails, policy and model are versioned together with a SHA-256 fingerprint. A PR that worsens any KPI by more than 0.02 fails even if it stays above the absolute threshold.\n- **MLflow:** every eval run is logged, and prompts live in the Prompt Registry with `champion` and `challenger` aliases.\n- **Blind audit sample:** 5% of the cases the agent would dismiss on its own still go to an analyst, without them knowing. It is the only way to measure the real precision of auto-dismissal and to catch a false negative in production.\n- **Drift and alerts:** PSI on the agent's behavior, evaluation against the analysts' decisions and alerts in Prometheus and Alertmanager, with tests in CI and a runbook.\n- **Model card** with intended use, limitations and lifecycle.\n\n## Quality\n\nEvals over 56 labeled cases as a CI gate, 27 jobs in GitHub Actions (lint, mypy strict, hexagonal boundaries, testcontainers, trivy, saga E2E in both modes) and 22 architecture decisions documented as ADRs.",
+      "problem": "Reduce the AML alert review workload without increasing risk: a false negative costs far more than a false positive, every decision must be provable to an auditor years later, and the actor the evidence must be protected from is precisely the one with privileged access.",
+      "solution": "Seven hexagonal microservices (FastAPI) coordinated by a saga with a Transactional Outbox, CQRS for the inbox and LangGraph agents behind a port that allows swapping the model. Any technical failure routes the case to manual investigation, never to a dismissal. The audit trail chains every event with SHA-256 and periodically seals the head of all chains in WORM storage, with a timestamp from an external authority against backdated anchors.",
+      "outcome": "0 false negatives and 90.9% of false positives dismissed with evidence across 56 labeled cases, 0% hallucinations and 100% robustness against prompt injection. 8/8 failure scenarios in choreography and orchestration, green CI and a verification against the real system that found and fixed bugs no unit test could see."
+    },
+    "anime-recommender-llmops": {
+      "title": "Anime Recommender: LLM-powered RAG in production",
+      "summary": "Natural-language anime recommender: semantic search in ChromaDB and an LLM that picks three titles and explains why.",
+      "description": "## Context\n\nLive demo at anime.edqs.online: describe what you feel like watching, in Spanish or English, and get three explained recommendations.\n\n## How it works\n\n- The query is turned into embeddings with Sentence-Transformers.\n- The most similar anime are retrieved from ChromaDB.\n- Their synopses and genres are passed as context to the LLM (Groq) via LangChain.\n- The model picks three and explains why they fit, without making up titles.",
+      "problem": "LLMs recommend fluently but make up titles or synopses; a classic search engine doesn't understand requests like “something emotional about music”.",
+      "solution": "A RAG pipeline that restricts the model to the retrieved catalog, packaged in Docker with a Streamlit interface and Kubernetes manifests.",
+      "outcome": "Publicly available at anime.edqs.online behind Nginx, with open-source code on GitHub."
+    },
+    "blog-drf-nextjs": {
+      "title": "Full stack blog platform: Django REST + Next.js",
+      "summary": "Multi-user blog in production with JWT + OTP authentication, rich-text editor, public profiles, analytics and images in MinIO.",
+      "description": "## Context\n\nA complete publishing platform deployed at blog.edqs.online. The API is built with Django REST Framework and the frontend with Next.js 15 (pages router, Redux Toolkit, Tailwind and the TipTap editor).\n\n## Features\n\n- Sign-up with email activation, JWT login, password recovery and OTP second factor (djoser + SimpleJWT, django-axes against brute force).\n- Posts with a rich-text editor, categories, navigable headings, likes and search.\n- View and interaction analytics per post and per category.\n- Public profiles (`/@username`) with photo, banner, bio and social links.\n- Direct image uploads to MinIO with signed URLs.\n- Newsletter, contact form and scheduled tasks with Celery Beat.",
+      "problem": "Build a real content platform, not a sample CRUD: secure accounts, rich content with images and usage metrics, living on a single VPS alongside other projects that share the database and storage.",
+      "solution": "A Django REST API served with Uvicorn, a Next.js frontend with SSR and API routes acting as a BFF, a Celery worker + beat on Redis for async tasks and a dedicated Nginx that routes frontend, API and bucket. Images are uploaded from the browser straight to MinIO with signed URLs, bypassing Django. PostgreSQL and MinIO are shared, but the blog only sees its own database and bucket through dedicated users.",
+      "outcome": "In production at blog.edqs.online and api.blog.edqs.online: six containers with memory limits and health checks, TLS terminated at the host's Nginx and reproducible deployment with a single docker compose."
+    },
+    "holo-tarjetas-ar": {
+      "title": "Holo: augmented reality business cards",
+      "summary": "QR cards that, when scanned, show the person in 3D on top of the card and answer by voice with AI, without installing any app.",
+      "description": "## Context\n\nA WebAR platform at holo.edqs.online: each person has their own card, and whoever scans it sees them in 3D, hears their greeting and can talk to them.\n\n## Features\n\n- AR viewer in the phone's browser (MindAR + Three.js) with a fallback 3D viewer.\n- Dashboard to create people, upload the card design (the QR is added to it) and print it.\n- Voice or text conversation with AI, using each person's private information.\n- Lead capture: booking, catalog or purchase buttons and CSV export.\n- Per-visitor and per-day usage limits to keep API costs under control.",
+      "problem": "A paper business card ends up forgotten in a drawer: it doesn't show the person, doesn't answer questions and leaves no trace of who was interested.",
+      "solution": "A React + TypeScript SPA with a Node server that serves the app and the API. The printed card is the image marker the camera recognizes; the AI (Gemini by default) answers with voice and subtitles, and contacts can trigger instant notifications via an n8n webhook.",
+      "outcome": "Live at holo.edqs.online: this portfolio's demo can be tried by scanning the QR code and pointing at the card on screen."
+    },
+    "stocknova-inventario": {
+      "title": "Stocknova: multi-warehouse inventory and sales",
+      "summary": "Inventory system in production for businesses with several branches: stock per warehouse, sales, purchases, transfers and stock ledger (kardex).",
+      "description": "## Context\n\nAn inventory and sales management system deployed at stocknova.edqs.online, with a REST API in Laravel 11 and a Vue 3 + Vuetify dashboard.\n\n## Features\n\n- Products with prices per customer type, images and Excel import.\n- Stock per warehouse and branch, with thresholds and stock status.\n- Sales, quotes, partial payments, purchases and returns.\n- Transfers between warehouses and conversion between units of measure.\n- Per-product stock ledger (kardex) and Excel and PDF reports.\n- KPI dashboard and JWT authentication with granular per-module permissions.",
+      "problem": "Businesses with several branches tracking stock in spreadsheets: no traceability of movements between warehouses and no visibility into sales and pending payments.",
+      "solution": "A REST API in Laravel 11 (php-fpm) with a queue worker, a Vue 3 SPA, PostgreSQL 16 on a dedicated network and images in S3-compatible MinIO. Nginx routes SPA, API and storage; CI on GitLab.",
+      "outcome": "In production at stocknova.edqs.online with a public read-only demo account: the API blocks any write from that role."
+    },
+    "atenea-asistente-ia": {
+      "title": "Atenea: AI assistant on WhatsApp with RAG",
+      "summary": "WhatsApp assistant for educational institutions that answers student questions with hybrid search over their own documents and an LLM.",
+      "description": "## Context\n\nAtenea is an assistant for students, available on WhatsApp, as a web widget and from a Playground in its admin panel.\n\n## Features\n\n- Text messages and voice notes received through Meta's Cloud API.\n- Menu, administrative procedures, scholarships and schedules per degree program (with the PDF sent along).\n- Open questions answered with RAG: vector search in Qdrant + keyword search in PostgreSQL, merged with RRF.\n- Answers that cite the source document.\n- React + Django panel to upload documents, reindex and debug which chunks the bot used.\n- Public GraphQL API with a site key to embed the chat in any website.",
+      "problem": "The same student questions (procedures, schedules, scholarships) kept reaching the offices over and over, and the information was scattered across PDFs and documents per faculty.",
+      "solution": "n8n acts only as the transport layer with WhatsApp; the logic lives in a Django panel. On indexing, documents are chunked and vectorized with Ollama (nomic-embed-text) into Qdrant, tagged by faculty and degree program. The LLM is swappable (Gemini, DeepSeek or local Ollama) and only sees the retrieved chunks. Files in MinIO with signed links.",
+      "outcome": "All channels share a single use case, so the same question gets the same answer on WhatsApp, web or panel. Demo at chatbot.edqs.online."
+    },
+    "ecommerce-spring-boot-angular": {
+      "title": "E-commerce: Spring Boot + Angular with PayPal",
+      "summary": "Online store with a catalog, persistent cart, PayPal payments verified on the backend and a role-based admin panel.",
+      "description": "## Context\n\nAn online store deployed at tienda.edqs.online, with a Spring Boot 3 backend (Java 17, hexagonal architecture) and an Angular 16 frontend.\n\n## Features\n\n- Catalog with search, sorting and product detail.\n- Persistent cart and JWT login.\n- PayPal checkout: the backend computes the amount from the order and only confirms it after verifying the payment and its amount with PayPal.\n- Each customer only sees their own orders; management is restricted to the ADMIN role.\n- Product (with image) and category CRUD for administrators.",
+      "problem": "A sample e-commerce usually trusts the amount sent by the browser and exposes images directly: two holes that cost money in a real store.",
+      "solution": "Domain, use cases and infrastructure kept separate (ports and adapters) with Spring Data JPA, MapStruct and Spring Security + JJWT. Images go to a private MinIO bucket and the backend serves them; Nginx serves the SPA and proxies to the API.",
+      "outcome": "In production at tienda.edqs.online with PayPal sandbox, deployed with Docker Compose and a single published port."
+    },
+    "house-price-predictor-mlops": {
+      "title": "House Price Predictor: end-to-end MLOps pipeline",
+      "summary": "Sale price estimation for a house in King County (Seattle) with a Gradient Boosting model trained on 21,000 real sales, served by FastAPI and a bilingual Streamlit interface with a map.",
+      "description": "## Context\n\nA project from School of Devops' MLOps Bootcamp that I took to production and rebuilt with real data: you place the house on a map of King County (Washington), enter living area, lot size, bedrooms, bathrooms, year, condition, construction grade, view and waterfront, and get an estimated price with a calibrated range. Interface in Spanish and English.\n\n## Pipeline\n\n- Data: 21,613 real sales from 2014-2015 (King County House Sales, CC0); repeated sales of the same house and rows with impossible values are removed.\n- Model and feature selection with 5-fold cross-validation: the winner is a Gradient Boosting on log(price) with coordinates instead of the zipcode, trained with a fixed seed and registered in MLflow.\n- FastAPI API with Pydantic validation, a /model-info endpoint and Prometheus metrics; it rejects locations more than 0.5 km from any sale (lakes, outside the county). Streamlit consumes it over Docker's internal network.",
+      "problem": "The original project used 85 sample houses and a model with data leakage (price_per_sqft, derived from the price itself) that showed an R² of 0.995, useless at inference time; the interface also displayed a hard-coded confidence, range and latency.",
+      "solution": "I rebuilt it with 21,418 real sales, removed the leakage and chose the model and features by measuring every change with cross-validation: the original configuration performed worse than a linear regression, and moving from the zipcode to map coordinates together with construction grade raised R² from 0.80 to 0.90. Every made-up number in the interface was replaced by a measured one (empirical 90% interval, real latency, metrics served by the API), and training runs inside the multi-stage Dockerfile with a fixed seed, so every build produces the same model.",
+      "outcome": "R² 0.89, MAE ≈ $67,000 and a typical error of 12% on the test set (vs. 42% for the baseline), deployed with Docker Compose behind Nginx; the API is not exposed to the Internet, only the interface."
+    },
+    "infraestructura-core-observabilidad": {
+      "title": "Core infrastructure: event bus and observability",
+      "summary": "Cross-cutting services for an ecosystem of systems: RabbitMQ, Prometheus, Alertmanager, Loki, Alloy and Grafana with segmented networks.",
+      "description": "## Context\n\nA shared services platform for an organization with many systems: what they all need and none of them should run on its own.\n\n## Components\n\n- RabbitMQ as the shared event bus.\n- Prometheus + Alertmanager for metrics and alerts.\n- Loki + Alloy for centralized logs (Alloy replaces Promtail).\n- Grafana as the unified visualization layer.\n- Read-only proxy for the Docker API.",
+      "problem": "The ecosystem had two RabbitMQ brokers and four independent MinIO instances: each duplicate added credentials, undefined backups and unmonitored points of failure.",
+      "solution": "Consolidation into a shared bus and shared observability, kept apart from storage by blast radius. Six explicitly named Docker networks, each with a concrete security purpose: datasources stay on internal networks and only Grafana and Alertmanager have outbound Internet access.",
+      "outcome": "A stable contract for integrating any system (networks by name, not by folder) and centralized visibility into metrics, logs and alerts."
+    },
+    "servidor-correo-edqs": {
+      "title": "Self-hosted mail server for edqs.online",
+      "summary": "Self-hosted email in production: Postfix + Dovecot with docker-mailserver, Rspamd, SPF/DKIM/DMARC, Roundcube webmail and SMTP for all my applications.",
+      "description": "## Context\n\nA complete mail server for the edqs.online domain, on the same VPS as the rest of the projects. It receives the domain's mail, provides webmail and is the SMTP relay for the applications.\n\n## Components\n\n- docker-mailserver (Postfix + Dovecot): SMTP 25, authenticated submission on 465/587 and IMAPS 993; no POP3 or plaintext IMAP.\n- Rspamd for antispam and DKIM signing (RSA 2048), Fail2ban against brute force.\n- Roundcube at https://mail.edqs.online behind the host's Nginx, with Sieve filters.\n- Let's Encrypt certificate shared with the edge's certbot, mounted read-only.\n- Forwarding with a copy to Gmail via Sieve, with SRS so it passes SPF.",
+      "problem": "Blog, store, Stocknova and this portfolio needed to send email (contact, password recovery, orders) from their own domain without landing in spam and without depending on a paid SaaS provider.",
+      "solution": "A containerized mail server with full domain authentication: strict SPF (-all), DKIM, DMARC set to quarantine and PTR configured at the VPS provider. Each application has its own no-reply-<app>@edqs.online account on 587, so a leaked credential can be revoked without touching the others. ClamAV deliberately disabled to fit in 8 GB of RAM alongside ~40 containers.",
+      "outcome": "Transactional email from four applications sent from the own domain with SPF, DKIM and DMARC aligned, a contacto@ mailbox with webmail and an automatic copy to Gmail, all at zero additional cost."
+    },
+    "portfolio-microservices": {
+      "summary": "This very site: a microservices platform with Nginx, a custom gateway, a REST API in Go, GraphQL in Django and an async pipeline with Celery.",
+      "description": "## Context\n\nThe complete platform that serves this portfolio. An Nginx edge routes to a React SPA and a gateway that applies rate limiting with Redis, request-id and CORS before delegating to two backends: Go (REST, reads) and Django (GraphQL, schema owner). The contact form travels Client → Nginx → Gateway → Go → Django → PostgreSQL with asynchronous notification via Celery.",
+      "problem": "Static portfolios don't demonstrate real engineering: no contracts between services, no observability, no architecture decisions to defend.",
+      "solution": "A microservices architecture with frozen contracts (CONTRACTS.md), a single schema owner (ADR-0003), segmented Docker networks (edge/internal/data), health checks on every container and JSON logs with a request-id propagated end to end.",
+      "outcome": "A reproducible system with `docker compose up`: 8 orchestrated containers, continuous deployment with Jenkins and a tangible demo of Clean Architecture applied to something real."
+    }
+  },
+  "project_image": {},
+  "experience": {
+    "DTIC, UAGRM/2026-01": {
+      "role": "Software Developer",
+      "description": "Sole owner of AdminCentral, the institutional single sign-on (SSO) that grants access to DTIC's systems, and developer of several systems built on top of it.",
+      "achievements": [
+        "AdminCentral (institutional SSO): I designed, built and maintain the centralized authentication for DTIC's systems (Django, Next.js, PostgreSQL, Redis, RabbitMQ). Connected 5 systems — Certifications, Tribunal, Expociencia, Consanguinity and Archives — and trained the team on its use.",
+        "SSO security: per-system encrypted tokens bound to the client, 2FA, single session with revocation across all systems, device control, access schedules and auditing; backed by more than 900 automated tests.",
+        "Shared infrastructure: unified storage and the event bus (SeaweedFS, RabbitMQ) with metrics, logs and alerts (Prometheus, Grafana, Loki), replacing 4 instances sharing a root credential with a scheme of per-system credentials and verified backups.",
+        "Teaching Assistants System (HR): assistantship report workflow with chained approval (professors, program directors, vice-deans and deans) and payroll generation; it serves ~1,950 teaching assistants across 18 faculties.",
+        "AI WhatsApp chatbot: RAG assistant over institutional documents that answers student questions; admin panel and API to embed it in other websites.",
+        "Digital Certificates: bulk certificate issuance with templates, automatic email delivery and public QR validation, plus an API so other systems (Web Portal, Court of Justice) can issue their own.",
+        "File upload service: a centralized service that other systems consume by storing only an identifier; direct uploads with presigned URLs, multipart uploads, real file-type verification, antivirus scanning and thumbnails.",
+        "Technical foundation and quality: base template and core library (SSO, permissions and auditing) to speed up new systems, deployed with Docker and Nginx on rootless containers."
+      ]
+    },
+    "Freelance/2023-01": {
+      "role": "Full Stack Developer",
+      "description": "Developed web and mobile applications, improving functionality and user experience.",
+      "achievements": [
+        "RESTful APIs with Laravel, ASP.NET Core, Spring Boot and Nest.js.",
+        "PostgreSQL, MySQL and SQL Server databases with query optimization, and deployment with Docker."
+      ]
+    },
+    "Grupo Venado · Área de Sistemas/2025-03": {
+      "company": "Grupo Venado · Systems Department",
+      "role": "Intern",
+      "description": "Development on the corporate ERP Suite Venado.",
+      "achievements": [
+        "Developed new features for the ERP Suite Venado, improving usability and the automation of internal processes.",
+        "Implemented RESTful APIs with Django between ERP modules and external applications, optimizing PostgreSQL, SQL Server and MongoDB databases."
+      ]
+    },
+    "Ingeniería en Sistemas, UAGRM/2023-01": {
+      "company": "Systems Engineering, UAGRM",
+      "role": "Teaching Assistant",
+      "description": "Teaching support in Programming I and II (C++), Data Structures (Java, C++) and Databases II (SQL Server, Python, Pandas).",
+      "achievements": [
+        "Designed hands-on exercises and mentored student projects."
+      ]
+    }
+  },
+  "certification": {
+    "DataCamp/Científico de Datos en Python": {
+      "name": "Data Scientist in Python"
+    },
+    "DataCamp/Ingeniero de Datos en Python": {
+      "name": "Data Engineer in Python"
+    }
+  },
+  "education": {
+    "UAGRM School of Engineering (SOE)/Diplomado": {
+      "degree": "Postgraduate Diploma",
+      "description": "Cloud (Azure, AWS, GCP), IaC (Terraform, Ansible), Docker and Kubernetes, CI/CD (GitLab, Jenkins) and DevSecOps (SAST, DAST, SCA)."
+    },
+    "Código Facilito · Udemy/Cursos": {
+      "degree": "Courses",
+      "field": "Additional training",
+      "description": "Professional Python and Docker (Código Facilito); Java and Angular (Udemy)."
+    },
+    "Universidad Autónoma Gabriel René Moreno (UAGRM)/Licenciatura": {
+      "degree": "Bachelor's degree",
+      "field": "Systems Engineering",
+      "description": "Teaching assistant from 2023 to 2025 in programming, data structures and databases."
+    }
+  },
+  "architecture_topic": {
+    "clean-architecture": {
+      "description": "## The dependency rule\n\nDependencies point inward: the domain knows nothing about frameworks, databases or transport. Entities and use cases at the center; controllers, ORMs and UIs in the outer rings.\n\n**In this portfolio**: the GraphQL resolvers are thin adapters that delegate to `portfolio/services/` (use cases); the domain doesn't import Strawberry or know about HTTP."
+    },
+    "ddd": {
+      "description": "## Domain-driven design\n\nBounded contexts with their own ubiquitous language, aggregates that protect invariants and explicit context mapping between teams.\n\n**In this portfolio**: every table without an FK is its own aggregate root; the only compositions (category→skill, project→image) reflect real domain invariants."
+    },
+    "hexagonal": {
+      "title": "Hexagonal Architecture (Ports & Adapters)",
+      "description": "## Ports and adapters\n\nThe core exposes ports (interfaces); the concrete adapters — HTTP, queues, persistence — plug in from the outside. The domain is testable without infrastructure.\n\n**In this portfolio**: `EmailNotifier` is a port with two adapters (structured log and an SMTP stub); switching strategy doesn't touch the Celery task or the domain."
+    },
+    "cqrs": {
+      "description": "## Separating reads from writes\n\nDifferent models for commands and queries let each side be optimized: the write side protects invariants; the read side serves fast queries.\n\n**In this system**: system-level CQRS (ADR-0003) — Django is the write side and schema owner; go-api is the high-performance read side over the same tables."
+    },
+    "event-driven": {
+      "title": "Event-driven architecture",
+      "description": "## Event-based communication\n\nServices publish immutable facts and others react: it decouples them in time, enables independent scaling and leaves an auditable log. It demands idempotency, explicit ordering and careful event schema design.\n\n**In this system**: the contact form enqueues `notify_contact_message` in Redis; the Celery worker processes it with exponential retries without blocking the request."
+    },
+    "kubernetes-cicd": {
+      "title": "Kubernetes and CI/CD",
+      "description": "## Continuous delivery on Kubernetes\n\nPipelines that build immutable images, promote across environments with GitOps and deploy with rolling updates + health probes. Declarative infrastructure (Terraform) and observability as a deployment gate.\n\n**In this system**: non-root containers with health checks, migrations as an ordered startup step and dependencies expressed in the compose file (go-api waits for graphql-api to be healthy)."
+    }
+  }
+}

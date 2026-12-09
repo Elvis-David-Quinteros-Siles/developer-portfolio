@@ -11,7 +11,9 @@
 from __future__ import annotations
 
 import uuid
+from typing import Any
 
+from django.conf import settings
 from django.contrib.postgres.indexes import GinIndex
 from django.db import models
 from django.db.models import F, Q, Value
@@ -62,8 +64,42 @@ class BaseModel(models.Model):
         super().delete(using=using, keep_parents=keep_parents)
 
 
-class Profile(BaseModel):
+class TranslatableModel(BaseModel):
+    """Contenido traducible (docs/I18N-CONTENT.md).
+
+    El idioma por defecto (settings.LANGUAGE_CODE) vive en las columnas
+    normales; los demás en `translations` = {"en": {"title": "…"}}. Un idioma
+    nuevo no requiere migraciones. go-api lee la columna directamente.
+    """
+
+    #: Campos que admiten traducción; cada modelo declara los suyos.
+    translatable_fields: tuple[str, ...] = ()
+
+    translations = models.JSONField(default=dict, blank=True)
+
+    class Meta(BaseModel.Meta):
+        abstract = True
+
+    @property
+    def translation_key(self) -> str:
+        """Clave natural estable entre entornos (los UUID cambian). Por defecto el slug."""
+        return str(getattr(self, "slug"))
+
+    def translated(self, field: str, lang: str) -> Any:
+        """Valor de `field` en `lang`; si falta o está vacío, el del idioma por defecto."""
+        if field not in self.translatable_fields:
+            raise ValueError(f"{type(self).__name__}.{field} no es traducible")
+        base = getattr(self, field)
+        if lang == settings.LANGUAGE_CODE:
+            return base
+        value = (self.translations or {}).get(lang, {}).get(field)
+        return value if value not in (None, "", []) else base
+
+
+class Profile(TranslatableModel):
     """Singleton lógico: un único perfil vivo (índice único sobre constante)."""
+
+    translatable_fields = ("headline", "bio", "location", "philosophy")
 
     full_name = models.CharField(max_length=200)
     headline = models.CharField(max_length=300)
@@ -89,11 +125,17 @@ class Profile(BaseModel):
             models.Index(fields=["id"], condition=Q(deleted_at__isnull=True), name="profile_alive_idx"),
         ]
 
+    @property
+    def translation_key(self) -> str:
+        return "profile"
+
     def __str__(self) -> str:
         return self.full_name
 
 
-class SkillCategory(BaseModel):
+class SkillCategory(TranslatableModel):
+    translatable_fields = ("name",)
+
     name = models.CharField(max_length=120, unique=True)
     slug = models.SlugField(max_length=120, unique=True)
     display_order = models.IntegerField(default=0)
@@ -109,7 +151,9 @@ class SkillCategory(BaseModel):
         return self.name
 
 
-class Skill(BaseModel):
+class Skill(TranslatableModel):
+    translatable_fields = ("name", "description")
+
     category = models.ForeignKey(
         SkillCategory, on_delete=models.RESTRICT, related_name="skills", db_column="category_id"
     )
@@ -132,11 +176,17 @@ class Skill(BaseModel):
             models.Index(fields=["id"], condition=Q(deleted_at__isnull=True), name="skill_alive_idx"),
         ]
 
+    @property
+    def translation_key(self) -> str:
+        return f"{self.category.slug}/{self.name}"
+
     def __str__(self) -> str:
         return self.name
 
 
-class Project(BaseModel):
+class Project(TranslatableModel):
+    translatable_fields = ("title", "summary", "description", "problem", "solution", "outcome")
+
     slug = models.SlugField(max_length=160, unique=True)
     title = models.CharField(max_length=200)
     summary = models.CharField(max_length=500, blank=True, default="")
@@ -169,7 +219,9 @@ class Project(BaseModel):
         return self.title
 
 
-class ProjectImage(BaseModel):
+class ProjectImage(TranslatableModel):
+    translatable_fields = ("caption",)
+
     project = models.ForeignKey(
         Project, on_delete=models.CASCADE, related_name="images", db_column="project_id"
     )
@@ -184,11 +236,17 @@ class ProjectImage(BaseModel):
             models.Index(fields=["id"], condition=Q(deleted_at__isnull=True), name="project_image_alive_idx"),
         ]
 
+    @property
+    def translation_key(self) -> str:
+        return f"{self.project.slug}/{self.display_order}"
+
     def __str__(self) -> str:
         return f"{self.project_id}:{self.url}"
 
 
-class Experience(BaseModel):
+class Experience(TranslatableModel):
+    translatable_fields = ("company", "role", "location", "description", "achievements")
+
     company = models.CharField(max_length=200)
     role = models.CharField(max_length=200)
     location = models.CharField(max_length=200, blank=True, default="")
@@ -212,11 +270,17 @@ class Experience(BaseModel):
             models.Index(fields=["id"], condition=Q(deleted_at__isnull=True), name="experience_alive_idx"),
         ]
 
+    @property
+    def translation_key(self) -> str:
+        return f"{self.company}/{self.start_date:%Y-%m}"
+
     def __str__(self) -> str:
         return f"{self.role} @ {self.company}"
 
 
-class Certification(BaseModel):
+class Certification(TranslatableModel):
+    translatable_fields = ("name",)
+
     name = models.CharField(max_length=200)
     issuer = models.CharField(max_length=200)
     issue_date = models.DateField()
@@ -232,11 +296,17 @@ class Certification(BaseModel):
             models.Index(fields=["id"], condition=Q(deleted_at__isnull=True), name="certification_alive_idx"),
         ]
 
+    @property
+    def translation_key(self) -> str:
+        return f"{self.issuer}/{self.name}"
+
     def __str__(self) -> str:
         return self.name
 
 
-class Education(BaseModel):
+class Education(TranslatableModel):
+    translatable_fields = ("institution", "degree", "field", "description")
+
     institution = models.CharField(max_length=200)
     degree = models.CharField(max_length=200)
     field = models.CharField(max_length=200, blank=True, default="")
@@ -256,6 +326,10 @@ class Education(BaseModel):
         indexes = [
             models.Index(fields=["id"], condition=Q(deleted_at__isnull=True), name="education_alive_idx"),
         ]
+
+    @property
+    def translation_key(self) -> str:
+        return f"{self.institution}/{self.degree}"
 
     def __str__(self) -> str:
         return f"{self.degree} — {self.institution}"
@@ -289,7 +363,9 @@ class Post(BaseModel):
         return self.title
 
 
-class ArchitectureTopic(BaseModel):
+class ArchitectureTopic(TranslatableModel):
+    translatable_fields = ("title", "description")
+
     slug = models.SlugField(max_length=160, unique=True)
     title = models.CharField(max_length=200)
     category = models.CharField(max_length=120, blank=True, default="", help_text="patterns | infra | observability")

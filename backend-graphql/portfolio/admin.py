@@ -4,6 +4,7 @@ from __future__ import annotations
 from django.contrib import admin
 
 from portfolio import models
+from portfolio.translation_admin import TranslationAdminMixin
 
 
 class BaseAdmin(admin.ModelAdmin):
@@ -30,33 +31,33 @@ class BaseAdmin(admin.ModelAdmin):
 
 
 @admin.register(models.Profile)
-class ProfileAdmin(BaseAdmin):
+class ProfileAdmin(TranslationAdminMixin, BaseAdmin):
     list_display = ("full_name", "headline", "email", "location", "updated_at", "is_deleted")
     search_fields = ("full_name", "email")
 
 
 @admin.register(models.SkillCategory)
-class SkillCategoryAdmin(BaseAdmin):
+class SkillCategoryAdmin(TranslationAdminMixin, BaseAdmin):
     list_display = ("name", "slug", "display_order", "updated_at", "is_deleted")
     prepopulated_fields = {"slug": ("name",)}
     ordering = ("display_order",)
 
 
 @admin.register(models.Skill)
-class SkillAdmin(BaseAdmin):
+class SkillAdmin(TranslationAdminMixin, BaseAdmin):
     list_display = ("name", "category", "level", "years", "icon", "display_order", "is_deleted")
     list_filter = ("category", "level")
     search_fields = ("name",)
     list_select_related = ("category",)
 
 
-class ProjectImageInline(admin.TabularInline):
+class ProjectImageInline(TranslationAdminMixin, admin.TabularInline):
     model = models.ProjectImage
     extra = 0
 
 
 @admin.register(models.Project)
-class ProjectAdmin(BaseAdmin):
+class ProjectAdmin(TranslationAdminMixin, BaseAdmin):
     list_display = ("title", "slug", "featured", "display_order", "updated_at", "is_deleted")
     list_filter = ("featured",)
     search_fields = ("title", "slug", "summary")
@@ -65,25 +66,25 @@ class ProjectAdmin(BaseAdmin):
 
 
 @admin.register(models.ProjectImage)
-class ProjectImageAdmin(BaseAdmin):
+class ProjectImageAdmin(TranslationAdminMixin, BaseAdmin):
     list_display = ("project", "url", "caption", "display_order", "is_deleted")
     list_select_related = ("project",)
 
 
 @admin.register(models.Experience)
-class ExperienceAdmin(BaseAdmin):
+class ExperienceAdmin(TranslationAdminMixin, BaseAdmin):
     list_display = ("role", "company", "start_date", "end_date", "display_order", "is_deleted")
     search_fields = ("company", "role")
 
 
 @admin.register(models.Certification)
-class CertificationAdmin(BaseAdmin):
+class CertificationAdmin(TranslationAdminMixin, BaseAdmin):
     list_display = ("name", "issuer", "issue_date", "expires_at", "is_deleted")
     search_fields = ("name", "issuer")
 
 
 @admin.register(models.Education)
-class EducationAdmin(BaseAdmin):
+class EducationAdmin(TranslationAdminMixin, BaseAdmin):
     list_display = ("degree", "institution", "field", "start_date", "end_date", "is_deleted")
     search_fields = ("institution", "degree")
 
@@ -98,7 +99,7 @@ class PostAdmin(BaseAdmin):
 
 
 @admin.register(models.ArchitectureTopic)
-class ArchitectureTopicAdmin(BaseAdmin):
+class ArchitectureTopicAdmin(TranslationAdminMixin, BaseAdmin):
     list_display = ("title", "slug", "category", "display_order", "is_deleted")
     list_filter = ("category",)
     search_fields = ("title", "slug")

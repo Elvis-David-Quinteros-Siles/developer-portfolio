@@ -156,6 +156,10 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # --- i18n --------------------------------------------------------------------
 LANGUAGE_CODE = "es"
+# Idiomas del contenido: LANGUAGE_CODE vive en las columnas normales y el resto
+# en `translations` (docs/I18N-CONTENT.md). Añadir uno aquí lo habilita en el
+# admin y en load_translations sin migraciones.
+LANGUAGES = [("es", "Español"), ("en", "English")]
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
