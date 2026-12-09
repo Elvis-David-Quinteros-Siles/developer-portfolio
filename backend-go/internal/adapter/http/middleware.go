@@ -11,6 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 
+	"github.com/portfolio/backend-go/internal/domain"
 	"github.com/portfolio/backend-go/internal/infrastructure/logger"
 	"github.com/portfolio/backend-go/internal/usecase"
 )
@@ -124,6 +125,22 @@ func JWTAuth(secret string) gin.HandlerFunc {
 			return
 		}
 
+		c.Next()
+	}
+}
+
+// localeKey is the gin context key holding the request's domain.Locale.
+const localeKey = "locale"
+
+// Localize resolves the content language once per request from ?lang=
+// (unknown or missing → domain.DefaultLocale), stores it for the handlers and
+// announces it in Content-Language. The language is part of the URL, so
+// caches keyed by URL keep each language apart without Vary.
+func Localize() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		locale := domain.ParseLocale(c.Query("lang"))
+		c.Set(localeKey, locale)
+		c.Header("Content-Language", string(locale))
 		c.Next()
 	}
 }

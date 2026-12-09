@@ -62,9 +62,20 @@ func (h *Handlers) fail(c *gin.Context, err error) {
 
 // ---------------------------------------------------------------- content --
 
+// requestLocale returns the locale resolved by the Localize middleware
+// (DefaultLocale if the route is not behind it).
+func requestLocale(c *gin.Context) domain.Locale {
+	if l, ok := c.Get(localeKey); ok {
+		if locale, ok := l.(domain.Locale); ok {
+			return locale
+		}
+	}
+	return domain.DefaultLocale
+}
+
 // GetProfile handles GET /api/v1/profile.
 func (h *Handlers) GetProfile(c *gin.Context) {
-	profile, err := h.content.GetProfile(c.Request.Context())
+	profile, err := h.content.GetProfile(c.Request.Context(), requestLocale(c))
 	if err != nil {
 		h.fail(c, err)
 		return
@@ -75,7 +86,7 @@ func (h *Handlers) GetProfile(c *gin.Context) {
 // ListProjects handles GET /api/v1/projects[?featured=true].
 func (h *Handlers) ListProjects(c *gin.Context) {
 	featured := strings.EqualFold(c.Query("featured"), "true")
-	projects, err := h.content.ListProjects(c.Request.Context(), featured)
+	projects, err := h.content.ListProjects(c.Request.Context(), requestLocale(c), featured)
 	if err != nil {
 		h.fail(c, err)
 		return
@@ -85,7 +96,7 @@ func (h *Handlers) ListProjects(c *gin.Context) {
 
 // GetProject handles GET /api/v1/projects/:slug (detail with gallery).
 func (h *Handlers) GetProject(c *gin.Context) {
-	project, err := h.content.GetProject(c.Request.Context(), c.Param("slug"))
+	project, err := h.content.GetProject(c.Request.Context(), requestLocale(c), c.Param("slug"))
 	if err != nil {
 		h.fail(c, err)
 		return
@@ -95,7 +106,7 @@ func (h *Handlers) GetProject(c *gin.Context) {
 
 // ListSkills handles GET /api/v1/skills (categories with nested skills).
 func (h *Handlers) ListSkills(c *gin.Context) {
-	categories, err := h.content.ListSkillCategories(c.Request.Context())
+	categories, err := h.content.ListSkillCategories(c.Request.Context(), requestLocale(c))
 	if err != nil {
 		h.fail(c, err)
 		return
@@ -105,7 +116,7 @@ func (h *Handlers) ListSkills(c *gin.Context) {
 
 // ListExperience handles GET /api/v1/experience.
 func (h *Handlers) ListExperience(c *gin.Context) {
-	items, err := h.content.ListExperience(c.Request.Context())
+	items, err := h.content.ListExperience(c.Request.Context(), requestLocale(c))
 	if err != nil {
 		h.fail(c, err)
 		return
@@ -115,7 +126,7 @@ func (h *Handlers) ListExperience(c *gin.Context) {
 
 // ListCertifications handles GET /api/v1/certifications.
 func (h *Handlers) ListCertifications(c *gin.Context) {
-	items, err := h.content.ListCertifications(c.Request.Context())
+	items, err := h.content.ListCertifications(c.Request.Context(), requestLocale(c))
 	if err != nil {
 		h.fail(c, err)
 		return
@@ -125,7 +136,7 @@ func (h *Handlers) ListCertifications(c *gin.Context) {
 
 // ListEducation handles GET /api/v1/education.
 func (h *Handlers) ListEducation(c *gin.Context) {
-	items, err := h.content.ListEducation(c.Request.Context())
+	items, err := h.content.ListEducation(c.Request.Context(), requestLocale(c))
 	if err != nil {
 		h.fail(c, err)
 		return
@@ -135,7 +146,7 @@ func (h *Handlers) ListEducation(c *gin.Context) {
 
 // ListArchitecture handles GET /api/v1/architecture.
 func (h *Handlers) ListArchitecture(c *gin.Context) {
-	items, err := h.content.ListArchitectureTopics(c.Request.Context())
+	items, err := h.content.ListArchitectureTopics(c.Request.Context(), requestLocale(c))
 	if err != nil {
 		h.fail(c, err)
 		return

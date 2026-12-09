@@ -35,6 +35,8 @@ paths:
       tags: [content]
       summary: Get the profile (logical singleton)
       operationId: getProfile
+      parameters:
+        - $ref: "#/components/parameters/Lang"
       responses:
         "200":
           description: Profile found
@@ -58,6 +60,7 @@ paths:
       summary: List projects
       operationId: listProjects
       parameters:
+        - $ref: "#/components/parameters/Lang"
         - name: featured
           in: query
           required: false
@@ -87,6 +90,7 @@ paths:
       summary: Get a project by slug (detail with image gallery)
       operationId: getProject
       parameters:
+        - $ref: "#/components/parameters/Lang"
         - name: slug
           in: path
           required: true
@@ -114,6 +118,8 @@ paths:
       tags: [content]
       summary: List skill categories with nested skills
       operationId: listSkills
+      parameters:
+        - $ref: "#/components/parameters/Lang"
       responses:
         "200":
           description: Categories ordered by display_order with nested skills
@@ -136,6 +142,8 @@ paths:
       tags: [content]
       summary: List professional experience (most recent first)
       operationId: listExperience
+      parameters:
+        - $ref: "#/components/parameters/Lang"
       responses:
         "200":
           description: Experience entries
@@ -158,6 +166,8 @@ paths:
       tags: [content]
       summary: List architecture topics
       operationId: listArchitecture
+      parameters:
+        - $ref: "#/components/parameters/Lang"
       responses:
         "200":
           description: Architecture topics ordered for display
@@ -180,6 +190,8 @@ paths:
       tags: [content]
       summary: List certifications (most recent first)
       operationId: listCertifications
+      parameters:
+        - $ref: "#/components/parameters/Lang"
       responses:
         "200":
           description: Certifications
@@ -202,6 +214,8 @@ paths:
       tags: [content]
       summary: List education entries (most recent first)
       operationId: listEducation
+      parameters:
+        - $ref: "#/components/parameters/Lang"
       responses:
         "200":
           description: Education entries
@@ -437,6 +451,21 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: HS256 JWT issued by POST /api/v1/auth/login (ADR-0004).
+
+  parameters:
+    Lang:
+      name: lang
+      in: query
+      required: false
+      description: |
+        Content language (ISO 639-1, e.g. `en`; `en-US` is accepted). Translated
+        fields fall back to the default language (`es`) when a translation is
+        missing; unknown values are served in `es`. The response carries the
+        served language in `Content-Language`. See docs/I18N-CONTENT.md.
+      schema:
+        type: string
+        enum: [es, en]
+        default: es
 
   responses:
     BadRequest:

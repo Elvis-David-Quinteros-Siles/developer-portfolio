@@ -9,8 +9,8 @@ import (
 	"github.com/portfolio/backend-go/internal/domain"
 )
 
-const queryCertifications = `
-SELECT id::text, name, issuer, issue_date, expires_at,
+var queryCertifications = `
+SELECT id::text, ` + trText("", "name") + `, issuer, issue_date, expires_at,
        COALESCE(credential_id, ''), COALESCE(credential_url, ''), COALESCE(badge_url, '')
 FROM certification
 WHERE deleted_at IS NULL
@@ -27,8 +27,8 @@ func NewCertificationRepo(pool *pgxpool.Pool) *CertificationRepo {
 }
 
 // List returns certifications, most recent first.
-func (r *CertificationRepo) List(ctx context.Context) ([]domain.Certification, error) {
-	rows, err := r.pool.Query(ctx, queryCertifications)
+func (r *CertificationRepo) List(ctx context.Context, locale domain.Locale) ([]domain.Certification, error) {
+	rows, err := r.pool.Query(ctx, queryCertifications, locale)
 	if err != nil {
 		return nil, fmt.Errorf("querying certifications: %w", err)
 	}

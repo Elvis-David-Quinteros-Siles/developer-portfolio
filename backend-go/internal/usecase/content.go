@@ -9,7 +9,7 @@ import (
 )
 
 // Content exposes the read-side use cases of the portfolio (CQRS read side,
-// ADR-0003).
+// ADR-0003). Every read is served in the requested domain.Locale.
 type Content struct {
 	profiles       domain.ProfileRepository
 	projects       domain.ProjectRepository
@@ -42,41 +42,41 @@ func NewContent(
 }
 
 // GetProfile returns the singleton profile or domain.ErrNotFound.
-func (c *Content) GetProfile(ctx context.Context) (*domain.Profile, error) {
-	return c.profiles.Get(ctx)
+func (c *Content) GetProfile(ctx context.Context, locale domain.Locale) (*domain.Profile, error) {
+	return c.profiles.Get(ctx, locale)
 }
 
 // ListProjects returns the projects, optionally only the featured ones.
-func (c *Content) ListProjects(ctx context.Context, featuredOnly bool) ([]domain.Project, error) {
-	return c.projects.List(ctx, featuredOnly)
+func (c *Content) ListProjects(ctx context.Context, locale domain.Locale, featuredOnly bool) ([]domain.Project, error) {
+	return c.projects.List(ctx, locale, featuredOnly)
 }
 
 // GetProject returns one project (with gallery) by slug or domain.ErrNotFound.
-func (c *Content) GetProject(ctx context.Context, slug string) (*domain.Project, error) {
-	return c.projects.GetBySlug(ctx, slug)
+func (c *Content) GetProject(ctx context.Context, locale domain.Locale, slug string) (*domain.Project, error) {
+	return c.projects.GetBySlug(ctx, locale, slug)
 }
 
 // ListSkillCategories returns skill categories with nested skills.
-func (c *Content) ListSkillCategories(ctx context.Context) ([]domain.SkillCategory, error) {
-	return c.skills.ListCategories(ctx)
+func (c *Content) ListSkillCategories(ctx context.Context, locale domain.Locale) ([]domain.SkillCategory, error) {
+	return c.skills.ListCategories(ctx, locale)
 }
 
 // ListExperience returns professional experience, most recent first.
-func (c *Content) ListExperience(ctx context.Context) ([]domain.Experience, error) {
-	return c.experience.List(ctx)
+func (c *Content) ListExperience(ctx context.Context, locale domain.Locale) ([]domain.Experience, error) {
+	return c.experience.List(ctx, locale)
 }
 
 // ListCertifications returns certifications, most recent first.
-func (c *Content) ListCertifications(ctx context.Context) ([]domain.Certification, error) {
-	return c.certifications.List(ctx)
+func (c *Content) ListCertifications(ctx context.Context, locale domain.Locale) ([]domain.Certification, error) {
+	return c.certifications.List(ctx, locale)
 }
 
 // ListEducation returns education entries, most recent first.
-func (c *Content) ListEducation(ctx context.Context) ([]domain.Education, error) {
-	return c.education.List(ctx)
+func (c *Content) ListEducation(ctx context.Context, locale domain.Locale) ([]domain.Education, error) {
+	return c.education.List(ctx, locale)
 }
 
 // ListArchitectureTopics returns the architecture showcase topics.
-func (c *Content) ListArchitectureTopics(ctx context.Context) ([]domain.ArchitectureTopic, error) {
-	return c.architecture.List(ctx)
+func (c *Content) ListArchitectureTopics(ctx context.Context, locale domain.Locale) ([]domain.ArchitectureTopic, error) {
+	return c.architecture.List(ctx, locale)
 }

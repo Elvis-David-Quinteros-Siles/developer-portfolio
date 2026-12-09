@@ -9,9 +9,10 @@ import (
 	"github.com/portfolio/backend-go/internal/domain"
 )
 
-const queryEducation = `
-SELECT id::text, institution, degree, COALESCE(field, ''), start_date, end_date,
-       COALESCE(description, '')
+var queryEducation = `
+SELECT id::text, ` + trText("", "institution") + `, ` + trText("", "degree") + `,
+       ` + trText("", "field") + `, start_date, end_date,
+       ` + trText("", "description") + `
 FROM education
 WHERE deleted_at IS NULL
 ORDER BY (end_date IS NULL) DESC, start_date DESC`
@@ -27,8 +28,8 @@ func NewEducationRepo(pool *pgxpool.Pool) *EducationRepo {
 }
 
 // List returns education entries, in-progress first, then most recent.
-func (r *EducationRepo) List(ctx context.Context) ([]domain.Education, error) {
-	rows, err := r.pool.Query(ctx, queryEducation)
+func (r *EducationRepo) List(ctx context.Context, locale domain.Locale) ([]domain.Education, error) {
+	rows, err := r.pool.Query(ctx, queryEducation, locale)
 	if err != nil {
 		return nil, fmt.Errorf("querying education: %w", err)
 	}

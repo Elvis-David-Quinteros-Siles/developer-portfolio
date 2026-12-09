@@ -29,14 +29,18 @@ func NewRouter(h *Handlers, log *slog.Logger, jwtSecret string) *gin.Engine {
 
 	v1 := r.Group("/api/v1")
 	{
-		v1.GET("/profile", h.GetProfile)
-		v1.GET("/projects", h.ListProjects)
-		v1.GET("/projects/:slug", h.GetProject)
-		v1.GET("/skills", h.ListSkills)
-		v1.GET("/experience", h.ListExperience)
-		v1.GET("/architecture", h.ListArchitecture)
-		v1.GET("/certifications", h.ListCertifications)
-		v1.GET("/education", h.ListEducation)
+		// Content reads are localized: ?lang= → Content-Language (docs/I18N-CONTENT.md).
+		content := v1.Group("", Localize())
+		{
+			content.GET("/profile", h.GetProfile)
+			content.GET("/projects", h.ListProjects)
+			content.GET("/projects/:slug", h.GetProject)
+			content.GET("/skills", h.ListSkills)
+			content.GET("/experience", h.ListExperience)
+			content.GET("/architecture", h.ListArchitecture)
+			content.GET("/certifications", h.ListCertifications)
+			content.GET("/education", h.ListEducation)
+		}
 		v1.POST("/contact", h.SubmitContact)
 		v1.POST("/auth/login", h.Login)
 

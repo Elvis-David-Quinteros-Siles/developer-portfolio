@@ -10,10 +10,15 @@ import (
 )
 
 // One JOIN query; grouping into categories happens in Go (no N+1).
-const querySkillCategories = `
-SELECT c.id::text, c.name, c.slug, c.display_order,
-       s.id::text, s.name, COALESCE(s.icon, ''), s.level, s.years,
-       COALESCE(s.description, ''), s.display_order
+// LEFT JOIN: when a category has no skills every s.* column is NULL, and so
+// is the translated expression (s.translations is NULL), which the scan below
+// relies on.
+var querySkillCategories = `
+SELECT c.id::text, ` + trText("c", "name") + `, c.slug, c.display_order,
+       s.id::text, CASE WHEN s.id IS NULL THEN NULL ELSE ` + trText("s", "name") + ` END,
+       COALESCE(s.icon, ''), s.level, s.years,
+       CASE WHEN s.id IS NULL THEN NULL ELSE ` + trText("s", "description") + ` END,
+       s.display_order
 FROM skill_category c
 LEFT JOIN skill s ON s.category_id = c.id AND s.deleted_at IS NULL
 WHERE c.deleted_at IS NULL
@@ -29,10 +34,10 @@ func NewSkillRepo(pool *pgxpool.Pool) *SkillRepo {
 	return &SkillRepo{pool: pool}
 }
 
-// ListCategories returns every live category with its nested live skills,
-// grouped from a single JOIN query.
-func (r *SkillRepo) ListCategories(ctx context.Context) ([]domain.SkillCategory, error) {
-	rows, err := r.pool.Query(ctx, querySkillCategories)
+// ListCategories returns every live category (in locale) with its nested
+// live skills, grouped from a single JOIN query.
+func (r *SkillRepo) ListCategories(ctx context.Context, locale domain.Locale) ([]domain.SkillCategory, error) {
+	rows, err := r.pool.Query(ctx, querySkillCategories, locale)
 	if err != nil {
 		return nil, fmt.Errorf("querying skill categories: %w", err)
 	}

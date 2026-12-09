@@ -9,8 +9,8 @@ import (
 	"github.com/portfolio/backend-go/internal/domain"
 )
 
-const queryArchitectureTopics = `
-SELECT id::text, slug, title, category, COALESCE(description, ''),
+var queryArchitectureTopics = `
+SELECT id::text, slug, ` + trText("", "title") + `, category, ` + trText("", "description") + `,
        COALESCE(diagram_url, ''), display_order
 FROM architecture_topic
 WHERE deleted_at IS NULL
@@ -27,8 +27,8 @@ func NewArchitectureRepo(pool *pgxpool.Pool) *ArchitectureRepo {
 }
 
 // List returns the architecture topics ordered for display.
-func (r *ArchitectureRepo) List(ctx context.Context) ([]domain.ArchitectureTopic, error) {
-	rows, err := r.pool.Query(ctx, queryArchitectureTopics)
+func (r *ArchitectureRepo) List(ctx context.Context, locale domain.Locale) ([]domain.ArchitectureTopic, error) {
+	rows, err := r.pool.Query(ctx, queryArchitectureTopics, locale)
 	if err != nil {
 		return nil, fmt.Errorf("querying architecture topics: %w", err)
 	}

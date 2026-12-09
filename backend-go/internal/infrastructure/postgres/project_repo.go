@@ -11,35 +11,37 @@ import (
 	"github.com/portfolio/backend-go/internal/domain"
 )
 
-const projectColumns = `
-       id::text, slug, title, COALESCE(summary, ''), COALESCE(description, ''),
-       COALESCE(problem, ''), COALESCE(solution, ''), COALESCE(outcome, ''),
+var projectColumns = `
+       id::text, slug, ` + trText("", "title") + `, ` + trText("", "summary") + `,
+       ` + trText("", "description") + `,
+       ` + trText("", "problem") + `, ` + trText("", "solution") + `,
+       ` + trText("", "outcome") + `,
        COALESCE(stack, '[]'::jsonb), COALESCE(image_url, ''),
        COALESCE(architecture_diagram_url, ''), COALESCE(github_url, ''),
        COALESCE(demo_url, ''), COALESCE(video_url, ''),
        featured, display_order, created_at, updated_at`
 
-const queryProjects = `
+var queryProjects = `
 SELECT` + projectColumns + `
 FROM project
 WHERE deleted_at IS NULL
 ORDER BY display_order, created_at DESC`
 
-const queryFeaturedProjects = `
+var queryFeaturedProjects = `
 SELECT` + projectColumns + `
 FROM project
 WHERE deleted_at IS NULL AND featured
 ORDER BY display_order, created_at DESC`
 
-const queryProjectBySlug = `
+var queryProjectBySlug = `
 SELECT` + projectColumns + `
 FROM project
-WHERE deleted_at IS NULL AND slug = $1`
+WHERE deleted_at IS NULL AND slug = $2`
 
-const queryProjectImages = `
-SELECT id::text, COALESCE(url, ''), COALESCE(caption, ''), display_order
+var queryProjectImages = `
+SELECT id::text, COALESCE(url, ''), ` + trText("", "caption") + `, display_order
 FROM project_image
-WHERE deleted_at IS NULL AND project_id = $1::uuid
+WHERE deleted_at IS NULL AND project_id = $2::uuid
 ORDER BY display_order, created_at`
 
 // ProjectRepo implements domain.ProjectRepository.
@@ -52,14 +54,15 @@ func NewProjectRepo(pool *pgxpool.Pool) *ProjectRepo {
 	return &ProjectRepo{pool: pool}
 }
 
-// List returns projects ordered for display, optionally only featured ones.
-func (r *ProjectRepo) List(ctx context.Context, featuredOnly bool) ([]domain.Project, error) {
+// List returns projects in locale ordered for display, optionally only
+// featured ones.
+func (r *ProjectRepo) List(ctx context.Context, locale domain.Locale, featuredOnly bool) ([]domain.Project, error) {
 	query := queryProjects
 	if featuredOnly {
 		query = queryFeaturedProjects
 	}
 
-	rows, err := r.pool.Query(ctx, query)
+	rows, err := r.pool.Query(ctx, query, locale)
 	if err != nil {
 		return nil, fmt.Errorf("querying projects: %w", err)
 	}
@@ -79,9 +82,9 @@ func (r *ProjectRepo) List(ctx context.Context, featuredOnly bool) ([]domain.Pro
 	return projects, nil
 }
 
-// GetBySlug returns one project with its project_image gallery loaded.
-func (r *ProjectRepo) GetBySlug(ctx context.Context, slug string) (*domain.Project, error) {
-	rows, err := r.pool.Query(ctx, queryProjectBySlug, slug)
+// GetBySlug returns one project in locale with its project_image gallery loaded.
+func (r *ProjectRepo) GetBySlug(ctx context.Context, locale domain.Locale, slug string) (*domain.Project, error) {
+	rows, err := r.pool.Query(ctx, queryProjectBySlug, locale, slug)
 	if err != nil {
 		return nil, fmt.Errorf("querying project %q: %w", slug, err)
 	}
@@ -95,7 +98,7 @@ func (r *ProjectRepo) GetBySlug(ctx context.Context, slug string) (*domain.Proje
 		return nil, fmt.Errorf("scanning project %q: %w", slug, err)
 	}
 
-	images, err := r.listImages(ctx, project.ID)
+	images, err := r.listImages(ctx, locale, project.ID)
 	if err != nil {
 		return nil, err
 	}
@@ -103,8 +106,8 @@ func (r *ProjectRepo) GetBySlug(ctx context.Context, slug string) (*domain.Proje
 	return project, nil
 }
 
-func (r *ProjectRepo) listImages(ctx context.Context, projectID string) ([]domain.ProjectImage, error) {
-	rows, err := r.pool.Query(ctx, queryProjectImages, projectID)
+func (r *ProjectRepo) listImages(ctx context.Context, locale domain.Locale, projectID string) ([]domain.ProjectImage, error) {
+	rows, err := r.pool.Query(ctx, queryProjectImages, locale, projectID)
 	if err != nil {
 		return nil, fmt.Errorf("querying project images: %w", err)
 	}

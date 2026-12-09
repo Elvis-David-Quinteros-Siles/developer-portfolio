@@ -9,9 +9,10 @@ import (
 	"github.com/portfolio/backend-go/internal/domain"
 )
 
-const queryExperience = `
-SELECT id::text, company, role, COALESCE(location, ''), start_date, end_date,
-       COALESCE(description, ''), COALESCE(achievements, '[]'::jsonb),
+var queryExperience = `
+SELECT id::text, ` + trText("", "company") + `, ` + trText("", "role") + `,
+       ` + trText("", "location") + `, start_date, end_date,
+       ` + trText("", "description") + `, ` + trJSON("", "achievements") + `,
        COALESCE(tech, '[]'::jsonb), display_order
 FROM experience
 WHERE deleted_at IS NULL
@@ -28,8 +29,8 @@ func NewExperienceRepo(pool *pgxpool.Pool) *ExperienceRepo {
 }
 
 // List returns experience entries, current position first, then most recent.
-func (r *ExperienceRepo) List(ctx context.Context) ([]domain.Experience, error) {
-	rows, err := r.pool.Query(ctx, queryExperience)
+func (r *ExperienceRepo) List(ctx context.Context, locale domain.Locale) ([]domain.Experience, error) {
+	rows, err := r.pool.Query(ctx, queryExperience, locale)
 	if err != nil {
 		return nil, fmt.Errorf("querying experience: %w", err)
 	}
