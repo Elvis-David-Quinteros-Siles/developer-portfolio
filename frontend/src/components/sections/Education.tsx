@@ -31,7 +31,7 @@ export function Education() {
       aria-label={t.education.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden"
     >
-      <ParallaxGlow tone="ember" className="-right-48 top-0" speed={0.2} />
+      <ParallaxGlow tone="accent2" className="-right-48 top-0" speed={0.2} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           eyebrow={t.education.heading.eyebrow}
@@ -44,11 +44,11 @@ export function Education() {
             <Reveal as="li" key={edu.id} delay={i * 0.08} className="relative">
               <span
                 aria-hidden="true"
-                className="absolute -left-[2.55rem] top-1 flex size-6 items-center justify-center rounded-full border border-ember/40 bg-bg text-ember sm:-left-[2.58rem]"
+                className="absolute -left-[2.55rem] top-1 flex size-6 items-center justify-center rounded-full border border-accent2/40 bg-bg text-accent2 sm:-left-[2.58rem]"
               >
                 <GraduationCap className="size-3.5" />
               </span>
-              <p className="font-mono text-xs text-ember">
+              <p className="font-mono text-xs text-accent2">
                 {formatPeriod(edu.start_date, edu.end_date, format)}
               </p>
               <h3 className="mt-2 text-lg font-semibold text-ink">

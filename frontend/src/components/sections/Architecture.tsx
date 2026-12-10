@@ -44,7 +44,7 @@ function TopicCard({ topic, index }: { topic: ArchitectureTopic; index: number }
         <Card className="h-full">
           <CardContent className="p-5">
             <div className="flex items-center gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent/20 to-ember/20 text-accent">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent/20 to-accent2/20 text-accent">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <h4 className="font-semibold text-ink">{topic.title}</h4>
@@ -86,7 +86,7 @@ export function Architecture() {
       aria-label={architecture.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden"
     >
-      <ParallaxGlow tone="ember" className="-right-56 top-1/3" speed={0.3} />
+      <ParallaxGlow tone="accent2" className="-right-56 top-1/3" speed={0.3} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           eyebrow={architecture.heading.eyebrow}

@@ -18,6 +18,13 @@ export const liveSystem = defineMessages({
     statusSummary: (up: number, total: number, ms: string) =>
       `Estado del sistema: ${up} de ${total} servicios verificados en vivo; ida y vuelta de tu petición ${ms}.`,
     mapLabel: "Mapa en vivo de la arquitectura de este sitio",
+    boot: {
+      connecting: "conectando con la plataforma",
+      ready: (up: number, total: number, ms: string) => `${up}/${total} servicios operativos · ${ms}`,
+      degraded: (up: number, total: number) => `${up}/${total} servicios responden · entrando igualmente`,
+      welcome: "bienvenido",
+      skip: "saltar",
+    },
     explore: "Recorrer el sistema",
     states: {
       up: "operativo",
@@ -93,6 +100,13 @@ export const liveSystem = defineMessages({
     statusSummary: (up: number, total: number, ms: string) =>
       `System status: ${up} of ${total} services verified live; your request's round trip was ${ms}.`,
     mapLabel: "Live map of this site's architecture",
+    boot: {
+      connecting: "connecting to the platform",
+      ready: (up: number, total: number, ms: string) => `${up}/${total} services operational · ${ms}`,
+      degraded: (up: number, total: number) => `${up}/${total} services responding · entering anyway`,
+      welcome: "welcome",
+      skip: "skip",
+    },
     explore: "Explore the system",
     states: {
       up: "operational",

@@ -1,26 +1,30 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { ProjectCover } from "@/components/ProjectCover";
+import { ProjectIndex } from "@/components/sections/ProjectIndex";
 import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { useProjects } from "@/hooks/usePortfolioData";
 import { useI18n } from "@/i18n/I18nProvider";
-import { cn, showcaseImage } from "@/lib/utils";
+import { projectCover as cover } from "@/lib/projectCover";
+import { cn } from "@/lib/utils";
 import type { Project } from "@/types/api";
 
 /**
- * Proyectos con jerarquía visual en tres niveles, para que el ojo sepa por
- * dónde empezar: el proyecto principal a todo el ancho, el resto de
- * destacados con portada y los demás como lista compacta sin imagen.
+ * Proyectos en dos niveles: el principal a todo el ancho y el resto como un
+ * índice editorial, donde la captura de cada proyecto sigue al cursor.
  */
 export function Projects() {
   const { t } = useI18n();
   const { data: projects } = useProjects();
   const sorted = [...projects].sort((a, b) => a.display_order - b.display_order);
   const featured = sorted.filter((p) => p.featured);
-  const [lead, ...highlights] = featured.length > 0 ? featured : sorted.slice(0, 1);
-  const rest = sorted.filter((p) => p !== lead && !highlights.includes(p));
+  const lead = featured[0] ?? sorted[0];
+  // Destacados primero y después el resto, en su orden.
+  const others = [...sorted.filter((p) => p.featured), ...sorted.filter((p) => !p.featured)].filter(
+    (p) => p !== lead,
+  );
 
   return (
     <section
@@ -41,40 +45,17 @@ export function Projects() {
           </Reveal>
         )}
 
-        {highlights.length > 0 && (
-          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {highlights.map((project, i) => (
-              <Reveal key={project.id} delay={(i % 3) * 0.06} className="h-full">
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
-        )}
-
-        {rest.length > 0 && (
+        {others.length > 0 && (
           <div className="mt-20">
-            <h3 className="mb-6 font-mono text-xs uppercase tracking-[0.22em] text-muted">
+            <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.22em] text-muted">
               {t.projects.more.title}
             </h3>
-            <ul
-              aria-label={t.projects.more.ariaLabel}
-              className="grid border-t border-line md:grid-cols-2 md:gap-x-10"
-            >
-              {rest.map((project) => (
-                <li key={project.id} className="border-b border-line">
-                  <CompactProject project={project} />
-                </li>
-              ))}
-            </ul>
+            <ProjectIndex projects={others} />
           </div>
         )}
       </div>
     </section>
   );
-}
-
-function cover(project: Project) {
-  return project.image_url || showcaseImage(project.slug);
 }
 
 function Stack({ items, max }: { items: string[]; max: number }) {
@@ -123,57 +104,6 @@ function LeadProject({ project }: { project: Project }) {
           />
         </span>
       </div>
-    </a>
-  );
-}
-
-function ProjectCard({ project }: { project: Project }) {
-  const { t, href } = useI18n();
-  return (
-    <a
-      href={href(`/projects/${project.slug}`)}
-      aria-label={t.projects.cardAriaLabel(project.title)}
-      className={cn(cardLink, "flex flex-col")}
-    >
-      <ProjectCover title={project.title} imageUrl={cover(project)} className="rounded-none" />
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="flex items-start justify-between gap-3 text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
-          {project.title}
-          <ArrowUpRight
-            className="mt-1 size-4 shrink-0 text-faint transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-            aria-hidden="true"
-          />
-        </h3>
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{project.summary}</p>
-        <div className="mt-auto pt-5">
-          <Stack items={project.stack} max={4} />
-        </div>
-      </div>
-    </a>
-  );
-}
-
-function CompactProject({ project }: { project: Project }) {
-  const { t, href } = useI18n();
-  return (
-    <a
-      href={href(`/projects/${project.slug}`)}
-      aria-label={t.projects.cardAriaLabel(project.title)}
-      className="group flex items-start gap-4 py-5 transition-colors"
-    >
-      <div className="min-w-0 flex-1">
-        <h4 className="font-semibold text-ink transition-colors group-hover:text-accent">
-          {project.title}
-        </h4>
-        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{project.summary}</p>
-        <p className="mt-2 truncate font-mono text-[0.7rem] text-faint">
-          {project.stack.slice(0, 4).join(" · ")}
-        </p>
-      </div>
-      <ArrowUpRight
-        className="mt-1 size-4 shrink-0 text-faint transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-        aria-hidden="true"
-      />
     </a>
   );
 }

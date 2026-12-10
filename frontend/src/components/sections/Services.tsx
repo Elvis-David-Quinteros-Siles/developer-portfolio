@@ -43,7 +43,7 @@ export function Services() {
                   className="spotlight group flex h-full flex-col overflow-hidden rounded-xl2 border border-line bg-surface p-7 transition-colors duration-300 hover:border-accent/40 sm:p-8"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="flex size-12 items-center justify-center rounded-xl border border-accent/25 bg-gradient-to-br from-accent/20 to-ember/5 text-accent">
+                    <span className="flex size-12 items-center justify-center rounded-xl border border-accent/25 bg-gradient-to-br from-accent/20 to-accent2/5 text-accent">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <ArrowUpRight

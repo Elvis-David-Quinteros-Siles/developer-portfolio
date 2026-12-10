@@ -13,7 +13,7 @@ export const projects = defineMessages({
     featured: "destacado",
     viewCase: "Ver caso completo",
     more: {
-      title: "Más proyectos",
+      title: "Índice de proyectos",
       ariaLabel: "Otros proyectos",
     },
     cardAriaLabel: (title: string) => `Ver detalle del proyecto ${title}`,
@@ -33,7 +33,7 @@ export const projects = defineMessages({
     featured: "featured",
     viewCase: "Read the full case",
     more: {
-      title: "More projects",
+      title: "Project index",
       ariaLabel: "Other projects",
     },
     cardAriaLabel: (title: string) => `View details of the ${title} project`,

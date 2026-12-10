@@ -22,7 +22,7 @@ export function CtaBand() {
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-32 -left-16 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(var(--ember-rgb)/0.14),transparent)]"
+          className="absolute -bottom-32 -left-16 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent2-rgb)/0.14),transparent)]"
         />
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
           <div>

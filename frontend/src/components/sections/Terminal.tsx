@@ -268,7 +268,7 @@ export function Terminal() {
       <p key={key} className="whitespace-pre-wrap break-all">
         {line.kind === "cmd" ? (
           <>
-            <span className="text-ember">❯ </span>
+            <span className="text-accent2">❯ </span>
             <span className="text-ink">{text}</span>
             {partial && !reduced && !interactive && (
               <span className="animate-blink text-accent" aria-hidden="true">
@@ -296,7 +296,7 @@ export function Terminal() {
   return (
     <section
       aria-label={msg.ariaLabel}
-      className="glow-accent w-full overflow-hidden rounded-xl2 border border-line-strong bg-[#0d0c0a]/95 shadow-2xl"
+      className="glow-accent w-full overflow-hidden rounded-xl2 border border-line-strong bg-[#0a0a14]/95 shadow-2xl"
       onClick={activate}
     >
       <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">

@@ -143,7 +143,7 @@ export function Navbar({ pathname }: { pathname: string }) {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollYProgress }}
-        className="absolute inset-x-0 top-16 h-0.5 origin-left bg-gradient-to-r from-accent to-ember"
+        className="absolute inset-x-0 top-16 h-0.5 origin-left bg-gradient-to-r from-accent to-accent2"
       />
 
       <AnimatePresence>

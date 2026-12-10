@@ -10,7 +10,7 @@ const badgeVariants = cva(
       variant: {
         default: "border-line bg-raised text-muted",
         accent: "border-accent/30 bg-accent/10 text-accent",
-        ember: "border-ember/30 bg-ember/10 text-ember",
+        accent2: "border-accent2/30 bg-accent2/10 text-accent2",
         success: "border-success/30 bg-success/10 text-success",
       },
     },

@@ -43,7 +43,7 @@ export function AnimeRecommender() {
 
   return (
     <section id="anime" aria-label={m.ariaLabel} className="relative scroll-mt-20 overflow-hidden bg-surface/30">
-      <ParallaxGlow tone="ember" className="-right-40 top-1/4" speed={0.3} />
+      <ParallaxGlow tone="accent2" className="-right-40 top-1/4" speed={0.3} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           size="md"
@@ -78,7 +78,7 @@ export function AnimeRecommender() {
 
           <Reveal delay={0.08}>
             <Card className="flex h-full flex-col p-6">
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-ember">{m.tryWith}</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent2">{m.tryWith}</p>
               <ul className="space-y-2">
                 {m.examples.map((example) => (
                   <li

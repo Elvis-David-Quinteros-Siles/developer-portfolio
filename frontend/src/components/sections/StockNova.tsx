@@ -88,11 +88,11 @@ export function StockNova() {
 
           <Reveal delay={0.08}>
             <Card className="flex h-full flex-col p-6">
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-ember">{t.common.architectureLabel}</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent2">{t.common.architectureLabel}</p>
               <pre className="overflow-x-auto rounded-lg border border-line-strong p-4 font-mono text-xs leading-relaxed text-ink">
                 {m.flow.join("\n")}
               </pre>
-              <p className="mt-6 mb-2 font-mono text-xs uppercase tracking-[0.2em] text-ember">{m.demoAccount}</p>
+              <p className="mt-6 mb-2 font-mono text-xs uppercase tracking-[0.2em] text-accent2">{m.demoAccount}</p>
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg border border-line-strong p-4 font-mono text-sm">
                 <dt className="text-muted">{m.user}</dt>
                 <dd className="text-ink select-all">{DEMO_EMAIL}</dd>

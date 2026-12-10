@@ -9,7 +9,7 @@ export default function NotFound({ pathname }: { pathname: string }) {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center px-4 pb-32 pt-40 sm:px-6">
-      <div className="w-full overflow-hidden rounded-xl2 border border-line-strong bg-[#0d0c0a]/95 shadow-2xl">
+      <div className="w-full overflow-hidden rounded-xl2 border border-line-strong bg-[#0a0a14]/95 shadow-2xl">
         <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
           <span className="size-2.5 rounded-full bg-[#ff5f57]" aria-hidden="true" />
           <span className="size-2.5 rounded-full bg-[#febc2e]" aria-hidden="true" />
@@ -18,14 +18,14 @@ export default function NotFound({ pathname }: { pathname: string }) {
         </div>
         <div className="space-y-1.5 p-5 font-mono text-[0.8rem] leading-relaxed">
           <p className="break-all">
-            <span className="text-ember">❯ </span>
+            <span className="text-accent2">❯ </span>
             <span className="text-ink">curl -i {pathname}</span>
           </p>
           <p className="text-muted">HTTP/1.1 404 Not Found</p>
           <p className="text-muted">content-type: application/problem+json</p>
           <p className="text-danger">404: route not found — try &apos;help&apos;</p>
           <p className="pt-2">
-            <span className="text-ember">❯ </span>
+            <span className="text-accent2">❯ </span>
             <span className="animate-blink text-accent" aria-hidden="true">
               ▍
             </span>

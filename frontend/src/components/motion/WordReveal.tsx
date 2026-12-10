@@ -17,6 +17,8 @@ interface WordRevealProps {
   highlight?: string;
   /** "mount" anima al cargar (hero); "view" al entrar en pantalla. */
   trigger?: "mount" | "view";
+  /** Con trigger "mount": espera a que sea true (p.ej. a que se abra la intro). */
+  ready?: boolean;
   stagger?: number;
 }
 
@@ -26,7 +28,13 @@ interface WordRevealProps {
  * y lectores de pantalla lo leen de una pieza) y no hay animación si el
  * usuario pide movimiento reducido.
  */
-export function WordReveal({ text, highlight, trigger = "view", stagger = 0.045 }: WordRevealProps) {
+export function WordReveal({
+  text,
+  highlight,
+  trigger = "view",
+  ready = true,
+  stagger = 0.045,
+}: WordRevealProps) {
   const reduced = useReducedMotion();
   const words = text.split(" ").filter(Boolean);
   const accent = highlight?.split(" ").filter(Boolean) ?? [];
@@ -57,7 +65,7 @@ export function WordReveal({ text, highlight, trigger = "view", stagger = 0.045 
 
   const animateProps =
     trigger === "mount"
-      ? { animate: "show" }
+      ? { animate: ready ? "show" : "hidden" }
       : { whileInView: "show", viewport: { once: true, margin: "-80px" } };
 
   return (

@@ -74,7 +74,7 @@ export function LiveSystemCard() {
       <div className="[perspective:1400px]">
         <motion.div
           style={reduced ? { rotateX: 10 } : { rotateX, rotateY }}
-          className="relative aspect-[1/0.92] rounded-[1.5rem] border border-line-strong bg-[#0d0c0a]/90 p-4 shadow-[0_40px_120px_-40px_rgb(var(--accent-rgb)/0.35)] [transform-style:preserve-3d] sm:p-6"
+          className="relative aspect-[1/0.92] rounded-[1.5rem] border border-line-strong bg-[#0a0a14]/90 p-4 shadow-[0_40px_120px_-40px_rgb(var(--accent-rgb)/0.35)] [transform-style:preserve-3d] sm:p-6"
         >
           <div aria-hidden="true" className="bg-blueprint absolute inset-0 rounded-[1.5rem] opacity-70" />
           <div className="relative size-full">

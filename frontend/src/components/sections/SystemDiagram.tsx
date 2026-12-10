@@ -65,7 +65,7 @@ function DiagramEdge({ d, label, lx, ly, animated = true, markerId }: EdgeProps)
       <path
         d={d}
         fill="none"
-        stroke={animated ? "rgb(var(--accent-rgb) / 0.55)" : "rgb(var(--ember-rgb) / 0.45)"}
+        stroke={animated ? "rgb(var(--accent-rgb) / 0.55)" : "rgb(var(--accent2-rgb) / 0.45)"}
         strokeWidth={1.5}
         strokeDasharray="6 6"
         className={animated ? "animate-flow" : undefined}
@@ -98,7 +98,7 @@ export function SystemDiagram() {
   const { title, description, caption, edges, nodes } = useI18n().t.systemDiagram;
 
   return (
-    <figure className="overflow-x-auto rounded-xl2 border border-line bg-[#0d0c0a]/80 p-4 sm:p-6">
+    <figure className="overflow-x-auto rounded-xl2 border border-line bg-[#0a0a14]/80 p-4 sm:p-6">
       <svg
         viewBox="0 0 960 330"
         role="img"

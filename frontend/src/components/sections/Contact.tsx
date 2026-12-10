@@ -130,7 +130,7 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
       aria-label={m.ariaLabel}
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
-      <ParallaxGlow tone="ember" className="bottom-0 left-1/2 -translate-x-1/2" speed={0.35} />
+      <ParallaxGlow tone="accent2" className="bottom-0 left-1/2 -translate-x-1/2" speed={0.35} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           eyebrow={m.eyebrow}

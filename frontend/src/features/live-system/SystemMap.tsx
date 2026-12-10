@@ -79,7 +79,7 @@ export function SystemMap({ probe, focus = null, className }: SystemMapProps) {
               strokeWidth={secondary ? 1 : 1.5}
               strokeDasharray={secondary ? "3 5" : "6 6"}
               stroke={
-                secondary ? "rgb(var(--ember-rgb) / 0.4)" : "rgb(var(--accent-rgb) / 0.55)"
+                secondary ? "rgb(var(--accent2-rgb) / 0.4)" : "rgb(var(--accent-rgb) / 0.55)"
               }
               className={cn(
                 "transition-opacity duration-500",
@@ -95,7 +95,7 @@ export function SystemMap({ probe, focus = null, className }: SystemMapProps) {
       {!reduced && probe && (
         <>
           <Packet key={`rest-${probe.checkedAt}`} path={REST_PATH} tone="accent" />
-          <Packet key={`gql-${probe.checkedAt}`} path={GRAPHQL_PATH} tone="ember" delay={0.15} />
+          <Packet key={`gql-${probe.checkedAt}`} path={GRAPHQL_PATH} tone="accent2" delay={0.15} />
         </>
       )}
 
@@ -160,7 +160,7 @@ function Packet({
   delay = 0,
 }: {
   path: readonly NodeId[];
-  tone: "accent" | "ember";
+  tone: "accent" | "accent2";
   delay?: number;
 }) {
   const left = path.map((id) => `${NODE_POSITIONS[id].x}%`);
@@ -168,7 +168,7 @@ function Packet({
   const color =
     tone === "accent"
       ? "bg-accent shadow-[0_0_14px_4px_rgb(var(--accent-rgb)/0.7)]"
-      : "bg-ember shadow-[0_0_14px_4px_rgb(var(--ember-rgb)/0.7)]";
+      : "bg-accent2 shadow-[0_0_14px_4px_rgb(var(--accent2-rgb)/0.7)]";
 
   return (
     <motion.span

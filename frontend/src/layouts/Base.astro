@@ -59,7 +59,21 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0b0a09" />
+    <script is:inline>
+      // Intro de arranque solo en la primera visita de la sesión y nunca con
+      // movimiento reducido (ver features/live-system/BootIntro.tsx).
+      try {
+        if (
+          sessionStorage.getItem("boot-intro-seen") ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.dataset.bootSeen = "1";
+        }
+      } catch (e) {
+        document.documentElement.dataset.bootSeen = "1";
+      }
+    </script>
+    <meta name="theme-color" content="#07070d" />
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

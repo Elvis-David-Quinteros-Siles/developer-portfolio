@@ -3,9 +3,11 @@ import { ArrowRight, FileDown, Github, Linkedin, MapPin } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
 import { CountUp } from "@/components/motion/CountUp";
+import { ParticleField } from "@/components/motion/ParticleField";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { StackMarquee } from "@/components/sections/StackMarquee";
 import { Button } from "@/components/ui/button";
+import { useBootReady } from "@/features/live-system/bootSignal";
 import { LiveSystemCard } from "@/features/live-system/LiveSystemCard";
 import { useExperience, useProfile, useProjects } from "@/hooks/usePortfolioData";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -38,6 +40,7 @@ export function Hero() {
   const { data: profile } = useProfile();
   const { data: experience } = useExperience();
   const { data: projects } = useProjects();
+  const bootReady = useBootReady();
 
   // Prueba social con cifras verificables: dos salen del SSO (CV) y dos se
   // calculan de los propios datos, así nunca quedan desactualizadas.
@@ -85,12 +88,13 @@ export function Hero() {
         style={reduced ? undefined : { y: glowY, scale: glowScale }}
         aria-hidden="true"
       />
+      <ParticleField className="opacity-80 [mask-image:radial-gradient(ellipse_80%_75%_at_60%_45%,black_40%,transparent_100%)]" />
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 pb-12 pt-28 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:pb-16 lg:pt-36">
         <motion.div
           variants={container}
           initial="hidden"
-          animate="show"
+          animate={bootReady ? "show" : "hidden"}
           style={reduced ? undefined : { y: copyY, opacity: copyOpacity }}
         >
           <motion.p
@@ -111,7 +115,7 @@ export function Hero() {
 
           <motion.h1 variants={item} className="text-ink">
             <span className="mb-4 flex items-center gap-3 text-base font-medium tracking-normal text-muted sm:text-lg">
-              <span className="rounded-full bg-gradient-to-br from-accent to-ember p-px">
+              <span className="rounded-full bg-gradient-to-br from-accent to-accent2 p-px">
                 <span className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-surface font-mono text-xs font-bold text-accent">
                   {profile.photo_url && !photoFailed ? (
                     <img
@@ -129,7 +133,12 @@ export function Hero() {
               {profile.full_name}
             </span>
             <span className="font-display block text-balance text-[3.1rem] leading-[0.98] sm:text-7xl xl:text-[5.25rem]">
-              <WordReveal text={m.promiseLead} highlight={m.promiseHighlight} trigger="mount" />
+              <WordReveal
+                text={m.promiseLead}
+                highlight={m.promiseHighlight}
+                trigger="mount"
+                ready={bootReady}
+              />
             </span>
           </motion.h1>
 
@@ -182,7 +191,7 @@ export function Hero() {
         <motion.div style={reduced ? undefined : { y: terminalY, scale: terminalScale }}>
           <motion.div
             initial={{ opacity: 0, y: 28, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            animate={bootReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 28, scale: 0.98 }}
             transition={{ duration: 0.7, delay: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
           >
             <LiveSystemCard />

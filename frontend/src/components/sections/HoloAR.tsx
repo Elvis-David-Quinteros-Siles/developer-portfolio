@@ -31,7 +31,7 @@ export function HoloAR() {
 
   return (
     <section id="holo" aria-label={m.ariaLabel} className="relative scroll-mt-20 overflow-hidden">
-      <ParallaxGlow tone="ember" className="-left-40 top-1/3" speed={0.3} />
+      <ParallaxGlow tone="accent2" className="-left-40 top-1/3" speed={0.3} />
       <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           size="md"
@@ -76,7 +76,7 @@ export function HoloAR() {
 
           <Reveal delay={0.08}>
             <Card className="flex h-full flex-col p-6">
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-ember">{m.scanCardStep}</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent2">{m.scanCardStep}</p>
               <div className="flex flex-1 items-center">
                 <img
                   src={HOLO_CARD_URL}

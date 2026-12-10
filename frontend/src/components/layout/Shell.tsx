@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { useSpotlight } from "@/hooks/useSpotlight";
 import type { Locale } from "@/i18n/config";
 import { I18nProvider, useI18n } from "@/i18n/I18nProvider";
@@ -40,6 +41,7 @@ export function Shell({ locale, pathname, seed, children }: ShellProps & { child
 function Frame({ pathname, children }: { pathname: string; children: ReactNode }) {
   const { t } = useI18n();
   useSpotlight();
+  useSmoothScroll();
   return (
     <>
       <a
