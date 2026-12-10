@@ -16,7 +16,7 @@ import ReactMarkdown from "react-markdown";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Parallax, ParallaxGlow } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
-import { SystemDiagram } from "@/components/sections/SystemDiagram";
+import { Terminal } from "@/components/sections/Terminal";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useArchitectureTopics } from "@/hooks/usePortfolioData";
@@ -94,10 +94,8 @@ export function Architecture() {
           description={architecture.heading.description}
         />
 
-        <Reveal className="mb-14">
-          <Parallax speed={0.05}>
-            <SystemDiagram />
-          </Parallax>
+        <Reveal className="mx-auto mb-14 max-w-3xl">
+          <Terminal />
         </Reveal>
 
         <div className="space-y-12">

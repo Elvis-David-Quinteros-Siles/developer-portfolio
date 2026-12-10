@@ -5,8 +5,8 @@ import { useMemo, useRef, useState } from "react";
 import { CountUp } from "@/components/motion/CountUp";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { StackMarquee } from "@/components/sections/StackMarquee";
-import { Terminal } from "@/components/sections/Terminal";
 import { Button } from "@/components/ui/button";
+import { LiveSystemCard } from "@/features/live-system/LiveSystemCard";
 import { useExperience, useProfile, useProjects } from "@/hooks/usePortfolioData";
 import { useI18n } from "@/i18n/I18nProvider";
 import { initials } from "@/lib/utils";
@@ -185,7 +185,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
           >
-            <Terminal />
+            <LiveSystemCard />
           </motion.div>
         </motion.div>
       </div>

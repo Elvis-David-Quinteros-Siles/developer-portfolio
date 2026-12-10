@@ -30,6 +30,44 @@ tags:
     description: API documentation
 
 paths:
+  /status:
+    get:
+      tags: [system]
+      summary: Live health snapshot (public, not cached)
+      description: >
+        Reaching this endpoint proves nginx, gateway and go-api are serving;
+        PostgreSQL is probed with a ping. Always answers 200 with per-service
+        status so clients can show a degraded component. The same timings are
+        sent in the Server-Timing header.
+      operationId: getStatus
+      responses:
+        "200":
+          description: Snapshot of the system
+          headers:
+            Server-Timing:
+              schema: { type: string, example: "db;dur=0.84, app;dur=0.91" }
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [services, server_ms, checked_at]
+                        properties:
+                          services:
+                            type: object
+                            additionalProperties:
+                              type: object
+                              required: [status]
+                              properties:
+                                status: { type: string, enum: [up, down] }
+                                latency_ms: { type: number, format: double }
+                          server_ms: { type: number, format: double }
+                          checked_at: { type: string, format: date-time }
+
   /profile:
     get:
       tags: [content]

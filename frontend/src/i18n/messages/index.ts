@@ -16,6 +16,7 @@ import { holo } from "@/i18n/messages/holo";
 import { lab } from "@/i18n/messages/lab";
 import { languages } from "@/i18n/messages/languages";
 import { layout } from "@/i18n/messages/layout";
+import { liveSystem } from "@/i18n/messages/liveSystem";
 import { notFound } from "@/i18n/messages/notFound";
 import { pages } from "@/i18n/messages/pages";
 import { projectDetail } from "@/i18n/messages/projectDetail";
@@ -49,6 +50,7 @@ const catalogs = {
   lab,
   languages,
   layout,
+  liveSystem,
   notFound,
   pages,
   projectDetail,

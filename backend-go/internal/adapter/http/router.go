@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"log/slog"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -29,6 +30,9 @@ func NewRouter(h *Handlers, log *slog.Logger, jwtSecret string) *gin.Engine {
 
 	v1 := r.Group("/api/v1")
 	{
+		// Public live snapshot for the frontend's "live system" view.
+		v1.GET("/status", NewStatusHandler(h.pool, time.Now))
+
 		// Content reads are localized: ?lang= → Content-Language (docs/I18N-CONTENT.md).
 		content := v1.Group("", Localize())
 		{
