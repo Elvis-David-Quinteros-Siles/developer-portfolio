@@ -54,11 +54,27 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
-<html lang={meta.htmlLang} class="dark">
+<html lang={meta.htmlLang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>
+      // Tema antes del primer pintado (sin destello): elección guardada o, si
+      // no hay, la del sistema. Ver src/lib/theme.ts para los cambios.
+      (function () {
+        var t;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        var r = document.documentElement;
+        r.dataset.theme = t;
+        r.style.colorScheme = t;
+      })();
+    </script>
     <script is:inline>
       // Intro de arranque solo en la primera visita de la sesión y nunca con
       // movimiento reducido (ver features/live-system/BootIntro.tsx).
@@ -74,6 +90,10 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
       }
     </script>
     <meta name="theme-color" content="#07070d" />
+    <script is:inline>
+      document.querySelector('meta[name="theme-color"]').content =
+        document.documentElement.dataset.theme === "light" ? "#f6f5fb" : "#07070d";
+    </script>
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

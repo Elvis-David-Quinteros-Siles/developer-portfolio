@@ -35,6 +35,10 @@ export const layout = defineMessages({
       ariaLabel: "Idioma",
       switchTo: (language: string) => `Ver esta página en ${language}`,
     },
+    themeToggle: {
+      toLight: "Cambiar a modo claro",
+      toDark: "Cambiar a modo oscuro",
+    },
     footer: {
       builtWith:
         "React · Go · Django · GraphQL · PostgreSQL · Docker — diseñado y construido desde cero",
@@ -73,6 +77,10 @@ export const layout = defineMessages({
     languageSwitcher: {
       ariaLabel: "Language",
       switchTo: (language: string) => `View this page in ${language}`,
+    },
+    themeToggle: {
+      toLight: "Switch to light mode",
+      toDark: "Switch to dark mode",
     },
     footer: {
       builtWith: "React · Go · Django · GraphQL · PostgreSQL · Docker — designed and built from scratch",

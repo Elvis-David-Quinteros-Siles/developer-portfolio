@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 
+import { THEME_EVENT } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 interface Particle {
@@ -61,9 +62,18 @@ export function ParticleField({ className }: { className?: string }) {
     if (!canvas || !ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const FROM = readRgb("--accent-rgb", [124, 92, 255]);
-    const TO = readRgb("--accent2-rgb", [34, 211, 238]);
-    const MAGENTA = readRgb("--magenta-rgb", [244, 114, 182]);
+    // Colores del tema activo; se releen al cambiar de tema (THEME_EVENT)
+    let FROM: RGB = [124, 92, 255];
+    let TO: RGB = [34, 211, 238];
+    let MAGENTA: RGB = [244, 114, 182];
+    let CORE: RGB = [255, 255, 255];
+    const readPalette = () => {
+      FROM = readRgb("--accent-rgb", FROM);
+      TO = readRgb("--accent2-rgb", TO);
+      MAGENTA = readRgb("--magenta-rgb", MAGENTA);
+      CORE = readRgb("--glow-core-rgb", CORE);
+    };
+    readPalette();
     const mix = (t: number) =>
       [0, 1, 2].map((i) => Math.round(FROM[i]! + (TO[i]! - FROM[i]!) * t)) as RGB;
     const small = window.matchMedia("(max-width: 640px)").matches;
@@ -154,7 +164,7 @@ export function ParticleField({ className }: { className?: string }) {
         const x = a.sx + (b.sx - a.sx) * pulse.t;
         const y = a.sy + (b.sy - a.sy) * pulse.t;
         const glow = ctx.createRadialGradient(x, y, 0, x, y, 7);
-        glow.addColorStop(0, "rgba(255,255,255,0.95)");
+        glow.addColorStop(0, `rgba(${CORE.join(",")},0.95)`);
         glow.addColorStop(0.4, `rgba(${TO.join(",")},0.55)`);
         glow.addColorStop(1, `rgba(${TO.join(",")},0)`);
         ctx.fillStyle = glow;
@@ -200,6 +210,10 @@ export function ParticleField({ className }: { className?: string }) {
       targetTiltX = 0.38 + (e.clientY / window.innerHeight - 0.5) * 0.3;
     };
     const onVisibility = () => (document.hidden ? stop() : start());
+    const onTheme = () => {
+      readPalette();
+      if (!running) draw();
+    };
 
     const resizeObserver = new ResizeObserver(() => {
       resize();
@@ -214,6 +228,7 @@ export function ParticleField({ className }: { className?: string }) {
     io.observe(canvas);
     window.addEventListener("pointermove", onPointer, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener(THEME_EVENT, onTheme);
 
     resize();
     draw();
@@ -225,6 +240,7 @@ export function ParticleField({ className }: { className?: string }) {
       io.disconnect();
       window.removeEventListener("pointermove", onPointer);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener(THEME_EVENT, onTheme);
     };
   }, []);
 

@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* `dark:` sigue al tema activo (data-theme en <html>), no solo al sistema */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ----------------------------------------------------------------------------
  * Design tokens — sistema propio dark-first (paleta aurora eléctrica)
  * -------------------------------------------------------------------------- */
@@ -65,9 +68,89 @@
  * `shadow-[0_0_24px_rgb(var(--accent-rgb)/0.5)]`. Cambiar la paleta es
  * cambiar estas dos líneas y los tokens de arriba. */
 :root {
+  color-scheme: dark;
   --accent-rgb: 124 92 255;
   --accent2-rgb: 34 211 238;
   --magenta-rgb: 244 114 182;
+  /* Núcleo de los pulsos de luz de las partículas */
+  --glow-core-rgb: 255 255 255;
+  /* Sombras de elevación (negras en oscuro, tinta violeta suave en claro) */
+  --shadow-rgb: 0 0 0;
+  --shadow-alpha: 0.8;
+  /* Intensidades de efectos que en claro deben bajar para no ensuciar */
+  --grain-opacity: 0.035;
+  --aurora-opacity: 0.55;
+  --selection-ink: #fff;
+}
+
+/* ----------------------------------------------------------------------------
+ * Tema claro — "aurora sobre papel"
+ * Mismo ADN que el oscuro (violeta de acción, cian secundario, magenta de
+ * detalle) pero recalibrado, no invertido: fondo blanco lavanda en vez de
+ * blanco puro (menos fatiga), superficies que se elevan hacia el blanco, y
+ * acentos oscurecidos hasta AA 4.5:1 sobre bg/surface/raised/sunken.
+ * -------------------------------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f6f5fb;
+  --color-surface: #ffffff;
+  --color-raised: #efeef8;
+  --color-overlay: #e6e4f3;
+  --color-sunken: #eeedf6;
+
+  --color-line: rgb(19 18 43 / 0.09);
+  --color-line-strong: rgb(19 18 43 / 0.17);
+
+  --color-ink: #13122b;
+  --color-muted: #4a4968;
+  --color-faint: #5f5e7e;
+
+  --color-accent: #5530d9;
+  --color-accent-dim: #4426c7;
+  --color-violet: #6242f5;
+  --color-accent2: #0b6b85;
+  --color-magenta: #be185d;
+  --color-on-accent: #ffffff;
+
+  --color-success: #036b4e;
+  --color-danger: #c81e1e;
+  --color-warning: #a14b06;
+
+  --accent-rgb: 98 66 245;
+  --accent2-rgb: 8 145 178;
+  --magenta-rgb: 219 39 119;
+  --glow-core-rgb: 98 66 245;
+  --shadow-rgb: 40 30 90;
+  --shadow-alpha: 0.22;
+  --grain-opacity: 0.025;
+  --aurora-opacity: 0.4;
+  --selection-ink: var(--color-ink);
+  --btn-halo: 0.45;
+  --btn-halo-hover: 0.55;
+}
+
+/* Cambio de tema: sin View Transitions, se congelan las transiciones durante
+ * el cambio para que cada componente no anime su color por separado. */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Con View Transitions: el tema nuevo se revela en círculo desde el botón. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0%)); }
+  to { clip-path: circle(var(--vt-r, 150%) at var(--vt-x, 50%) var(--vt-y, 0%)); }
 }
 
 /* ----------------------------------------------------------------------------
@@ -114,7 +197,7 @@ body::after {
   inset: 0;
   z-index: 100;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -135,7 +218,7 @@ button:not(:disabled),
 
 ::selection {
   background: rgb(var(--accent-rgb) / 0.3);
-  color: #fff;
+  color: var(--selection-ink);
 }
 
 /* outline-color pre-cargado: transition-colors la incluye, y sin esto el ring
@@ -215,7 +298,7 @@ button:not(:disabled),
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     inset 0 -1px 0 rgb(0 0 0 / 0.2),
-    0 10px 30px -10px rgb(var(--accent-rgb) / 0.8),
+    0 10px 30px -10px rgb(var(--accent-rgb) / var(--btn-halo, 0.8)),
     0 0 0 1px rgb(var(--accent-rgb) / 0.5);
 }
 .btn-glow:hover {
@@ -223,7 +306,7 @@ button:not(:disabled),
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     inset 0 -1px 0 rgb(0 0 0 / 0.2),
-    0 14px 40px -8px rgb(var(--accent-rgb) / 0.9),
+    0 14px 40px -8px rgb(var(--accent-rgb) / var(--btn-halo-hover, 0.9)),
     0 0 0 1px rgb(var(--accent2-rgb) / 0.5);
 }
 
@@ -300,7 +383,7 @@ button:not(:disabled),
   height: 120%;
   pointer-events: none;
   filter: blur(80px);
-  opacity: 0.55;
+  opacity: var(--aurora-opacity);
 }
 .aurora::before,
 .aurora::after {

@@ -117,7 +117,7 @@ export function SystemMap({ probe, focus = null, className }: SystemMapProps) {
           >
             <div
               className={cn(
-                "min-w-[5.5rem] rounded-xl border bg-surface/95 px-3 py-2 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.8)] backdrop-blur sm:min-w-[7rem]",
+                "min-w-[5.5rem] rounded-xl border bg-surface/95 px-3 py-2 shadow-[0_10px_30px_-12px_rgb(var(--shadow-rgb)/var(--shadow-alpha))] backdrop-blur sm:min-w-[7rem]",
                 focused
                   ? "border-accent shadow-[0_0_0_1px_rgb(var(--accent-rgb)/0.6),0_0_40px_-6px_rgb(var(--accent-rgb)/0.6)]"
                   : id === "client"

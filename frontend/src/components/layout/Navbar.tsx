@@ -9,6 +9,8 @@ import type { Messages } from "@/i18n/messages";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/store/ui";
 
+import { ThemeToggle } from "./ThemeToggle";
+
 type NavLinkKey = keyof Messages["layout"]["nav"]["links"];
 
 /**
@@ -111,6 +113,7 @@ export function Navbar({ pathname }: { pathname: string }) {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <LanguageSwitcher pathname={pathname} />
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <a href={nav.cvHref} download aria-label={nav.cvAriaLabel}>
