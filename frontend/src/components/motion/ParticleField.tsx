@@ -18,13 +18,14 @@ interface Pulse {
   speed: number;
 }
 
-// Paleta aurora en RGB (coincide con los tokens de index.css)
-const VIOLET = [124, 92, 255] as const;
-const CYAN = [34, 211, 238] as const;
-const MAGENTA = [244, 114, 182] as const;
+type RGB = [number, number, number];
 
-const mix = (t: number) =>
-  [0, 1, 2].map((i) => Math.round(VIOLET[i]! + (CYAN[i]! - VIOLET[i]!) * t)) as [number, number, number];
+/** Lee un token "R G B" de index.css (--accent-rgb…) para seguir la paleta. */
+function readRgb(name: string, fallback: RGB): RGB {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const parts = raw.split(/\s+/).map(Number);
+  return parts.length === 3 && parts.every(Number.isFinite) ? (parts as RGB) : fallback;
+}
 
 /** Nube con forma de galaxia achatada: densa en el centro, abierta en los bordes. */
 function createParticles(count: number): Particle[] {
@@ -60,6 +61,11 @@ export function ParticleField({ className }: { className?: string }) {
     if (!canvas || !ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const FROM = readRgb("--accent-rgb", [124, 92, 255]);
+    const TO = readRgb("--accent2-rgb", [34, 211, 238]);
+    const MAGENTA = readRgb("--magenta-rgb", [244, 114, 182]);
+    const mix = (t: number) =>
+      [0, 1, 2].map((i) => Math.round(FROM[i]! + (TO[i]! - FROM[i]!) * t)) as RGB;
     const small = window.matchMedia("(max-width: 640px)").matches;
     const particles = createParticles(small ? 70 : 130);
     const pulses: Pulse[] = [];
@@ -148,9 +154,9 @@ export function ParticleField({ className }: { className?: string }) {
         const x = a.sx + (b.sx - a.sx) * pulse.t;
         const y = a.sy + (b.sy - a.sy) * pulse.t;
         const glow = ctx.createRadialGradient(x, y, 0, x, y, 7);
-        glow.addColorStop(0, "rgba(236,235,255,0.95)");
-        glow.addColorStop(0.4, `rgba(${CYAN.join(",")},0.55)`);
-        glow.addColorStop(1, "rgba(34,211,238,0)");
+        glow.addColorStop(0, "rgba(255,255,255,0.95)");
+        glow.addColorStop(0.4, `rgba(${TO.join(",")},0.55)`);
+        glow.addColorStop(1, `rgba(${TO.join(",")},0)`);
         ctx.fillStyle = glow;
         ctx.beginPath();
         ctx.arc(x, y, 7, 0, Math.PI * 2);

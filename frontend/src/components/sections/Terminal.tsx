@@ -296,7 +296,7 @@ export function Terminal() {
   return (
     <section
       aria-label={msg.ariaLabel}
-      className="glow-accent w-full overflow-hidden rounded-xl2 border border-line-strong bg-[#0a0a14]/95 shadow-2xl"
+      className="glow-accent w-full overflow-hidden rounded-xl2 border border-line-strong bg-sunken/95 shadow-2xl"
       onClick={activate}
     >
       <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">

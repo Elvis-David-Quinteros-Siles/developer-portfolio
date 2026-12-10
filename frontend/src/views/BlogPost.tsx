@@ -69,7 +69,7 @@ export default function BlogPost({ slug, post }: { slug: string; post?: Post }) 
           />
         )}
 
-        <div className="prose prose-invert mt-10 max-w-none prose-headings:tracking-tight prose-h2:mt-10 prose-a:text-accent prose-blockquote:border-l-accent prose-blockquote:text-muted prose-strong:text-ink prose-code:rounded prose-code:bg-raised prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-[0.85em] prose-code:text-accent prose-code:before:content-none prose-code:after:content-none prose-pre:border prose-pre:border-line prose-pre:bg-[#0a0a14]">
+        <div className="prose prose-invert mt-10 max-w-none prose-headings:tracking-tight prose-h2:mt-10 prose-a:text-accent prose-blockquote:border-l-accent prose-blockquote:text-muted prose-strong:text-ink prose-code:rounded prose-code:bg-raised prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-[0.85em] prose-code:text-accent prose-code:before:content-none prose-code:after:content-none prose-pre:border prose-pre:border-line prose-pre:bg-sunken">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
         </div>
       </Reveal>

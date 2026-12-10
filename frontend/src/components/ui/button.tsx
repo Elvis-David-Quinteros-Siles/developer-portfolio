@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "btn-glow text-white font-semibold",
+          "btn-glow text-on-accent font-semibold",
         outline:
           "border border-line-strong bg-surface/60 text-ink hover:border-accent/50 hover:bg-raised",
         ghost: "text-muted hover:text-ink hover:bg-raised",

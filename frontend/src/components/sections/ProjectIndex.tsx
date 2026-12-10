@@ -65,7 +65,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
                   className="size-14 shrink-0 rounded-lg border border-line object-cover md:hidden"
                 />
                 <span className="min-w-0">
-                  <span className="font-display block text-balance text-2xl leading-tight text-ink transition-[color,transform] duration-500 group-hover:text-transparent group-hover:[background:linear-gradient(100deg,#8b6cff,#22d3ee)_text] motion-safe:group-hover:translate-x-2 sm:text-4xl lg:text-[2.75rem]">
+                  <span className="font-display block text-balance text-2xl leading-tight text-ink transition-[color,transform] duration-500 group-hover:text-transparent group-hover:[background:linear-gradient(100deg,var(--color-violet),var(--color-accent2))_text] motion-safe:group-hover:translate-x-2 sm:text-4xl lg:text-[2.75rem]">
                     {project.title}
                   </span>
                   <span className="mt-2 flex flex-wrap items-center gap-2">

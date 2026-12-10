@@ -98,7 +98,7 @@ export function SystemDiagram() {
   const { title, description, caption, edges, nodes } = useI18n().t.systemDiagram;
 
   return (
-    <figure className="overflow-x-auto rounded-xl2 border border-line bg-[#0a0a14]/80 p-4 sm:p-6">
+    <figure className="overflow-x-auto rounded-xl2 border border-line bg-sunken/80 p-4 sm:p-6">
       <svg
         viewBox="0 0 960 330"
         role="img"

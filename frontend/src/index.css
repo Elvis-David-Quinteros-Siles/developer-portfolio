@@ -20,6 +20,8 @@
   --color-surface: #0e0e19;
   --color-raised: #151524;
   --color-overlay: #1c1c2e;
+  /* Hundido: fondo de terminal, escenarios del mapa y bloques de código */
+  --color-sunken: #0a0a14;
 
   /* Bordes 1px con transparencia lavanda */
   --color-line: rgb(236 235 255 / 0.08);
@@ -37,6 +39,8 @@
   --color-violet: #7c5cff;
   --color-accent2: #22d3ee;
   --color-magenta: #f472b6;
+  /* Texto sobre el color de acción (botón primario) */
+  --color-on-accent: #ffffff;
 
   /* Estado */
   --color-success: #34d399;
@@ -155,12 +159,12 @@ button:not(:disabled),
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #24243a;
+  background: var(--color-overlay);
   border-radius: 8px;
   border: 2px solid var(--color-bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #34345a;
+  background: var(--color-line-strong);
 }
 
 /* ----------------------------------------------------------------------------
@@ -170,15 +174,15 @@ button:not(:disabled),
 /* Grid de fondo tipo blueprint, desvanecido radialmente */
 .bg-blueprint {
   background-image:
-    linear-gradient(rgb(236 235 255 / 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(236 235 255 / 0.03) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--color-ink) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 3%, transparent) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
 }
 
 /* Navbar / paneles con glass */
 .glass {
-  background: rgb(7 7 13 / 0.82);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
@@ -193,7 +197,7 @@ button:not(:disabled),
 }
 .font-display em {
   font-style: italic;
-  background: linear-gradient(100deg, #8b6cff, #b49cff 35%, var(--color-accent2) 75%, #7dd3fc);
+  background: linear-gradient(100deg, var(--color-violet), var(--color-accent) 35%, var(--color-accent2) 80%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -202,7 +206,12 @@ button:not(:disabled),
 
 /* Botón primario: violeta eléctrico con brillo superior y halo de color */
 .btn-glow {
-  background-image: linear-gradient(180deg, #9277ff 0%, var(--color-violet) 50%, #6343f0 100%);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-violet) 82%, white) 0%,
+    var(--color-violet) 50%,
+    color-mix(in srgb, var(--color-violet) 82%, black) 100%
+  );
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     inset 0 -1px 0 rgb(0 0 0 / 0.2),
@@ -225,7 +234,7 @@ button:not(:disabled),
 
 /* Texto con gradiente violeta→cian */
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-violet), #a78bfa 40%, var(--color-accent2));
+  background: linear-gradient(100deg, var(--color-violet), var(--color-accent) 40%, var(--color-accent2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

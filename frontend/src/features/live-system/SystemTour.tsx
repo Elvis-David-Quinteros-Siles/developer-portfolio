@@ -100,7 +100,7 @@ export function SystemTour() {
         <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
             {/* Escenario con cámara */}
-            <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[min(100%,58svh)] overflow-hidden rounded-[1.5rem] border border-line-strong bg-[#0a0a14] lg:max-w-none">
+            <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[min(100%,58svh)] overflow-hidden rounded-[1.5rem] border border-line-strong bg-sunken lg:max-w-none">
               <div className="bg-blueprint absolute inset-0 opacity-70" />
               <div
                 className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(var(--accent-rgb)/0.10),transparent)]"
@@ -112,7 +112,7 @@ export function SystemTour() {
               >
                 <SystemMap probe={probe} focus={step} />
               </motion.div>
-              <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] shadow-[inset_0_0_80px_30px_#0a0a14]" />
+              <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] shadow-[inset_0_0_80px_30px_var(--color-sunken)]" />
             </div>
 
             {/* Panel de lectura */}
