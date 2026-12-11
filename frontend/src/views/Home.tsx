@@ -1,10 +1,9 @@
 import { StickyCta } from "@/components/layout/StickyCta";
 import { About } from "@/components/sections/About";
 import { Architecture } from "@/components/sections/Architecture";
-import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
+import { Credentials } from "@/components/sections/Credentials";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Lab } from "@/components/sections/Lab";
@@ -34,8 +33,7 @@ export default function Home() {
       <Skills />
       <Architecture />
       <About />
-      <Certifications />
-      <Education />
+      <Credentials />
       <Contact />
       <StickyCta />
     </>

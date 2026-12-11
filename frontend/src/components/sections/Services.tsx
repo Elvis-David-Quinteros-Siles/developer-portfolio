@@ -40,8 +40,17 @@ export function Services() {
               <Reveal key={key} delay={i * 0.06} className={cn("h-full", wide && "md:col-span-2")}>
                 <a
                   href={href(to)}
-                  className="spotlight group flex h-full flex-col overflow-hidden rounded-xl2 border border-line bg-surface p-7 transition-colors duration-300 hover:border-accent/40 sm:p-8"
+                  className="spotlight group relative isolate flex h-full flex-col overflow-hidden rounded-xl2 border border-line bg-surface p-7 transition-colors duration-300 hover:border-accent/40 sm:p-8"
                 >
+                  {/* Numeral editorial: llena el lado vacío de las tarjetas anchas sin añadir texto */}
+                  {wide && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-8 top-1/2 -z-10 hidden -translate-y-1/2 select-none font-display text-[10rem] leading-none text-transparent transition-colors duration-500 [-webkit-text-stroke:1px_var(--color-line-strong)] group-hover:[-webkit-text-stroke:1px_rgb(var(--accent-rgb)/0.45)] md:block lg:text-[11rem]"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  )}
                   <div className="flex items-start justify-between">
                     <span className="flex size-12 items-center justify-center rounded-xl border border-accent/25 bg-gradient-to-br from-accent/20 to-accent2/5 text-accent">
                       <Icon className="size-5" aria-hidden="true" />

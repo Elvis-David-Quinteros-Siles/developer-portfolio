@@ -32,24 +32,41 @@ export function SectionHeading({
   size = "lg",
 }: SectionHeadingProps) {
   const { index, label } = splitEyebrow(eyebrow);
+  // En escritorio, el titular y la entradilla van lado a lado (composición
+  // editorial): llena el ancho y la página gana ritmo y altura.
+  const split = size === "lg" && Boolean(description);
 
   return (
-    <Reveal className={cn("relative mb-14 max-w-3xl", className)}>
-      <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
-        {index && <span className="text-accent">{index}</span>}
-        <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-accent to-transparent" />
-        <span className="text-muted">{label}</span>
-      </p>
-      <h2
-        className={cn(
-          "font-display text-balance leading-[1.02] text-ink",
-          size === "lg" ? "text-[2.6rem] sm:text-6xl" : "text-4xl sm:text-5xl",
-        )}
-      >
-        <WordReveal text={title} />
-      </h2>
+    <Reveal
+      className={cn(
+        "relative mb-12 max-w-3xl lg:mb-14",
+        split &&
+          "lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-x-16",
+        className,
+      )}
+    >
+      <div>
+        <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
+          {index && <span className="text-accent">{index}</span>}
+          <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-accent to-transparent" />
+          <span className="text-muted">{label}</span>
+        </p>
+        <h2
+          className={cn(
+            "font-display text-balance leading-[1.02] text-ink",
+            size === "lg" ? "text-[2.6rem] sm:text-6xl" : "text-4xl sm:text-5xl",
+          )}
+        >
+          <WordReveal text={title} />
+        </h2>
+      </div>
       {description && (
-        <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted">
+        <p
+          className={cn(
+            "mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted",
+            split && "lg:mt-0 lg:border-l lg:border-line-strong lg:pb-1.5 lg:pl-8 lg:text-[1.05rem]",
+          )}
+        >
           {description}
         </p>
       )}

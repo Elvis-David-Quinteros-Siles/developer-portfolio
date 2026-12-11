@@ -9,7 +9,7 @@ export function Languages() {
   const { title, items } = t.languages;
 
   return (
-    <Reveal className="mt-14">
+    <Reveal className="mt-12">
       <h3 className="flex items-center gap-2 font-mono text-sm text-accent2">
         <LanguagesIcon className="size-4" aria-hidden="true" />
         {title}

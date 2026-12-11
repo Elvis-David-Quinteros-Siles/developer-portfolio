@@ -4,7 +4,7 @@ import { defineMessages } from "@/i18n/define";
 export const contact = defineMessages({
   es: {
     ariaLabel: "Contacto",
-    eyebrow: "09 · contacto",
+    eyebrow: "08 · contacto",
     title: "Construyamos algo que dure",
     description:
       "¿Un proyecto, una vacante o una duda de arquitectura? Respondo en menos de 48h.",
@@ -47,7 +47,7 @@ export const contact = defineMessages({
   },
   en: {
     ariaLabel: "Contact",
-    eyebrow: "09 · contact",
+    eyebrow: "08 · contact",
     title: "Let's build something that lasts",
     description:
       "A project, a job opening or an architecture question? I reply within 48 hours.",

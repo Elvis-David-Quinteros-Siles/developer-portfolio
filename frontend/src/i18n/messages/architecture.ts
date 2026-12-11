@@ -7,13 +7,15 @@ export const architecture = defineMessages({
       eyebrow: "05 · arquitectura",
       title: "Arquitectura de software",
       description:
-        "No es teoría: este portfolio corre sobre estos principios. El diagrama de abajo es el sistema real que está sirviendo esta página.",
+        "No es teoría: este portfolio corre sobre estos principios. Elige un patrón y mira dónde vive en el código que sirve esta página.",
     },
     categories: {
       patterns: "Patrones",
       infra: "Infraestructura",
       observability: "Observabilidad",
     },
+    listAriaLabel: "Patrones y prácticas de arquitectura",
+    inPractice: "Aplicado aquí",
   },
   en: {
     ariaLabel: "Architecture",
@@ -21,12 +23,14 @@ export const architecture = defineMessages({
       eyebrow: "05 · architecture",
       title: "Software architecture",
       description:
-        "Not theory: this portfolio runs on these principles. The diagram below is the actual system serving this page.",
+        "Not theory: this portfolio runs on these principles. Pick a pattern and see where it lives in the code serving this page.",
     },
     categories: {
       patterns: "Patterns",
       infra: "Infrastructure",
       observability: "Observability",
     },
+    listAriaLabel: "Architecture patterns and practices",
+    inPractice: "Applied here",
   },
 });
