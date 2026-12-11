@@ -51,7 +51,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
               aria-label={t.projects.cardAriaLabel(project.title)}
               onPointerEnter={(e) => e.pointerType === "mouse" && setActive(project)}
               onFocus={() => setActive(null)}
-              className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-6 transition-colors sm:gap-8 sm:py-8"
+              className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-5 transition-colors sm:gap-8 sm:py-6"
             >
               <span className="font-mono text-xs text-faint transition-colors group-hover:text-accent">
                 {String(i + 1).padStart(2, "0")}
@@ -65,10 +65,10 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
                   className="size-14 shrink-0 rounded-lg border border-line object-cover md:hidden"
                 />
                 <span className="min-w-0">
-                  <span className="font-display block text-balance text-2xl leading-tight text-ink transition-[color,transform] duration-500 group-hover:text-transparent group-hover:[background:linear-gradient(100deg,var(--color-violet),var(--color-accent2))_text] motion-safe:group-hover:translate-x-2 sm:text-4xl lg:text-[2.75rem]">
+                  <span className="font-display block text-balance text-2xl leading-tight text-ink transition-[color,transform] duration-500 group-hover:text-transparent group-hover:[background:linear-gradient(100deg,var(--color-violet),var(--color-accent2))_text] motion-safe:group-hover:translate-x-2 sm:text-[2rem] lg:text-[2.35rem]">
                     {project.title}
                   </span>
-                  <span className="mt-2 flex flex-wrap items-center gap-2">
+                  <span className="mt-1.5 flex flex-wrap items-center gap-2">
                     {project.featured && <Badge variant="accent">{t.projects.featured}</Badge>}
                     <span className="truncate font-mono text-[0.7rem] text-faint">
                       {project.stack.slice(0, 4).join(" · ")}

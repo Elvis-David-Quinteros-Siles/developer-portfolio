@@ -189,7 +189,11 @@ export function Hero() {
           </motion.p>
         </motion.div>
 
-        <motion.div style={reduced ? undefined : { y: terminalY, scale: terminalScale }}>
+        {/* En móvil el mapa vive solo en el recorrido (justo debajo): aquí sería un duplicado */}
+        <motion.div
+          className="hidden lg:block"
+          style={reduced ? undefined : { y: terminalY, scale: terminalScale }}
+        >
           <motion.div
             initial={{ opacity: 0, y: 28, scale: 0.98 }}
             animate={bootReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 28, scale: 0.98 }}

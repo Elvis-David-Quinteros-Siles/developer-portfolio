@@ -1,30 +1,20 @@
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "framer-motion";
-import { ArrowDown } from "lucide-react";
-import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { Pause, Play } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { formatMs, type SystemProbe } from "@/features/live-system/probe";
 import { SystemMap } from "@/features/live-system/SystemMap";
 import { NODE_POSITIONS, TOUR_STEPS, type TourStep } from "@/features/live-system/topology";
 import { useLiveSystem } from "@/features/live-system/useLiveSystem";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 
 /** Escala de la "cámara" al enfocar un nodo. */
 const ZOOM = 1.3;
-/**
- * Altura de scroll por paso (vh). 58 deja leer cada paso sin que el recorrido
- * se haga eterno (7 pasos ≈ 4 pantallas, antes ≈ 5,6), y la cola corta evita
- * el hueco vacío al soltar el mapa.
- */
-const STEP_VH = 58;
-const TAIL_VH = 15;
+/** Tiempo de lectura por paso en reproducción automática. */
+const STEP_MS = 6500;
 
 /** Centro de la cámara para cada paso (redis encuadra también a celery). */
 function cameraTarget(step: TourStep) {
@@ -53,140 +43,201 @@ function stepMetric(step: TourStep, probe?: SystemProbe): number | null | undefi
   }
 }
 
+const STATE_DOT = {
+  up: "bg-success",
+  down: "bg-danger",
+  unmeasured: "border border-faint",
+} as const;
+
 /**
- * Recorrido con scroll: el mapa queda fijo y la cámara entra en cada servicio
- * mientras el panel cuenta qué hace, qué demuestra y qué se midió. Todo el
- * texto está también en una lista sr-only para lectores de pantalla.
+ * Explorador del sistema: el mapa con cámara a la izquierda y los servicios a
+ * la derecha como pestañas verticales; la activa se despliega con qué hace,
+ * qué demuestra y qué se midió. Antes era un scrollytelling de ~4,6 pantallas
+ * que se interponía entre el hero y el resto; ahora cabe en una y avanza solo
+ * mientras está a la vista (pausa al interactuar o con movimiento reducido).
  */
 export function SystemTour() {
-  const { t, href } = useI18n();
+  const { t } = useI18n();
   const m = t.liveSystem;
   const tour = m.tour;
   const reduced = useReducedMotion();
   const { data: probe } = useLiveSystem();
 
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const next = Math.min(TOUR_STEPS.length - 1, Math.max(0, Math.floor(p * TOUR_STEPS.length)));
-    setIndex(next);
-  });
+  const rootRef = useRef<HTMLElement>(null);
+  const inView = useInView(rootRef, { amount: 0.45 });
+  const [step, setStep] = useState<TourStep>("client");
+  const [playing, setPlaying] = useState(true);
+  const [hovering, setHovering] = useState(false);
+  const autoplay = playing && !reduced && inView && !hovering;
 
-  const step = TOUR_STEPS[index] ?? "client";
+  useEffect(() => {
+    if (!autoplay) return;
+    const id = window.setTimeout(() => {
+      const i = TOUR_STEPS.indexOf(step);
+      setStep(TOUR_STEPS[(i + 1) % TOUR_STEPS.length]!);
+    }, STEP_MS);
+    return () => window.clearTimeout(id);
+  }, [autoplay, step]);
+
+  const uid = useId();
+  const select = (next: TourStep) => {
+    setStep(next);
+    setPlaying(false); // quien elige, lee a su ritmo
+  };
+
+  const index = TOUR_STEPS.indexOf(step);
   const target = cameraTarget(step);
   const camera = reduced
     ? { scale: 1, x: "0%", y: "0%" }
     : { scale: ZOOM, x: `${(50 - target.x) * ZOOM}%`, y: `${(50 - target.y) * ZOOM}%` };
 
-  const content = tour.steps[step];
-  const metric = stepMetric(step, probe);
-  const state = probe?.nodes[step];
-  const measured = !probe
-    ? m.checking
-    : [metric != null ? formatMs(metric) : null, state ? m.states[state] : null]
-        .filter(Boolean)
-        .join(" · ");
+  const measuredFor = (s: TourStep) => {
+    if (!probe) return m.checking;
+    const metric = stepMetric(s, probe);
+    const state = probe.nodes[s];
+    return [metric != null ? formatMs(metric) : null, state ? m.states[state] : null]
+      .filter(Boolean)
+      .join(" · ");
+  };
 
   return (
-    <section id="system" aria-label={tour.ariaLabel} className="relative scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:pt-24">
-        <SectionHeading
-          eyebrow={tour.eyebrow}
-          title={tour.title}
-          description={tour.description}
-          className="mb-6"
-        />
-        {/* Scrollytelling con salida: quien ya lo vio (o no quiere) no paga 4 pantallas */}
-        <a
-          href={href("/#services")}
-          className="group mb-10 inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+    <section
+      ref={rootRef}
+      id="system"
+      aria-label={tour.ariaLabel}
+      className="relative scroll-mt-20"
+      onPointerEnter={() => setHovering(true)}
+      onPointerLeave={() => setHovering(false)}
+    >
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+        <SectionHeading eyebrow={tour.eyebrow} title={tour.title} description={tour.description} />
+
+        <div
+          className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10"
         >
-          {tour.skip}
-          <ArrowDown
-            className="size-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
+          {/* Escenario con cámara (visual: el contenido está en las pestañas) */}
+          <div
             aria-hidden="true"
-          />
-        </a>
-      </div>
+            className="relative mx-auto aspect-[1/0.92] w-full max-w-[min(100%,34rem)] overflow-hidden rounded-[1.5rem] border border-line-strong bg-sunken lg:sticky lg:top-24 lg:max-w-none"
+          >
+            <div className="bg-blueprint absolute inset-0 opacity-70" />
+            <div className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(var(--accent-rgb)/0.10),transparent)]" />
+            <motion.div
+              className="absolute inset-0 p-4 sm:p-6"
+              animate={camera}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <SystemMap probe={probe} focus={step} />
+            </motion.div>
+            <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] shadow-[inset_0_0_80px_30px_var(--color-sunken)]" />
+            <p className="absolute left-4 top-4 rounded-full border border-line bg-sunken/80 px-3 py-1 font-mono text-[0.7rem] text-muted backdrop-blur">
+              <span className="text-accent">{String(index + 1).padStart(2, "0")}</span> /{" "}
+              {String(TOUR_STEPS.length).padStart(2, "0")}
+            </p>
+          </div>
 
-      <ol className="sr-only">
-        {TOUR_STEPS.map((s) => (
-          <li key={s}>
-            {tour.steps[s].title}. {tour.steps[s].text} {tour.proves}: {tour.steps[s].proves}
-          </li>
-        ))}
-      </ol>
-
-      <div ref={trackRef} aria-hidden="true" style={{ height: `${TOUR_STEPS.length * STEP_VH + TAIL_VH}vh` }}>
-        <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center">
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
-            {/* Escenario con cámara */}
-            <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[min(100%,58svh)] overflow-hidden rounded-[1.5rem] border border-line-strong bg-sunken lg:max-w-none">
-              <div className="bg-blueprint absolute inset-0 opacity-70" />
-              <div
-                className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(var(--accent-rgb)/0.10),transparent)]"
-              />
-              <motion.div
-                className="absolute inset-0 p-4 sm:p-6"
-                animate={camera}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <SystemMap probe={probe} focus={step} />
-              </motion.div>
-              <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] shadow-[inset_0_0_80px_30px_var(--color-sunken)]" />
-            </div>
-
-            {/* Panel de lectura */}
-            <div className="relative min-h-[15rem] sm:min-h-[17rem]">
-              <p className="mb-4 flex items-center gap-3 font-mono text-xs text-muted">
-                <span className="text-accent">
-                  {String(index + 1).padStart(2, "0")} / {String(TOUR_STEPS.length).padStart(2, "0")}
-                </span>
-                <span className="flex gap-1">
-                  {TOUR_STEPS.map((s, i) => (
-                    <span
-                      key={s}
-                      className={cn(
-                        "h-0.5 w-5 rounded-full transition-colors duration-300",
-                        i <= index ? "bg-accent" : "bg-line-strong",
-                      )}
-                    />
-                  ))}
-                </span>
-              </p>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={step}
-                  initial={reduced ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduced ? undefined : { opacity: 0, y: -12 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
+          <div>
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">{tour.listAriaLabel}</p>
+              {!reduced && (
+                <button
+                  type="button"
+                  onClick={() => setPlaying((p) => !p)}
+                  aria-pressed={playing}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[0.7rem] text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <h3 className="font-display text-3xl leading-tight text-ink sm:text-[2.6rem]">
-                    {content.title}
-                  </h3>
-                  <p className="mt-3 text-pretty text-sm leading-relaxed text-muted sm:mt-4 sm:text-base">
-                    {content.text}
-                  </p>
-                  <div className="mt-5 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
-                    <div>
-                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
-                        {tour.proves}
-                      </p>
-                      <p className="mt-1 text-sm text-ink">{content.proves}</p>
-                    </div>
-                    <div>
-                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
-                        {tour.measured}
-                      </p>
-                      <p className="mt-1 font-mono text-sm text-ink">{measured}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                  {playing ? <Pause className="size-3" aria-hidden="true" /> : <Play className="size-3" aria-hidden="true" />}
+                  {playing ? tour.pause : tour.play}
+                </button>
+              )}
             </div>
+
+            <ul aria-label={tour.listAriaLabel} className="flex flex-col gap-1.5">
+              {TOUR_STEPS.map((s, i) => {
+                const content = tour.steps[s];
+                const active = s === step;
+                const state = probe?.nodes[s];
+                return (
+                  <li
+                    key={s}
+                    className={cn(
+                      "relative overflow-hidden rounded-xl border transition-colors duration-300",
+                      active ? "border-line-strong bg-surface/90" : "border-transparent hover:bg-surface/50",
+                    )}
+                  >
+                    <button
+                      type="button"
+                      id={`${uid}-${s}-btn`}
+                      aria-expanded={active}
+                      aria-controls={`${uid}-${s}-panel`}
+                      onClick={() => select(s)}
+                      className="group flex w-full items-center gap-3 px-4 py-3 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <span
+                        className={cn(
+                          "font-mono text-xs transition-colors",
+                          active ? "text-accent" : "text-faint group-hover:text-muted",
+                        )}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={cn(
+                          "flex-1 font-medium transition-colors",
+                          active ? "text-ink" : "text-muted group-hover:text-ink",
+                        )}
+                      >
+                        {content.title}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "size-1.5 shrink-0 rounded-full",
+                          state ? STATE_DOT[state] : "bg-accent/60",
+                        )}
+                      />
+                    </button>
+
+                    {/* Todo el texto queda en el HTML (SEO y lectores); solo se muestra el activo */}
+                    <div
+                      id={`${uid}-${s}-panel`}
+                      role="region"
+                      aria-labelledby={`${uid}-${s}-btn`}
+                      data-state={active ? "active" : "inactive"}
+                      className={cn("lab-panel px-4 pb-4 pl-11", !active && "hidden")}
+                    >
+                      <p className="text-pretty text-sm leading-relaxed text-muted">{content.text}</p>
+                      <dl className="mt-4 grid gap-3 border-t border-line pt-3 sm:grid-cols-2">
+                        <div>
+                          <dt className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
+                            {tour.proves}
+                          </dt>
+                          <dd className="mt-1 text-sm text-ink">{content.proves}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
+                            {tour.measured}
+                          </dt>
+                          <dd className="mt-1 font-mono text-sm text-ink">{measuredFor(s)}</dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    {/* Barra de tiempo del paso en reproducción automática */}
+                    {active && autoplay && (
+                      <motion.span
+                        key={`${s}-progress`}
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-to-r from-violet to-accent2"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: STEP_MS / 1000, ease: "linear" }}
+                      />
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </div>

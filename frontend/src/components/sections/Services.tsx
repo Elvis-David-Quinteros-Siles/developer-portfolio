@@ -40,7 +40,7 @@ export function Services() {
               <Reveal key={key} delay={i * 0.06} className={cn("h-full", wide && "md:col-span-2")}>
                 <a
                   href={href(to)}
-                  className="spotlight group relative isolate flex h-full flex-col overflow-hidden rounded-xl2 border border-line bg-surface p-7 transition-colors duration-300 hover:border-accent/40 sm:p-8"
+                  className="spotlight group relative isolate flex h-full flex-col overflow-hidden rounded-xl2 border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent/40 sm:p-8"
                 >
                   {/* Numeral editorial: llena el lado vacío de las tarjetas anchas sin añadir texto */}
                   {wide && (
@@ -60,13 +60,13 @@ export function Services() {
                       aria-hidden="true"
                     />
                   </div>
-                  <h3 className="font-display mt-8 text-3xl leading-tight text-ink sm:text-[2.1rem]">
+                  <h3 className="font-display mt-6 text-3xl sm:mt-8 leading-tight text-ink sm:text-[2.1rem]">
                     {item.title}
                   </h3>
                   <p className={cn("mt-3 leading-relaxed text-muted", wide && "max-w-xl")}>
                     {item.text}
                   </p>
-                  <span aria-hidden="true" className="min-h-8 flex-1" />
+                  <span aria-hidden="true" className="min-h-6 flex-1 sm:min-h-8" />
                   <p className="flex items-center gap-2 border-t border-line pt-5 font-mono text-xs text-muted">
                     <span className="uppercase tracking-[0.18em] text-accent">{m.proofLabel}</span>
                     <span aria-hidden="true" className="h-px w-4 bg-line-strong" />
@@ -78,7 +78,7 @@ export function Services() {
           })}
         </div>
 
-        <Reveal className="mt-20">
+        <Reveal className="mt-16 lg:mt-20">
           <h3 className="mb-8 font-mono text-xs uppercase tracking-[0.22em] text-muted">
             {m.process.label}
           </h3>

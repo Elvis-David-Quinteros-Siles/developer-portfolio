@@ -46,7 +46,7 @@ export function Projects() {
         )}
 
         {others.length > 0 && (
-          <div className="mt-20">
+          <div className="mt-16">
             <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.22em] text-muted">
               {t.projects.more.title}
             </h3>

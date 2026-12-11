@@ -43,11 +43,13 @@ export const liveSystem = defineMessages({
     },
     tour: {
       ariaLabel: "Recorrido por el sistema",
-      skip: "Saltar el recorrido",
+      play: "Reproducir recorrido",
+      pause: "Pausar recorrido",
+      listAriaLabel: "Servicios de la plataforma",
       eyebrow: "el sistema por dentro",
       title: "Estás navegando dentro de mi trabajo",
       description:
-        "Este portafolio no es una plantilla: es una plataforma de 8 servicios en producción. Baja y recorre lo que acaba de pasar con tu visita.",
+        "Este portafolio no es una plantilla: es una plataforma de 8 servicios en producción. Elige un servicio y mira lo que acaba de pasar con tu visita.",
       proves: "Lo que demuestra",
       measured: "Medido ahora",
       steps: {
@@ -126,11 +128,13 @@ export const liveSystem = defineMessages({
     },
     tour: {
       ariaLabel: "System tour",
-      skip: "Skip the tour",
+      play: "Play tour",
+      pause: "Pause tour",
+      listAriaLabel: "Platform services",
       eyebrow: "the system inside",
       title: "You're browsing inside my work",
       description:
-        "This portfolio isn't a template: it's an 8-service platform running in production. Scroll down and walk through what just happened during your visit.",
+        "This portfolio isn't a template: it's an 8-service platform running in production. Pick a service and see what just happened during your visit.",
       proves: "What it proves",
       measured: "Measured now",
       steps: {
