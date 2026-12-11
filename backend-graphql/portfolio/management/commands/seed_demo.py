@@ -36,6 +36,113 @@ def _upsert(model, lookup: dict, defaults: dict, refresh: bool) -> tuple[object,
     return obj, created
 
 
+# Primer artículo propio (publicado). Texto largo en Markdown: constante aparte
+# para que el listado de posts siga legible.
+CONTACT_FLOW_POST = """\
+Cuando alguien escribe en el formulario de contacto de este portafolio y pulsa *Enviar*, el mensaje no va directo a una base de datos. Atraviesa cinco piezas: **Nginx → gateway en Go → go-api → Django → PostgreSQL**, y una sexta, **Celery**, termina el trabajo en segundo plano.
+
+Para un formulario de cuatro campos parece demasiado, y si el único objetivo fuera recibir correos lo sería. Pero el formulario es la única **escritura pública** del sistema: ahí se ve si la arquitectura aguanta o si solo queda bien en un diagrama. Este es el recorrido completo, con las decisiones que tomé y lo que cuesta cada una.
+
+## 1. El borde: Nginx no piensa
+
+Nginx termina la conexión, comprime, cachea estáticos y pone las cabeceras de seguridad. Nada más. No tiene lógica de negocio a propósito: es configuración declarativa, y lo que es declarativo se puede reemplazar. Si mañana esto corre en Kubernetes, Nginx se convierte en un Ingress y nadie más se entera.
+
+## 2. El gateway: las reglas que valen para todos
+
+Todo lo transversal vive en un gateway propio escrito en Go (ADR-0001):
+
+- **Rate limiting con ventana deslizante en Redis**: 100 peticiones por minuto por IP en general y **5 por hora** para el contacto. Al excederlo responde `429` en formato RFC 7807, con `Retry-After`.
+- **`X-Request-ID`**: se genera aquí si no viene y se propaga a todos los servicios. Con ese ID, un `grep` en los logs reconstruye el viaje entero de una petición.
+- JWT para las rutas de administración y CORS por entorno.
+
+¿Por qué el límite no está en Nginx (`limit_req`)? Porque su estado es por proceso: con dos réplicas, el atacante tiene el doble de cuota. En Redis el contador es compartido y sobrevive a que escale el gateway (ADR-0005).
+
+**La concesión:** si Redis se cae, el gateway hace *fail-open*: deja pasar las peticiones y registra una advertencia. En un portafolio prefiero disponibilidad a protección. En un banco elegiría lo contrario, y como el límite está implementado como una estrategia intercambiable, invertir la decisión es cambiar una línea.
+
+## 3. go-api: validar en el dominio, no en el handler
+
+El servicio de lectura en Go recibe el mensaje y lo valida como un **objeto de valor del dominio**, no con anotaciones del framework HTTP:
+
+```go
+func (s ContactSubmission) Validate() *ValidationError {
+    fields := map[string]string{}
+    if n := utf8.RuneCountInString(s.Name); n < 2 || n > 120 {
+        fields["name"] = "name must be between 2 and 120 characters"
+    }
+    // email, asunto (3–200) y mensaje (10–5000)...
+}
+```
+
+Dos detalles que parecen menores y no lo son:
+
+- Cuento **runas**, no bytes. "José" tiene 4 caracteres pero 5 bytes; con `len()` un nombre con tildes se rechazaría antes de tiempo.
+- El email se valida con `mail.ParseAddress` **y además** se exige que la dirección parseada sea idéntica a la recibida. `ParseAddress` acepta `"Ana" <ana@x.com>`, y eso no es lo que el formulario debe guardar.
+
+Si algo falla, la respuesta es un `422` (RFC 7807) que lista **todos** los campos inválidos a la vez, no solo el primero. El formulario muestra los errores juntos y el usuario corrige una sola vez.
+
+## 4. El salto a Django: un solo escritor por tabla
+
+Aquí está la decisión que más define el sistema (ADR-0003). Go **no escribe** en PostgreSQL. Las tablas tienen un único dueño, Django, que gestiona migraciones, constraints e índices. Go las lee con `pgx` para servir la API REST rápida, y la única escritura que le llega la **delega** a Django mediante la mutation GraphQL `submitContact`, autenticada con un token interno de servicio.
+
+Es CQRS a nivel de sistema: Django es el *write side*, Go el *read side*. Me ahorra el peor problema de dos backends sobre la misma base: dos sistemas de migraciones peleándose por las mismas tablas.
+
+**La concesión:** ahora Go depende de Django para escribir. Para que esa dependencia no se convierta en una cascada de fallos, la llamada tiene un **timeout duro de 5 segundos**:
+
+- Si Django no responde a tiempo o no está disponible → `503`, con un mensaje claro de que se puede reintentar.
+- Si Django rechaza el contenido → `502`.
+
+*Fail fast*: prefiero un error honesto a un mensaje que quizá se guardó y quizá no.
+
+## 5. Django persiste y no espera a nadie
+
+Django valida de nuevo, incluido reCAPTCHA. No es redundancia: es el dueño de los datos y no confía en que todos sus clientes vayan a ser go-api. Después guarda el `ContactMessage` y **encola** la notificación:
+
+```python
+contact = ContactMessage.objects.create(...)
+notify_contact_message.delay(str(contact.id))
+```
+
+La petición HTTP termina aquí. El visitante recibe un `202 Accepted`, no un `200`. La diferencia es deliberada: el mensaje está guardado, pero el trabajo todavía no ha terminado.
+
+Hay una sutileza que vale la pena dejar escrita. Django trabaja en *autocommit*, así que cuando se llama a `delay()` la fila ya está confirmada en la base. Si algún día ese código se envuelve en `transaction.atomic()`, el worker podría buscar el mensaje antes del commit y no encontrarlo. Ese día la línea correcta será `transaction.on_commit(lambda: notify_contact_message.delay(...))`.
+
+## 6. Celery: lo lento, fuera del camino
+
+La tarea de notificación está configurada para fallar con elegancia:
+
+```python
+@shared_task(
+    autoretry_for=(Exception,),
+    retry_backoff=True,      # 1 s, 2 s, 4 s... exponencial
+    retry_backoff_max=300,
+    retry_jitter=True,
+    max_retries=5,
+    acks_late=True,
+)
+```
+
+- **Backoff exponencial con jitter**: si el servicio de correo tiene un mal minuto, no lo remato con reintentos sincronizados.
+- **`acks_late`**: el mensaje se confirma en la cola solo cuando la tarea termina. Si el worker muere a mitad, otro lo retoma.
+- **Saber cuándo no reintentar**: si el mensaje ya no existe (por ejemplo, porque se borró), la tarea registra `not_found` y termina. Reintentar algo que nunca va a funcionar solo llena la cola de ruido.
+
+El envío en sí está detrás de un puerto, `EmailNotifier`, con adaptadores intercambiables. La tarea no sabe si el aviso termina en un log estructurado o en un servidor SMTP.
+
+## ¿Sobreingeniería?
+
+Para un formulario aislado, sí. Pero cada pieza responde a un problema real que aparece en cuanto un sistema crece:
+
+| Pieza | Problema que evita |
+|---|---|
+| Gateway + Redis | Abuso del formulario y límites que no escalan con réplicas |
+| Validación en el dominio | Reglas duplicadas e inconsistentes entre capas |
+| Un solo escritor | Migraciones en conflicto y datos con dos dueños |
+| Timeout + 503 | Que la lentitud de un servicio tumbe a los demás |
+| 202 + Celery | Que el usuario espere por un correo que no necesita esperar |
+
+Y como todo esto está en producción, se puede comprobar. El pipeline de CI levanta los ocho contenedores y envía un mensaje real por este mismo camino; si no recibe el `202`, las imágenes no se publican. Después de cada despliegue, el mismo *smoke test* vuelve a correr contra producción. La arquitectura no se defiende con el diagrama, se defiende probándola en cada despliegue.
+"""
+
+
 class Command(BaseCommand):
     help = "Carga contenido demo (idempotente). --refresh restaura el contenido canónico."
 
@@ -74,7 +181,7 @@ class Command(BaseCommand):
                 "de agentes de IA y modelos de lenguaje (RAG, LangChain). Despliegue con Docker; "
                 "certificado en Scrum y Diplomado en DevSecOps."
             ),
-            photo_url="",  # sin foto en media/: el Hero muestra su placeholder
+            photo_url="/elvis-480.webp",  # estática del frontend (public/); sin ella, el Hero muestra iniciales
             cv_url="/cv.pdf",  # servido por el frontend (public/cv.pdf)
             github_url="https://github.com/10ElvisDqs",
             linkedin_url="https://www.linkedin.com/in/elvis-david-quinteros-siles-2939a6225",
@@ -843,6 +950,20 @@ class Command(BaseCommand):
         created = 0
         now = timezone.now()
         posts = [
+            dict(
+                slug="formulario-contacto-cinco-servicios",
+                title="Un formulario de contacto con cinco servicios detrás (y por qué no es sobreingeniería)",
+                excerpt=(
+                    "El recorrido real de un mensaje por este portafolio: Nginx, gateway en Go, "
+                    "go-api, Django y Celery. Qué decide cada pieza y qué concesión hace."
+                ),
+                content=CONTACT_FLOW_POST,
+                cover_url="",
+                tags=["arquitectura", "go", "django", "cqrs"],
+                published=True,
+                published_at=datetime.datetime(2026, 12, 11, 12, 0, tzinfo=datetime.timezone.utc),
+                reading_minutes=6,
+            ),
             dict(
                 slug="idempotencia-apis-distribuidas",
                 title="Idempotencia en APIs distribuidas: más allá del retry",

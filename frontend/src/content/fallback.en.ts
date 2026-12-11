@@ -17,7 +17,7 @@ export const fallbackContent: PortfolioContent = {
     "full_name": "Elvis David Quinteros Siles",
     "headline": "Software Engineer · Applied AI & Backend",
     "bio": "Developer focused on backend and applied AI, responsible for UAGRM's institutional single sign-on (SSO) in production. Specialized in Django and React/Next.js, with experience in application security (2FA, encrypted tokens, session control), event-driven architectures and the integration of AI agents and language models (RAG, LangChain). Deployment with Docker; Scrum certified and holder of a postgraduate diploma in DevSecOps.",
-    "photo_url": "",
+    "photo_url": "/elvis-480.webp",
     "cv_url": "/cv.pdf",
     "github_url": "https://github.com/10ElvisDqs",
     "linkedin_url": "https://www.linkedin.com/in/elvis-david-quinteros-siles-2939a6225",

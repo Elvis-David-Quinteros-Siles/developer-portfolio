@@ -103,7 +103,7 @@ export function Footer() {
           <div className="max-w-sm">
             {/* Una variante por tema (el texto del logo es crema): con lazy, la oculta no se descarga */}
             <img
-              src="/logo-edqs.png"
+              src="/logo-edqs.webp"
               alt="EDQS Technologies"
               width={220}
               height={167}
@@ -111,7 +111,7 @@ export function Footer() {
               className="hidden h-auto w-[170px] opacity-90 dark:block"
             />
             <img
-              src="/logo-edqs-light.png"
+              src="/logo-edqs-light.webp"
               alt="EDQS Technologies"
               width={220}
               height={167}

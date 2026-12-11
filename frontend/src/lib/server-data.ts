@@ -93,6 +93,9 @@ export async function loadProject(locale: Locale, slug: string): Promise<Project
   );
 }
 
+/** Catálogo completo (cacheado): la ficha de proyecto lo usa para "siguiente proyecto". */
+export const loadProjects = (locale: Locale): Promise<Project[]> => getProjects(locale);
+
 /** Los slugs no dependen del idioma: se leen del catálogo por defecto. */
 export async function loadProjectSlugs(): Promise<string[]> {
   return (await getProjects(DEFAULT_LOCALE)).map((p) => p.slug);

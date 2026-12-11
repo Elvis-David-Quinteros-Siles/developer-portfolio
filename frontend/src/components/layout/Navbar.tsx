@@ -197,7 +197,7 @@ export function Navbar({ pathname }: { pathname: string }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-line lg:hidden"
+            className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-bg lg:hidden"
           >
             <ul className="space-y-1 px-4 py-4">
               {NAV_LINKS.map((link) => (

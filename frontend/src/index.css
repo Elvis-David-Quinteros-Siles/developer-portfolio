@@ -269,7 +269,14 @@ button:not(:disabled),
 .glass {
   background: color-mix(in srgb, var(--color-bg) 88%, transparent);
   backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+/* Safari < 18 solo entiende la versión con prefijo. Va en un @supports que
+ * solo cumple Safari porque, si comparten regla, el compilador CSS las fusiona
+ * y conserva una sola (antes quedaba solo la -webkit- y Chrome no desenfocaba). */
+@supports (font: -apple-system-body) {
+  .glass {
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
 }
 
 /* Titular editorial: serif grande, interletrado cerrado, cursiva dorada

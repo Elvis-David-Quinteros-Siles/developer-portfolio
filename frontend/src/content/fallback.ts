@@ -21,7 +21,7 @@ export const fallbackProfile: Profile = {
   full_name: "Elvis David Quinteros Siles",
   headline: "Ingeniero de Software · IA aplicada y Backend",
   bio: "Desarrollador con enfoque en backend e IA aplicada, responsable del inicio de sesión único (SSO) institucional de la UAGRM en producción. Especializado en Django y React/Next.js, con experiencia en seguridad de aplicaciones (2FA, tokens cifrados, control de sesiones), arquitecturas por eventos e integración de agentes de IA y modelos de lenguaje (RAG, LangChain). Despliegue con Docker; certificado en Scrum y Diplomado en DevSecOps.",
-  photo_url: null,
+  photo_url: "/elvis-480.webp",
   cv_url: "/cv.pdf",
   github_url: "https://github.com/10ElvisDqs",
   linkedin_url: "https://www.linkedin.com/in/elvis-david-quinteros-siles-2939a6225",

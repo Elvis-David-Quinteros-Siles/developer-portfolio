@@ -11,7 +11,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 
 /** Logros visibles por puesto; el resto queda a un clic (revelado progresivo). */
-const VISIBLE_ACHIEVEMENTS = 3;
+const VISIBLE_ACHIEVEMENTS = 2;
 
 function Achievement({ text }: { text: string }) {
   return (

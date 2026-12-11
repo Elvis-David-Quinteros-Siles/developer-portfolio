@@ -1,4 +1,5 @@
-import { Compass, Quote, Target, Wrench } from "lucide-react";
+import { Compass, MapPin, Quote, Target, Wrench } from "lucide-react";
+import { useState } from "react";
 
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Parallax, ParallaxGlow } from "@/components/motion/Parallax";
@@ -15,8 +16,10 @@ const PILLARS = [
 ] as const;
 
 export function About() {
-  const { about } = useI18n().t;
+  const { t } = useI18n();
+  const { about } = t;
   const { data: profile } = useProfile();
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
     <section
@@ -50,6 +53,35 @@ export function About() {
           </Reveal>
 
           <Parallax speed={-0.08} className="space-y-4">
+            {profile.photo_url && !photoFailed && (
+              <Reveal>
+                {/* Tarjeta de presentación: cara, nombre y rol antes de los pilares */}
+                <div className="spotlight flex items-center gap-5 rounded-xl2 border border-line bg-surface/70 p-5">
+                  <span className="shrink-0 rounded-2xl bg-gradient-to-br from-accent to-accent2 p-0.5 shadow-[0_12px_40px_-12px_rgb(var(--accent-rgb)/0.6)]">
+                    <img
+                      src={profile.photo_url}
+                      alt={t.hero.photoAlt(profile.full_name)}
+                      width={96}
+                      height={96}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() => setPhotoFailed(true)}
+                      className="size-24 rounded-[0.9rem] object-cover"
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-2xl leading-tight text-ink">{profile.full_name}</p>
+                    <p className="mt-1 text-sm text-muted">{profile.headline}</p>
+                    {profile.location && (
+                      <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-faint">
+                        <MapPin className="size-3 text-accent" aria-hidden="true" />
+                        {profile.location}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+            )}
             {PILLARS.map((pillar, i) => (
               <Reveal key={pillar.key} delay={i * 0.08}>
                 <Card>

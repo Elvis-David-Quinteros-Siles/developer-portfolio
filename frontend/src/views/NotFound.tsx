@@ -33,7 +33,7 @@ export default function NotFound({ pathname }: { pathname: string }) {
         </div>
       </div>
 
-      <h1 className="mt-10 text-center text-3xl font-bold tracking-tight text-ink">
+      <h1 className="mt-10 text-center font-display text-4xl leading-tight text-ink sm:text-5xl">
         {m.title}
       </h1>
       <p className="mt-3 max-w-md text-center text-muted">

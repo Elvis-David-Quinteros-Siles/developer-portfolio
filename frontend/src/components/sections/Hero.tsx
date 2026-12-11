@@ -117,8 +117,8 @@ export function Hero() {
 
           <motion.h1 variants={item} className="text-ink">
             <span className="mb-4 flex items-center gap-3 text-base font-medium tracking-normal text-muted sm:text-lg">
-              <span className="rounded-full bg-gradient-to-br from-accent to-accent2 p-px">
-                <span className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-surface font-mono text-xs font-bold text-accent">
+              <span className="rounded-full bg-gradient-to-br from-accent to-accent2 p-0.5 shadow-[0_0_24px_rgb(var(--accent-rgb)/0.35)]">
+                <span className="flex size-12 items-center justify-center overflow-hidden rounded-full bg-surface font-mono text-xs font-bold text-accent sm:size-14">
                   {profile.photo_url && !photoFailed ? (
                     <img
                       src={profile.photo_url}

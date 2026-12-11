@@ -2,12 +2,20 @@
 import ProjectIsland from "@/islands/ProjectIsland";
 import Base from "@/layouts/Base.astro";
 import { getPageI18n } from "@/i18n/server";
-import { loadLayoutSeed, loadProject } from "@/lib/server-data";
+import { loadLayoutSeed, loadProject, loadProjects } from "@/lib/server-data";
 
 const { locale, t, pathname } = getPageI18n(Astro);
 const slug = Astro.params.slug ?? "";
-const [project, seed] = await Promise.all([loadProject(locale, slug), loadLayoutSeed(locale)]);
+const [project, seed, projects] = await Promise.all([
+  loadProject(locale, slug),
+  loadLayoutSeed(locale),
+  loadProjects(locale),
+]);
 if (!project) Astro.response.status = 404;
+// Siguiente en el mismo orden que la portada; el último enlaza al primero.
+const ordered = [...projects].sort((a, b) => a.display_order - b.display_order);
+const i = ordered.findIndex((p) => p.slug === slug);
+const next = i >= 0 && ordered.length > 1 ? ordered[(i + 1) % ordered.length] : undefined;
 ---
 
 <Base
@@ -22,5 +30,6 @@ if (!project) Astro.response.status = 404;
     seed={seed}
     slug={slug}
     project={project}
+    next={next && { slug: next.slug, title: next.title, summary: next.summary, image_url: next.image_url }}
   />
 </Base>
