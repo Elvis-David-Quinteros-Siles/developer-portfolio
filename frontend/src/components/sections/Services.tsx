@@ -26,7 +26,7 @@ export function Services() {
 
   return (
     <section id="services" aria-label={m.ariaLabel} className="relative scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
         <SectionHeading
           eyebrow={m.heading.eyebrow}
           title={m.heading.title}

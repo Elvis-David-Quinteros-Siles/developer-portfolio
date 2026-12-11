@@ -264,10 +264,12 @@ button:not(:disabled),
 }
 
 /* Navbar / paneles con glass */
+/* 88 % + blur 18: el texto que pasa por debajo queda como textura, sin
+ * competir con los enlaces (al 82 % se leían titulares bajo la barra). */
 .glass {
-  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
 /* Titular editorial: serif grande, interletrado cerrado, cursiva dorada
@@ -463,4 +465,26 @@ html[data-boot-seen] .boot-intro {
 }
 @keyframes boot-out {
   to { opacity: 0; visibility: hidden; }
+}
+
+/* Laboratorio: barra de pestañas desplazable en móvil sin barra visible */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Entrada del panel al cambiar de demo */
+.lab-panel[data-state="active"] {
+  animation: lab-panel-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes lab-panel-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-panel[data-state="active"] {
+    animation: none;
+  }
 }

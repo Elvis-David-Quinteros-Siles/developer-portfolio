@@ -2,6 +2,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { useState, type ReactNode } from "react";
 
+import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
@@ -53,6 +54,7 @@ function Frame({ pathname, children }: { pathname: string; children: ReactNode }
       <Navbar pathname={pathname} />
       <main id="main">{children}</main>
       <Footer />
+      <CommandPalette pathname={pathname} />
     </>
   );
 }

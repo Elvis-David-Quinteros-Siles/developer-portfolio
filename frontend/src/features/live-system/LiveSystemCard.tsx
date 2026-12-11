@@ -1,7 +1,8 @@
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { type PointerEvent } from "react";
 
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { countUp, formatMs } from "@/features/live-system/probe";
 import { SystemMap } from "@/features/live-system/SystemMap";
 import { MEASURED_NODES } from "@/features/live-system/topology";

@@ -1,6 +1,8 @@
 import Lenis from "lenis";
 import { useEffect } from "react";
 
+import { SCROLL_LOCK_EVENT, SCROLL_TO_EVENT, setLenisActive } from "@/lib/scroll";
+
 /** Altura de la navbar fija: las anclas paran justo debajo. */
 const NAV_OFFSET = -72;
 
@@ -17,6 +19,23 @@ export function useSmoothScroll() {
     if (!fine || reduced) return;
 
     const lenis = new Lenis({ duration: 1.15, autoRaf: true });
+    setLenisActive(true);
+
+    // Peticiones de la UI (paleta de comandos, "volver arriba", modales)
+    const onScrollTo = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (id === "top") lenis.scrollTo(0);
+      else {
+        const target = document.getElementById(id);
+        if (target) lenis.scrollTo(target, { offset: NAV_OFFSET });
+      }
+    };
+    const onLock = (e: Event) => {
+      if ((e as CustomEvent<boolean>).detail) lenis.stop();
+      else lenis.start();
+    };
+    window.addEventListener(SCROLL_TO_EVENT, onScrollTo);
+    window.addEventListener(SCROLL_LOCK_EVENT, onLock);
 
     // Anclas de esta misma página ("/#contact", "#lab"): se desplaza con
     // Lenis en lugar del salto nativo y se actualiza la URL.
@@ -37,6 +56,9 @@ export function useSmoothScroll() {
 
     return () => {
       document.removeEventListener("click", onClick);
+      window.removeEventListener(SCROLL_TO_EVENT, onScrollTo);
+      window.removeEventListener(SCROLL_LOCK_EVENT, onLock);
+      setLenisActive(false);
       lenis.destroy();
     };
   }, []);

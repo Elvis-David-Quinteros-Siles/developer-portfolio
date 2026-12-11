@@ -2,11 +2,12 @@ import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
 } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 import { useRef, useState } from "react";
 
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { formatMs, type SystemProbe } from "@/features/live-system/probe";
 import { SystemMap } from "@/features/live-system/SystemMap";
@@ -17,8 +18,13 @@ import { cn } from "@/lib/utils";
 
 /** Escala de la "cámara" al enfocar un nodo. */
 const ZOOM = 1.3;
-/** Altura de scroll por paso (vh). */
-const STEP_VH = 75;
+/**
+ * Altura de scroll por paso (vh). 58 deja leer cada paso sin que el recorrido
+ * se haga eterno (7 pasos ≈ 4 pantallas, antes ≈ 5,6), y la cola corta evita
+ * el hueco vacío al soltar el mapa.
+ */
+const STEP_VH = 58;
+const TAIL_VH = 15;
 
 /** Centro de la cámara para cada paso (redis encuadra también a celery). */
 function cameraTarget(step: TourStep) {
@@ -53,7 +59,7 @@ function stepMetric(step: TourStep, probe?: SystemProbe): number | null | undefi
  * texto está también en una lista sr-only para lectores de pantalla.
  */
 export function SystemTour() {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
   const m = t.liveSystem;
   const tour = m.tour;
   const reduced = useReducedMotion();
@@ -84,8 +90,24 @@ export function SystemTour() {
 
   return (
     <section id="system" aria-label={tour.ariaLabel} className="relative scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 lg:pt-32">
-        <SectionHeading eyebrow={tour.eyebrow} title={tour.title} description={tour.description} />
+      <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:pt-24">
+        <SectionHeading
+          eyebrow={tour.eyebrow}
+          title={tour.title}
+          description={tour.description}
+          className="mb-6"
+        />
+        {/* Scrollytelling con salida: quien ya lo vio (o no quiere) no paga 4 pantallas */}
+        <a
+          href={href("/#services")}
+          className="group mb-10 inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+        >
+          {tour.skip}
+          <ArrowDown
+            className="size-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
+            aria-hidden="true"
+          />
+        </a>
       </div>
 
       <ol className="sr-only">
@@ -96,7 +118,7 @@ export function SystemTour() {
         ))}
       </ol>
 
-      <div ref={trackRef} aria-hidden="true" style={{ height: `${TOUR_STEPS.length * STEP_VH + 40}vh` }}>
+      <div ref={trackRef} aria-hidden="true" style={{ height: `${TOUR_STEPS.length * STEP_VH + TAIL_VH}vh` }}>
         <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
             {/* Escenario con cámara */}

@@ -1,6 +1,6 @@
-import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useProfile, useProjects, useSkillCategories } from "@/hooks/usePortfolioData";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { Messages } from "@/i18n/messages";

@@ -87,7 +87,7 @@ export function Architecture() {
       className="relative scroll-mt-20 overflow-hidden"
     >
       <ParallaxGlow tone="accent2" className="-right-56 top-1/3" speed={0.3} />
-      <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <SectionHeading
           eyebrow={architecture.heading.eyebrow}
           title={architecture.heading.title}

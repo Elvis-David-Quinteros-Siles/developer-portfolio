@@ -161,7 +161,7 @@ export function Skills() {
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
       <ParallaxGlow tone="accent" className="-right-48 top-0" speed={0.3} />
-      <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <SectionHeading
           eyebrow={skills.heading.eyebrow}
           title={skills.heading.title}

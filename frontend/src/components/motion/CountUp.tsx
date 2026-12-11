@@ -1,5 +1,7 @@
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, useInView } from "framer-motion";
 import { useEffect, useRef } from "react";
+
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface CountUpProps {
   value: number;

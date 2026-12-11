@@ -1,5 +1,7 @@
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Fragment, type ReactNode } from "react";
+
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const container: Variants = {
   hidden: {},

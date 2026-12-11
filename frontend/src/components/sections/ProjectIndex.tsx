@@ -2,7 +2,6 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
   useVelocity,
@@ -10,6 +9,7 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import { useState, type PointerEvent } from "react";
 
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Badge } from "@/components/ui/badge";
 import { useI18n } from "@/i18n/I18nProvider";
 import { projectCover as cover } from "@/lib/projectCover";

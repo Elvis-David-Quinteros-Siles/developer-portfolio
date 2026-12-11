@@ -32,7 +32,7 @@ export function Projects() {
       aria-label={t.projects.ariaLabel}
       className="relative scroll-mt-20 border-y border-line bg-surface/40"
     >
-      <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
         <SectionHeading
           eyebrow={t.projects.heading.eyebrow}
           title={t.projects.heading.title}

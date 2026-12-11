@@ -43,6 +43,7 @@ export const liveSystem = defineMessages({
     },
     tour: {
       ariaLabel: "Recorrido por el sistema",
+      skip: "Saltar el recorrido",
       eyebrow: "el sistema por dentro",
       title: "Estás navegando dentro de mi trabajo",
       description:
@@ -125,6 +126,7 @@ export const liveSystem = defineMessages({
     },
     tour: {
       ariaLabel: "System tour",
+      skip: "Skip the tour",
       eyebrow: "the system inside",
       title: "You're browsing inside my work",
       description:

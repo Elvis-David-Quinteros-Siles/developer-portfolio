@@ -10,7 +10,11 @@ export const lab = defineMessages({
       description:
         "No son capturas: cada demo corre en producción en este mismo servidor. Ábrelas, pruébalas y mira cómo están construidas.",
     },
-    indexAriaLabel: "Índice del laboratorio",
+    indexAriaLabel: "Demos del laboratorio",
+    counter: "demo",
+    next: "Siguiente demo",
+    prev: "Anterior",
+    hint: "← → para cambiar de demo",
     items: {
       aml: "Agentes IA · MLOps",
       holo: "Realidad aumentada",
@@ -27,7 +31,11 @@ export const lab = defineMessages({
       description:
         "Not screenshots: every demo runs in production on this same server. Open them, try them and see how they're built.",
     },
-    indexAriaLabel: "Lab index",
+    indexAriaLabel: "Lab demos",
+    counter: "demo",
+    next: "Next demo",
+    prev: "Previous",
+    hint: "← → to switch demos",
     items: {
       aml: "AI agents · MLOps",
       holo: "Augmented reality",

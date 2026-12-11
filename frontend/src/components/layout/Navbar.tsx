@@ -1,8 +1,10 @@
 import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { ArrowRight, FileDown, Menu, X } from "lucide-react";
+import { ArrowRight, FileDown, Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { useShortcutLabel } from "@/components/layout/CommandPalette";
 import { Button } from "@/components/ui/button";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { LanguageSwitcher } from "@/i18n/components/LanguageSwitcher";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { Messages } from "@/i18n/messages";
@@ -27,15 +29,27 @@ const NAV_LINKS: ReadonlyArray<{ to: string; key: NavLinkKey }> = [
   { to: "/#about", key: "about" },
 ];
 
+/** Secciones que "pertenecen" a cada enlace, para el scroll-spy. */
+const SECTION_GROUPS: Record<NavLinkKey, readonly string[]> = {
+  services: ["services"],
+  experience: ["experience"],
+  projects: ["projects"],
+  lab: ["lab", "aml-mlops", "holo", "anime", "stocknova", "blog-app"],
+  skills: ["skills", "architecture"],
+  about: ["about", "certifications", "education"],
+};
+
 export function Navbar({ pathname }: { pathname: string }) {
   const { t, href } = useI18n();
   const nav = t.layout.nav;
-  const { mobileMenuOpen, setMobileMenuOpen, toggleMobileMenu } = useUiStore();
+  const { mobileMenuOpen, setMobileMenuOpen, toggleMobileMenu, setPaletteOpen } = useUiStore();
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { scrollYProgress } = useScroll();
+  const shortcut = useShortcutLabel();
+  const spy = useActiveSection(SECTION_GROUPS);
 
-  const isActive = (to: string) => to === "/blog" && pathname.startsWith("/blog");
+  const isActive = (link: (typeof NAV_LINKS)[number]) => spy === link.key;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -96,23 +110,46 @@ export function Navbar({ pathname }: { pathname: string }) {
         </a>
 
         <ul className="hidden items-center lg:flex">
-          {NAV_LINKS.map((link) => (
-            <li key={link.to}>
-              <a
-                href={href(link.to)}
-                aria-current={isActive(link.to) ? "page" : undefined}
-                className={cn(
-                  "whitespace-nowrap rounded-lg px-2.5 py-2 text-sm transition-colors hover:text-ink",
-                  isActive(link.to) ? "text-accent" : "text-muted",
+          {NAV_LINKS.map((link) => {
+            const active = isActive(link);
+            return (
+              <li key={link.to} className="relative">
+                <a
+                  href={href(link.to)}
+                  aria-current={active ? "location" : undefined}
+                  className={cn(
+                    "relative z-10 block whitespace-nowrap rounded-lg px-2.5 py-2 text-sm transition-colors duration-200 hover:text-ink",
+                    active ? "text-ink" : "text-muted",
+                  )}
+                >
+                  {nav.links[link.key]}
+                </a>
+                {/* Indicador que se desliza entre enlaces al cambiar de sección */}
+                {active && (
+                  <motion.span
+                    layoutId="nav-active"
+                    aria-hidden="true"
+                    className="absolute inset-x-1 -bottom-[13px] h-0.5 rounded-full bg-gradient-to-r from-violet to-accent2"
+                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  />
                 )}
-              >
-                {nav.links[link.key]}
-              </a>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            aria-label={t.palette.triggerAriaLabel}
+            aria-keyshortcuts="Meta+K Control+K /"
+            title={`${t.palette.trigger} (${shortcut})`}
+            className="inline-flex size-9 items-center justify-center gap-2 rounded-lg border border-line text-muted transition-colors duration-200 hover:border-line-strong hover:bg-raised hover:text-ink xl:w-auto xl:px-2.5"
+          >
+            <Search className="size-4" aria-hidden="true" />
+            <kbd className="hidden font-mono text-[0.65rem] text-faint xl:inline">{shortcut}</kbd>
+          </button>
           <ThemeToggle />
           <LanguageSwitcher pathname={pathname} />
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
@@ -164,10 +201,10 @@ export function Navbar({ pathname }: { pathname: string }) {
                 <li key={link.to}>
                   <a
                     href={href(link.to)}
-                    aria-current={isActive(link.to) ? "page" : undefined}
+                    aria-current={isActive(link) ? "location" : undefined}
                     className={cn(
                       "block rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-raised hover:text-ink",
-                      isActive(link.to) ? "text-accent" : "text-muted",
+                      isActive(link) ? "bg-raised text-ink" : "text-muted",
                     )}
                   >
                     {nav.links[link.key]}

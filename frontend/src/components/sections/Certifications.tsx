@@ -38,7 +38,7 @@ export function Certifications() {
       className="relative scroll-mt-20 overflow-hidden bg-surface/30"
     >
       <ParallaxGlow tone="accent" className="-left-48 bottom-0" speed={0.25} />
-      <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <SectionHeading
           eyebrow={t.certifications.heading.eyebrow}
           title={t.certifications.heading.title}

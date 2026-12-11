@@ -1,7 +1,8 @@
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "framer-motion";
+import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import { ArrowRight, FileDown, Github, Linkedin, MapPin } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { CountUp } from "@/components/motion/CountUp";
 import { ParticleField } from "@/components/motion/ParticleField";
 import { WordReveal } from "@/components/motion/WordReveal";

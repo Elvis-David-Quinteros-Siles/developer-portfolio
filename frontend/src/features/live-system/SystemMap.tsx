@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { formatMs, type NodeState, type SystemProbe } from "@/features/live-system/probe";
 import {
   EDGES,
