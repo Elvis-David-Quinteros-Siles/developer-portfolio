@@ -17,12 +17,13 @@ import (
 
 // Handlers groups every HTTP handler with its use case dependencies.
 type Handlers struct {
-	content *usecase.Content
-	contact *usecase.Contact
-	auth    *usecase.Auth
-	admin   *usecase.AdminMessages
-	pool    *pgxpool.Pool
-	log     *slog.Logger
+	content   *usecase.Content
+	contact   *usecase.Contact
+	auth      *usecase.Auth
+	admin     *usecase.AdminMessages
+	assistant *usecase.Assistant
+	pool      *pgxpool.Pool
+	log       *slog.Logger
 }
 
 // NewHandlers wires the handler set (manual constructor DI).
@@ -31,10 +32,11 @@ func NewHandlers(
 	contact *usecase.Contact,
 	auth *usecase.Auth,
 	admin *usecase.AdminMessages,
+	assistant *usecase.Assistant,
 	pool *pgxpool.Pool,
 	log *slog.Logger,
 ) *Handlers {
-	return &Handlers{content: content, contact: contact, auth: auth, admin: admin, pool: pool, log: log}
+	return &Handlers{content: content, contact: contact, auth: auth, admin: admin, assistant: assistant, pool: pool, log: log}
 }
 
 // fail maps domain errors to RFC 7807 responses.

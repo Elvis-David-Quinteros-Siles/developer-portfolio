@@ -19,6 +19,12 @@ type Config struct {
 	AdminUsername        string
 	AdminPassword        string
 	LogLevel             string
+	// Optional portfolio assistant (OpenAI-compatible LLM, Groq by default).
+	// Without an API key the assistant answers 503 and the rest works.
+	LLMAPIKey  string
+	LLMBaseURL string
+	LLMModels  []string
+	LLMEffort  string
 }
 
 // Load reads and validates the configuration from the environment. It fails
@@ -33,6 +39,10 @@ func Load() (*Config, error) {
 		AdminUsername:        os.Getenv("ADMIN_USERNAME"),
 		AdminPassword:        os.Getenv("ADMIN_PASSWORD"),
 		LogLevel:             getEnv("LOG_LEVEL", "info"),
+		LLMAPIKey:            os.Getenv("GROQ_API_KEY"),
+		LLMBaseURL:           os.Getenv("LLM_BASE_URL"),
+		LLMEffort:            os.Getenv("ASSISTANT_REASONING_EFFORT"),
+		LLMModels:            splitList(getEnv("ASSISTANT_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b")),
 	}
 
 	var missing []string
@@ -59,4 +69,15 @@ func getEnv(key, fallback string) string {
 		return v
 	}
 	return fallback
+}
+
+// splitList parses a comma-separated list, dropping empty items.
+func splitList(raw string) []string {
+	var out []string
+	for _, item := range strings.Split(raw, ",") {
+		if item = strings.TrimSpace(item); item != "" {
+			out = append(out, item)
+		}
+	}
+	return out
 }

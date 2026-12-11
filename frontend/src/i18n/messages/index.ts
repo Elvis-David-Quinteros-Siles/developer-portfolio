@@ -3,6 +3,7 @@ import { about } from "@/i18n/messages/about";
 import { amlMlops } from "@/i18n/messages/amlMlops";
 import { anime } from "@/i18n/messages/anime";
 import { architecture } from "@/i18n/messages/architecture";
+import { assistant } from "@/i18n/messages/assistant";
 import { blog } from "@/i18n/messages/blog";
 import { blogPlatform } from "@/i18n/messages/blogPlatform";
 import { certifications } from "@/i18n/messages/certifications";
@@ -38,6 +39,7 @@ const catalogs = {
   amlMlops,
   anime,
   architecture,
+  assistant,
   blog,
   blogPlatform,
   certifications,

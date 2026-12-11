@@ -15,6 +15,7 @@ export const palette = defineMessages({
       projects: "Proyectos",
       actions: "Acciones",
       links: "Enlaces",
+      ai: "Asistente IA",
     },
     sections: {
       hero: "Inicio",
@@ -62,6 +63,7 @@ export const palette = defineMessages({
       projects: "Projects",
       actions: "Actions",
       links: "Links",
+      ai: "AI assistant",
     },
     sections: {
       hero: "Home",

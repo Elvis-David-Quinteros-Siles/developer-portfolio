@@ -44,6 +44,8 @@ func NewRouter(h *Handlers, log *slog.Logger, jwtSecret string) *gin.Engine {
 			content.GET("/architecture", h.ListArchitecture)
 			content.GET("/certifications", h.ListCertifications)
 			content.GET("/education", h.ListEducation)
+			// Grounded answers about this content, streamed (SSE).
+			content.POST("/assistant", h.Ask)
 		}
 		v1.POST("/contact", h.SubmitContact)
 		v1.POST("/auth/login", h.Login)

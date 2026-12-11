@@ -22,7 +22,11 @@ type Config struct {
 	RateLimitGlobal int
 	// Límite de POST /api/v1/contact por hora por IP.
 	RateLimitContact int
-	LogLevel         slog.Level
+	// Límites de POST /api/v1/assistant: por hora por IP y diario global
+	// (presupuesto de la cuota del proveedor del LLM).
+	RateLimitAssistant      int
+	RateLimitAssistantDaily int
+	LogLevel                slog.Level
 }
 
 func Load() (*Config, error) {
@@ -49,16 +53,27 @@ func Load() (*Config, error) {
 		return nil, err
 	}
 
+	assistant, err := parseInt("RATE_LIMIT_ASSISTANT", getenv("RATE_LIMIT_ASSISTANT", "8"))
+	if err != nil {
+		return nil, err
+	}
+	assistantDaily, err := parseInt("RATE_LIMIT_ASSISTANT_DAILY", getenv("RATE_LIMIT_ASSISTANT_DAILY", "300"))
+	if err != nil {
+		return nil, err
+	}
+
 	return &Config{
-		Port:             getenv("PORT", "8080"),
-		GoAPIURL:         goAPI,
-		GraphQLAPIURL:    graphqlAPI,
-		RedisURL:         os.Getenv("REDIS_URL"),
-		JWTSecret:        []byte(secret),
-		CORSOrigins:      splitCSV(os.Getenv("CORS_ORIGINS")),
-		RateLimitGlobal:  global,
-		RateLimitContact: contact,
-		LogLevel:         parseLogLevel(getenv("LOG_LEVEL", "info")),
+		Port:                    getenv("PORT", "8080"),
+		GoAPIURL:                goAPI,
+		GraphQLAPIURL:           graphqlAPI,
+		RedisURL:                os.Getenv("REDIS_URL"),
+		JWTSecret:               []byte(secret),
+		CORSOrigins:             splitCSV(os.Getenv("CORS_ORIGINS")),
+		RateLimitGlobal:         global,
+		RateLimitContact:        contact,
+		RateLimitAssistant:      assistant,
+		RateLimitAssistantDaily: assistantDaily,
+		LogLevel:                parseLogLevel(getenv("LOG_LEVEL", "info")),
 	}, nil
 }
 

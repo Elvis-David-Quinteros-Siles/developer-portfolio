@@ -63,6 +63,12 @@ func run() error {
 		middleware.Rule{Limit: cfg.RateLimitGlobal, Window: time.Minute},
 		middleware.Rule{Limit: cfg.RateLimitContact, Window: time.Hour},
 		logger,
+		middleware.RouteRule{
+			Path:   "/api/v1/assistant",
+			Name:   "assistant",
+			PerIP:  middleware.Rule{Limit: cfg.RateLimitAssistant, Window: time.Hour},
+			Shared: middleware.Rule{Limit: cfg.RateLimitAssistantDaily, Window: 24 * time.Hour},
+		},
 	)
 	cors := middleware.CORS(cfg.CORSOrigins)
 	adminAuth := middleware.RequireAdminJWT(cfg.JWTSecret)

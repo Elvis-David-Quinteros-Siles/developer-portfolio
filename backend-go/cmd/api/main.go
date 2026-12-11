@@ -14,7 +14,9 @@ import (
 	"time"
 
 	httpapi "github.com/portfolio/backend-go/internal/adapter/http"
+	"github.com/portfolio/backend-go/internal/adapter/llm"
 	"github.com/portfolio/backend-go/internal/adapter/notifier"
+	"github.com/portfolio/backend-go/internal/domain"
 	"github.com/portfolio/backend-go/internal/infrastructure/config"
 	"github.com/portfolio/backend-go/internal/infrastructure/logger"
 	"github.com/portfolio/backend-go/internal/infrastructure/postgres"
@@ -70,8 +72,18 @@ func run() error {
 	authUC := usecase.NewAuth(cfg.AdminUsername, cfg.AdminPassword, jwtIssuer)
 	adminUC := usecase.NewAdminMessages(contactMessageRepo)
 
+	// Portfolio assistant: optional, grounded in the same read side.
+	var chatModel domain.ChatModel
+	if cfg.LLMAPIKey != "" && len(cfg.LLMModels) > 0 {
+		chatModel = llm.New(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModels, cfg.LLMEffort, log)
+		log.Info("assistant enabled", "models", cfg.LLMModels)
+	} else {
+		log.Warn("GROQ_API_KEY not set: assistant disabled")
+	}
+	assistantUC := usecase.NewAssistant(contentUC, chatModel, time.Now)
+
 	// HTTP adapter.
-	handlers := httpapi.NewHandlers(contentUC, contactUC, authUC, adminUC, pool, log)
+	handlers := httpapi.NewHandlers(contentUC, contactUC, authUC, adminUC, assistantUC, pool, log)
 	router := httpapi.NewRouter(handlers, log, cfg.JWTSecret)
 
 	srv := &http.Server{

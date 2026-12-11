@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  BriefcaseBusiness,
   Copy,
   CornerDownLeft,
   FileDown,
@@ -13,6 +14,7 @@ import {
   Mail,
   Moon,
   Search,
+  Sparkles,
   Sun,
   type LucideIcon,
 } from "lucide-react";
@@ -120,6 +122,7 @@ export function CommandPalette({ pathname }: { pathname: string }) {
   const m = t.palette;
   const open = useUiStore((s) => s.paletteOpen);
   const setOpen = useUiStore((s) => s.setPaletteOpen);
+  const openAssistant = useUiStore((s) => s.openAssistant);
   const { data: projects } = useProjects();
   const { data: profile } = useProfile();
 
@@ -337,12 +340,31 @@ export function CommandPalette({ pathname }: { pathname: string }) {
       },
     ].filter(Boolean) as Item[];
 
-    return [...sections, ...demoItems, ...projectItems, ...actions, ...links];
-  }, [m, projects, profile, available, copied, theme, href, locale, pathname, t.layout.nav.cvHref, t.lab.items, close]);
+    const aiItems: Item[] = [
+      {
+        id: "ai-open",
+        group: "ai",
+        label: t.assistant.paletteOpen,
+        keywords: "ia ai asistente assistant chat preguntar ask copiloto llm gpt",
+        icon: Sparkles,
+        run: () => openAssistant("question"),
+      },
+      {
+        id: "ai-job",
+        group: "ai",
+        label: t.assistant.paletteJob,
+        keywords: "vacante job puesto encaje fit reclutador recruiter oferta hiring empleo",
+        icon: BriefcaseBusiness,
+        run: () => openAssistant("job"),
+      },
+    ];
+
+    return [...aiItems, ...sections, ...demoItems, ...projectItems, ...actions, ...links];
+  }, [m, projects, profile, available, copied, theme, href, locale, pathname, t.layout.nav.cvHref, t.lab.items, t.assistant, openAssistant, close]);
 
   const q = normalize(query.trim());
   const results = useMemo(() => {
-    const order: GroupKey[] = ["sections", "demos", "projects", "actions", "links"];
+    const order: GroupKey[] = ["ai", "sections", "demos", "projects", "actions", "links"];
     const scored = items
       .map((item) => ({ item, s: score(item, q) }))
       .filter((r) => r.s > 0);
@@ -353,8 +375,22 @@ export function CommandPalette({ pathname }: { pathname: string }) {
     // Con búsqueda, el grupo con la mejor coincidencia va primero: una
     // coincidencia difusa en "Secciones" no debe tapar la exacta en "Acciones"
     if (q) groups.sort((a, b) => b.best - a.best);
-    return groups.flatMap((g) => g.rows.map((r) => r.item));
-  }, [items, q]);
+    const found = groups.flatMap((g) => g.rows.map((r) => r.item));
+
+    // Cualquier texto se puede preguntar a la IA. Si parece una pregunta
+    // (signo de interrogación o varias palabras) va primero; si no, al final.
+    const asked = query.trim();
+    if (asked.length < 3) return found;
+    const ask: Item = {
+      id: "ai-ask",
+      group: "ai",
+      label: t.assistant.paletteAsk(asked),
+      icon: Sparkles,
+      run: () => openAssistant("question", asked),
+    };
+    const looksLikeQuestion = /[?¿]/.test(asked) || asked.split(/\s+/).length >= 3;
+    return looksLikeQuestion || found.length === 0 ? [ask, ...found] : [...found, ask];
+  }, [items, q, query, t.assistant, openAssistant]);
 
   useEffect(() => setActive(0), [q]);
 

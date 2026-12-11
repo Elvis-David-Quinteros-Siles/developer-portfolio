@@ -10,7 +10,7 @@ import {
   Send,
   Timer,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -22,6 +22,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  CONTACT_PREFILL_EVENT,
+  CONTACT_PREFILL_KEY,
+  type ContactPrefill,
+} from "@/features/assistant/contactPrefill";
 import { useContactMutation, useProfile } from "@/hooks/usePortfolioData";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { Messages } from "@/i18n/messages";
@@ -85,6 +90,8 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
     register,
     handleSubmit,
     reset,
+    setValue,
+    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<ContactForm>({
     resolver: zodResolver(contactSchemaFor(m.validation)),
@@ -98,6 +105,28 @@ export function Contact({ getRecaptchaToken }: ContactProps) {
       website: "",
     },
   });
+
+  // «Hablar sobre este puesto» desde el asistente: asunto y mensaje listos,
+  // el visitante solo añade su nombre y email
+  useEffect(() => {
+    const apply = (prefill: ContactPrefill) => {
+      setValue("subject", prefill.subject);
+      setValue("message", prefill.message);
+      window.setTimeout(() => setFocus("name"), 600);
+    };
+    const stored = sessionStorage.getItem(CONTACT_PREFILL_KEY);
+    if (stored) {
+      sessionStorage.removeItem(CONTACT_PREFILL_KEY);
+      try {
+        apply(JSON.parse(stored) as ContactPrefill);
+      } catch {
+        // dato corrupto: se ignora
+      }
+    }
+    const onPrefill = (e: Event) => apply((e as CustomEvent<ContactPrefill>).detail);
+    window.addEventListener(CONTACT_PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(CONTACT_PREFILL_EVENT, onPrefill);
+  }, [setValue, setFocus]);
 
   const onSubmit = handleSubmit(async (values) => {
     // Honeypot relleno: se simula éxito sin tocar la API

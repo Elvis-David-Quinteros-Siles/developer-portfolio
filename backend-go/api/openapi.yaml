@@ -315,6 +315,65 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
 
+  /assistant:
+    post:
+      tags: [assistant]
+      summary: Ask the portfolio assistant (streamed)
+      description: |
+        Grounded answer about the published portfolio content, or a fit report
+        for a pasted job description (`mode: job`). The model only sees the
+        same read side the site renders and cites fact ids (`[P1]`, `[E2]`…)
+        that the `sources` event maps to projects and sections. Rate limited
+        at the gateway (per IP per hour and a global daily budget).
+
+        The answer streams as Server-Sent Events: one `sources` event, then
+        `delta` events (`{"t": "..."}`), then `done` (`{"model", "cached"}`)
+        or `error` if the stream is interrupted. Failures before the first
+        fragment are regular RFC 7807 problems.
+      operationId: askAssistant
+      parameters:
+        - $ref: "#/components/parameters/Lang"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                mode:
+                  type: string
+                  enum: [question, job]
+                  default: question
+                text:
+                  type: string
+                  minLength: 3
+                  maxLength: 4000
+                  description: Question (max 500 characters) or job description (max 4000).
+      responses:
+        "200":
+          description: Answer stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          description: Rate limited (gateway) or LLM quota exhausted; see Retry-After
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: Assistant not configured or LLM provider unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+
   /auth/login:
     post:
       tags: [auth]

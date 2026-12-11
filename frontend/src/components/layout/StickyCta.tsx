@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, FileDown } from "lucide-react";
+import { ArrowRight, FileDown, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/I18nProvider";
+import { useUiStore } from "@/store/ui";
 
 /**
  * Barra inferior fija en móvil: aparece al dejar atrás la portada y se oculta
@@ -13,6 +14,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 export function StickyCta() {
   const { t, href } = useI18n();
   const m = t.conversion.sticky;
+  const openAssistant = useUiStore((s) => s.openAssistant);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -56,6 +58,15 @@ export function StickyCta() {
             <a href={t.layout.nav.cvHref} download aria-label={t.layout.nav.cvAriaLabel}>
               <FileDown aria-hidden="true" />
             </a>
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="size-11 shrink-0 border-accent/40 text-accent"
+            onClick={() => openAssistant("question")}
+            aria-label={t.assistant.title}
+          >
+            <Sparkles aria-hidden="true" />
           </Button>
           <Button asChild size="lg" className="flex-1">
             <a href={href("/#contact")}>

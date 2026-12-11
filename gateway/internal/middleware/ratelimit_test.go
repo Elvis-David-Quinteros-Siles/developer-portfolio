@@ -123,3 +123,63 @@ func TestRateLimit_UsesXForwardedForIP(t *testing.T) {
 		t.Fatalf("expected key for original client IP, got %v", fake.keys)
 	}
 }
+
+func serveWithRoutes(l ratelimit.Limiter, method, path string) *httptest.ResponseRecorder {
+	mw := RateLimit(l,
+		Rule{Limit: 100, Window: time.Minute},
+		Rule{Limit: 5, Window: time.Hour},
+		discardLogger(),
+		RouteRule{
+			Path:   "/api/v1/assistant",
+			Name:   "assistant",
+			PerIP:  Rule{Limit: 8, Window: time.Hour},
+			Shared: Rule{Limit: 300, Window: 24 * time.Hour},
+		},
+	)
+	h := mw(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	req := httptest.NewRequest(method, path, nil)
+	req.RemoteAddr = "10.1.2.3:5555"
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	return rec
+}
+
+func TestRateLimit_RouteRuleAppliesPerIPAndSharedBudget(t *testing.T) {
+	fake := &fakeLimiter{decision: ratelimit.Decision{Allowed: true}}
+	if rec := serveWithRoutes(fake, http.MethodPost, "/api/v1/assistant"); rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rec.Code)
+	}
+	want := []string{"rl:global:10.1.2.3", "rl:assistant:10.1.2.3", "rl:assistant:all"}
+	if len(fake.keys) != len(want) {
+		t.Fatalf("keys = %v, want %v", fake.keys, want)
+	}
+	for i := range want {
+		if fake.keys[i] != want[i] {
+			t.Fatalf("keys = %v, want %v", fake.keys, want)
+		}
+	}
+}
+
+func TestRateLimit_RouteRuleSharedBudgetDenies(t *testing.T) {
+	fake := &fakeLimiter{
+		denyKey:  "rl:assistant:all",
+		decision: ratelimit.Decision{Allowed: false, RetryAfter: 90 * time.Second},
+	}
+	rec := serveWithRoutes(fake, http.MethodPost, "/api/v1/assistant")
+	if rec.Code != http.StatusTooManyRequests || rec.Header().Get("Retry-After") != "90" {
+		t.Fatalf("status=%d retry-after=%q", rec.Code, rec.Header().Get("Retry-After"))
+	}
+}
+
+func TestRateLimit_RouteRuleIgnoresOtherPathsAndMethods(t *testing.T) {
+	fake := &fakeLimiter{decision: ratelimit.Decision{Allowed: true}}
+	serveWithRoutes(fake, http.MethodGet, "/api/v1/assistant")
+	serveWithRoutes(fake, http.MethodPost, "/api/v1/projects")
+	for _, k := range fake.keys {
+		if k != "rl:global:10.1.2.3" {
+			t.Fatalf("unexpected key %q", k)
+		}
+	}
+}

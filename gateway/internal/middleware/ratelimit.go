@@ -25,10 +25,21 @@ const (
 	redisTimeout = 500 * time.Millisecond
 )
 
+// RouteRule añade límites propios a POST de una ruta concreta: uno por IP y,
+// opcionalmente, un presupuesto compartido por todos los clientes (protege
+// una cuota externa, p. ej. la del proveedor del LLM del asistente).
+type RouteRule struct {
+	Path   string
+	Name   string
+	PerIP  Rule
+	Shared Rule
+}
+
 // RateLimit aplica el límite global por IP a todo el tráfico y, además, el
-// límite estricto de contacto a POST /api/v1/contact (ADR-0005). Si la
-// estrategia falla, deja pasar con un warning (fail-open).
-func RateLimit(limiter ratelimit.Limiter, global, contact Rule, log *slog.Logger) Middleware {
+// límite estricto de contacto a POST /api/v1/contact (ADR-0005) y los de
+// cada RouteRule. Si la estrategia falla, deja pasar con un warning
+// (fail-open).
+func RateLimit(limiter ratelimit.Limiter, global, contact Rule, log *slog.Logger, routes ...RouteRule) Middleware {
 	type check struct {
 		key  string
 		rule Rule
@@ -36,12 +47,25 @@ func RateLimit(limiter ratelimit.Limiter, global, contact Rule, log *slog.Logger
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			ip := ClientIP(r)
-			checks := make([]check, 0, 2)
+			checks := make([]check, 0, 4)
 			if global.Limit > 0 {
 				checks = append(checks, check{"rl:global:" + ip, global})
 			}
 			if contact.Limit > 0 && r.Method == http.MethodPost && r.URL.Path == contactPath {
 				checks = append(checks, check{"rl:contact:" + ip, contact})
+			}
+			if r.Method == http.MethodPost {
+				for _, rr := range routes {
+					if r.URL.Path != rr.Path {
+						continue
+					}
+					if rr.PerIP.Limit > 0 {
+						checks = append(checks, check{"rl:" + rr.Name + ":" + ip, rr.PerIP})
+					}
+					if rr.Shared.Limit > 0 {
+						checks = append(checks, check{"rl:" + rr.Name + ":all", rr.Shared})
+					}
+				}
 			}
 			for _, c := range checks {
 				ctx, cancel := context.WithTimeout(r.Context(), redisTimeout)

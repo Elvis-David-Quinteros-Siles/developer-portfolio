@@ -9,6 +9,7 @@ import { WordReveal } from "@/components/motion/WordReveal";
 import { StackMarquee } from "@/components/sections/StackMarquee";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Button } from "@/components/ui/button";
+import { AskTrigger } from "@/features/assistant/AskTrigger";
 import { useBootReady } from "@/features/live-system/bootSignal";
 import { LiveSystemCard } from "@/features/live-system/LiveSystemCard";
 import { useExperience, useProfile, useProjects } from "@/hooks/usePortfolioData";
@@ -190,6 +191,9 @@ export function Hero() {
           <motion.p variants={item} className="mt-3 font-mono text-xs text-faint">
             {m.reassurance}
           </motion.p>
+          <motion.div variants={item} className="mt-8">
+            <AskTrigger />
+          </motion.div>
         </motion.div>
 
         {/* En móvil el mapa vive solo en el recorrido (justo debajo): aquí sería un duplicado */}

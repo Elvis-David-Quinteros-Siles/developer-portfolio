@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { AssistantRoot } from "@/features/assistant/AssistantRoot";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { useSpotlight } from "@/hooks/useSpotlight";
 import type { Locale } from "@/i18n/config";
@@ -55,6 +56,8 @@ function Frame({ pathname, children }: { pathname: string; children: ReactNode }
       <main id="main">{children}</main>
       <Footer />
       <CommandPalette pathname={pathname} />
+      {/* En la portada móvil la barra inferior ya trae el acceso al asistente */}
+      <AssistantRoot mobileFab={pathname !== "/"} />
     </>
   );
 }
