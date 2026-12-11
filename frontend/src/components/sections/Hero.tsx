@@ -7,6 +7,7 @@ import { CountUp } from "@/components/motion/CountUp";
 import { ParticleField } from "@/components/motion/ParticleField";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { StackMarquee } from "@/components/sections/StackMarquee";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { Button } from "@/components/ui/button";
 import { useBootReady } from "@/features/live-system/bootSignal";
 import { LiveSystemCard } from "@/features/live-system/LiveSystemCard";
@@ -155,12 +156,14 @@ export function Hero() {
           </motion.p>
 
           <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg" className="w-full sm:w-auto">
-              <a href={href("/#contact")}>
-                {m.primaryCta}
-                <ArrowRight aria-hidden="true" />
-              </a>
-            </Button>
+            <Magnetic className="w-full sm:w-auto">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <a href={href("/#contact")}>
+                  {m.primaryCta}
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              </Button>
+            </Magnetic>
             <Button asChild variant="outline" size="lg" className="flex-1 sm:flex-none">
               <a href={t.layout.nav.cvHref} download>
                 <FileDown aria-hidden="true" />

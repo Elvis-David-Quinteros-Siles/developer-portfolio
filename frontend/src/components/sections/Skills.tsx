@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useInView } from "framer-motion";
+import { useRef, useState } from "react";
 
 import {
   Activity,
@@ -36,7 +37,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSkillCategories } from "@/hooks/usePortfolioData";
 import { useI18n } from "@/i18n/I18nProvider";
-import { cn } from "@/lib/utils";
 import type { Skill } from "@/types/api";
 
 /** Mapa de slugs de icono (DATABASE.md: `simple-icons:go`, `lucide:layers`…) a lucide. */
@@ -92,8 +92,11 @@ function skillIcon(iconSlug: string): LucideIcon {
 
 function LevelDots({ level, name }: { level: number; name: string }) {
   const { levelAriaLabel } = useI18n().t.skills;
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   return (
     <div
+      ref={ref}
       role="meter"
       aria-valuemin={1}
       aria-valuemax={5}
@@ -102,14 +105,15 @@ function LevelDots({ level, name }: { level: number; name: string }) {
       className="flex items-center gap-1"
     >
       {Array.from({ length: 5 }, (_, i) => (
-        <span
-          key={i}
-          aria-hidden="true"
-          className={cn(
-            "h-1.5 w-4 rounded-full transition-colors",
-            i < level ? "bg-gradient-to-r from-accent to-accent/70" : "bg-raised",
+        <span key={i} aria-hidden="true" className="h-1.5 w-4 overflow-hidden rounded-full bg-raised">
+          {i < level && inView && (
+            // Se llenan en secuencia al aparecer, como una barra de carga
+            <span
+              className="skill-pip block h-full rounded-full bg-gradient-to-r from-accent to-accent2/80"
+              style={{ animationDelay: `${0.25 + i * 0.09}s` }}
+            />
           )}
-        />
+        </span>
       ))}
     </div>
   );

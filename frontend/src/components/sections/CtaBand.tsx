@@ -1,6 +1,7 @@
 import { ArrowRight, FileDown } from "lucide-react";
 
 import { Reveal } from "@/components/motion/Reveal";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/I18nProvider";
 
@@ -35,12 +36,14 @@ export function CtaBand() {
             <p className="mt-4 max-w-xl text-pretty leading-relaxed text-muted">{m.text}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
-            <Button asChild size="lg">
-              <a href={href("/#contact")}>
-                {m.primary}
-                <ArrowRight aria-hidden="true" />
-              </a>
-            </Button>
+            <Magnetic>
+              <Button asChild size="lg" className="w-full">
+                <a href={href("/#contact")}>
+                  {m.primary}
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              </Button>
+            </Magnetic>
             <Button asChild variant="ghost" size="lg">
               <a href={t.layout.nav.cvHref} download>
                 <FileDown aria-hidden="true" />

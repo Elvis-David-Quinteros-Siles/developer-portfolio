@@ -3,6 +3,7 @@ import { ArrowRight, FileDown, Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { useShortcutLabel } from "@/components/layout/CommandPalette";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { Button } from "@/components/ui/button";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { LanguageSwitcher } from "@/i18n/components/LanguageSwitcher";
@@ -158,12 +159,14 @@ export function Navbar({ pathname }: { pathname: string }) {
               CV
             </a>
           </Button>
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href={href("/#contact")} aria-label={nav.ctaAriaLabel}>
-              {nav.cta}
-              <ArrowRight aria-hidden="true" />
-            </a>
-          </Button>
+          <Magnetic className="hidden sm:inline-flex" strength={0.2}>
+            <Button asChild size="sm">
+              <a href={href("/#contact")} aria-label={nav.ctaAriaLabel}>
+                {nav.cta}
+                <ArrowRight aria-hidden="true" />
+              </a>
+            </Button>
+          </Magnetic>
           <Button
             ref={menuButtonRef}
             variant="ghost"

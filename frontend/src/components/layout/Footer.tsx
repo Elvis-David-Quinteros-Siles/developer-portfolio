@@ -217,7 +217,7 @@ export function Footer() {
 
       {/* Firma: el nombre a todo el ancho, recortado por abajo, como cierre */}
       <div aria-hidden="true" className="overflow-hidden">
-        <p className="font-display mx-auto max-w-[100rem] select-none whitespace-nowrap bg-gradient-to-b from-ink/25 to-transparent bg-clip-text px-4 text-center text-[17vw] leading-[0.8] text-transparent [margin-bottom:-0.12em]">
+        <p className="footer-sheen font-display mx-auto max-w-[100rem] select-none whitespace-nowrap bg-clip-text px-4 text-center text-[17vw] leading-[0.8] text-transparent [margin-bottom:-0.12em]">
           Elvis Quinteros
         </p>
       </div>
