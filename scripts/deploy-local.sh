@@ -108,4 +108,16 @@ fi
 
 as_owner sh -c 'printf "%s\n" "$1" > "$2"' _ "$IMAGE_TAG" "$TAG_FILE"
 echo "==> OK: $IMAGE_TAG desplegado y verificado"
+
+# Cada despliegue deja un tag por servicio; sin poda llenan el disco. Se
+# conservan la versión actual, la anterior (para el rollback) y latest.
+echo "==> Borro versiones viejas (conservo $IMAGE_TAG, ${PREVIOUS_TAG:-ninguna} y latest)"
+for service in $SERVICES; do
+    docker image ls "portfolio-${service}" --format '{{.Tag}}' | while read -r tag; do
+        case "$tag" in
+            latest|"$IMAGE_TAG"|"$PREVIOUS_TAG"|"<none>") ;;
+            *) docker image rm "portfolio-${service}:${tag}" >/dev/null || true ;;
+        esac
+    done
+done
 docker compose ps
