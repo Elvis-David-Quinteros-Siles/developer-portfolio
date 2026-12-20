@@ -111,7 +111,7 @@ export function Navbar({ pathname }: { pathname: string }) {
             className="size-8 shrink-0 transition-[filter] duration-300 group-hover:drop-shadow-[0_0_10px_rgb(var(--accent-rgb)/0.5)]"
           />
           <span className="hidden text-muted transition-colors group-hover:text-ink sm:inline">
-            elvis<span className="text-accent">.</span>quinteros
+            edqs
           </span>
         </a>
 
