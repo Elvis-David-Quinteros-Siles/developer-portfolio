@@ -259,8 +259,8 @@ export const fallbackContent: PortfolioContent = {
       "title": "Core infrastructure: event bus and observability",
       "summary": "Cross-cutting services for an ecosystem of systems: RabbitMQ, Prometheus, Alertmanager, Loki, Alloy and Grafana with segmented networks.",
       "description": "## Context\n\nA shared services platform for an organization with many systems: what they all need and none of them should run on its own.\n\n## Components\n\n- RabbitMQ as the shared event bus.\n- Prometheus + Alertmanager for metrics and alerts.\n- Loki + Alloy for centralized logs (Alloy replaces Promtail).\n- Grafana as the unified visualization layer.\n- Read-only proxy for the Docker API.",
-      "problem": "The ecosystem had two RabbitMQ brokers and four independent MinIO instances: each duplicate added credentials, undefined backups and unmonitored points of failure.",
-      "solution": "Consolidation into a shared bus and shared observability, kept apart from storage by blast radius. Six explicitly named Docker networks, each with a concrete security purpose: datasources stay on internal networks and only Grafana and Alertmanager have outbound Internet access.",
+      "problem": "The ecosystem had duplicated services without unified monitoring.",
+      "solution": "Consolidation into a shared event bus and shared observability, kept apart from storage by blast radius, with Docker networks segmented by purpose.",
       "outcome": "A stable contract for integrating any system (networks by name, not by folder) and centralized visibility into metrics, logs and alerts.",
       "stack": [
         "RabbitMQ",
@@ -418,7 +418,7 @@ export const fallbackContent: PortfolioContent = {
           "icon": "simple-icons:nextdotjs",
           "level": 4,
           "years": 2,
-          "description": "Frontend of the AdminCentral SSO and the full stack blog",
+          "description": "Frontend of the institutional SSO and the full stack blog",
           "display_order": 2
         },
         {
@@ -639,7 +639,7 @@ export const fallbackContent: PortfolioContent = {
           "icon": "lucide:keyround",
           "level": 5,
           "years": 1,
-          "description": "AdminCentral: centralized authentication for DTIC's systems",
+          "description": "Institutional centralized authentication for 5 systems",
           "display_order": 1
         },
         {
@@ -648,7 +648,7 @@ export const fallbackContent: PortfolioContent = {
           "icon": "lucide:shieldcheck",
           "level": 4,
           "years": 1,
-          "description": "Second factor, single session with revocation and device control",
+          "description": "Two-factor authentication in production",
           "display_order": 2
         },
         {
@@ -657,7 +657,7 @@ export const fallbackContent: PortfolioContent = {
           "icon": "lucide:lock",
           "level": 4,
           "years": 2,
-          "description": "Per-system encrypted tokens bound to the client",
+          "description": "Token issuance and validation in APIs",
           "display_order": 3
         },
         {
@@ -689,16 +689,14 @@ export const fallbackContent: PortfolioContent = {
       "location": "Santa Cruz, Bolivia",
       "start_date": "2026-01-01",
       "end_date": null,
-      "description": "Sole owner of AdminCentral, the institutional single sign-on (SSO) that grants access to DTIC's systems, and developer of several systems built on top of it.",
+      "description": "Sole owner of the institutional single sign-on (SSO) and developer of several systems built on top of it.",
       "achievements": [
-        "AdminCentral (institutional SSO): I designed, built and maintain the centralized authentication for DTIC's systems (Django, Next.js, PostgreSQL, Redis, RabbitMQ). Connected 5 systems — Certifications, Tribunal, Expociencia, Consanguinity and Archives — and trained the team on its use.",
-        "SSO security: per-system encrypted tokens bound to the client, 2FA, single session with revocation across all systems, device control, access schedules and auditing; backed by more than 900 automated tests.",
-        "Shared infrastructure: unified storage and the event bus (SeaweedFS, RabbitMQ) with metrics, logs and alerts (Prometheus, Grafana, Loki), replacing 4 instances sharing a root credential with a scheme of per-system credentials and verified backups.",
-        "Teaching Assistants System (HR): assistantship report workflow with chained approval (professors, program directors, vice-deans and deans) and payroll generation; it serves ~1,950 teaching assistants across 18 faculties.",
-        "AI WhatsApp chatbot: RAG assistant over institutional documents that answers student questions; admin panel and API to embed it in other websites.",
-        "Digital Certificates: bulk certificate issuance with templates, automatic email delivery and public QR validation, plus an API so other systems (Web Portal, Court of Justice) can issue their own.",
-        "File upload service: a centralized service that other systems consume by storing only an identifier; direct uploads with presigned URLs, multipart uploads, real file-type verification, antivirus scanning and thumbnails.",
-        "Technical foundation and quality: base template and core library (SSO, permissions and auditing) to speed up new systems, deployed with Docker and Nginx on rootless containers."
+        "Institutional SSO: design, development and maintenance of centralized authentication for 5 systems, with 2FA and more than 900 automated tests.",
+        "Teaching Assistants System: reports with chained approval and payroll generation, for about 1,950 teaching assistants across 18 faculties.",
+        "Digital Certificates: bulk issuance, automatic email delivery and public QR validation.",
+        "AI WhatsApp assistant (RAG) for student questions.",
+        "Shared services: centralized file uploads, monitoring and alerts.",
+        "Base template and core library to speed up new systems."
       ],
       "tech": [
         "Django",
@@ -706,10 +704,6 @@ export const fallbackContent: PortfolioContent = {
         "PostgreSQL",
         "Redis",
         "RabbitMQ",
-        "SeaweedFS",
-        "Prometheus",
-        "Grafana",
-        "Loki",
         "Docker",
         "Nginx"
       ],

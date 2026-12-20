@@ -32,7 +32,7 @@ export const services = defineMessages({
       architecture: {
         title: "Arquitectura y plataforma",
         text: "Clean Architecture, eventos y una base común para que los siguientes sistemas nazcan bien hechos.",
-        proof: "Infraestructura compartida del DTIC",
+        proof: "Infraestructura compartida con observabilidad",
       },
     },
     process: {
@@ -72,7 +72,7 @@ export const services = defineMessages({
       architecture: {
         title: "Architecture and platform",
         text: "Clean Architecture, events and a shared foundation so the next systems are born well built.",
-        proof: "DTIC shared infrastructure",
+        proof: "Shared infrastructure with observability",
       },
     },
     process: {

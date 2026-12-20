@@ -61,8 +61,8 @@
       <h2>Professional Summary</h2>
       <p>
         Developer focused on backend and applied AI, responsible for UAGRM's institutional single sign-on (SSO) in
-        production. Specialized in Django and React/Next.js, with experience in application security (2FA, encrypted
-        tokens, session control), event-driven architectures and the integration of AI agents and language models (RAG,
+        production. Specialized in Django and React/Next.js, with experience in application security (2FA, session
+        control), event-driven architectures and the integration of AI agents and language models (RAG,
         LangChain). Deployment with Docker; Scrum certified and holder of a postgraduate diploma in DevSecOps.
       </p>
     </section>
@@ -72,45 +72,14 @@
 
       <h3>Software Developer — DTIC, UAGRM</h3>
       <p class="meta"><span>Santa Cruz, Bolivia</span><span>January 2026 – Present</span></p>
+      <p>Sole owner of the institutional single sign-on (SSO) and developer of several systems built on top of it.</p>
       <ul>
-        <li>
-          <b>AdminCentral (institutional SSO):</b> as sole owner, I designed, built and maintain the centralized
-          authentication that grants access to DTIC's systems (Django, Next.js, PostgreSQL, Redis, RabbitMQ). Connected 5
-          systems to the platform — Certifications, Tribunal, Expociencia, Consanguinity and Archives — and trained the
-          team on its use.
-        </li>
-        <li>
-          <b>SSO security:</b> per-system encrypted tokens bound to the client, 2FA, single session with revocation across
-          all systems, device control, access schedules and auditing; backed by more than 900 automated tests.
-        </li>
-        <li>
-          <b>Shared infrastructure:</b> unified storage and the event bus (SeaweedFS, RabbitMQ) with metrics, logs and
-          alerts (Prometheus, Grafana, Loki), replacing 4 instances sharing a root credential with a scheme of per-system
-          credentials and verified backups.
-        </li>
-        <li>
-          <b>Teaching Assistants System (HR):</b> built the assistantship report workflow with chained approval
-          (professors, program directors, vice-deans and deans) and payroll generation; it serves ~1,950 teaching
-          assistants across 18 faculties.
-        </li>
-        <li>
-          <b>AI WhatsApp chatbot:</b> RAG assistant over institutional documents that answers student questions; admin
-          panel and API to embed it in other websites.
-        </li>
-        <li>
-          <b>Digital Certificates:</b> built a generic system for bulk certificate issuance with templates, automatic email
-          delivery and public QR validation, plus an API so other systems (Web Portal, Court of Justice) can issue their own
-          certificates.
-        </li>
-        <li>
-          <b>File upload service:</b> a centralized service that other systems consume by storing only an identifier:
-          direct uploads with presigned URLs, multipart uploads, real file-type verification, antivirus scanning and
-          thumbnail generation.
-        </li>
-        <li>
-          <b>Technical foundation and quality:</b> created a base template and a core library (SSO, permissions and
-          auditing) to speed up new systems, deployed with Docker and Nginx on rootless containers.
-        </li>
+        <li><b>Institutional SSO:</b> design, development and maintenance of centralized authentication for 5 systems, with 2FA and more than 900 automated tests.</li>
+        <li><b>Teaching Assistants System:</b> reports with chained approval and payroll generation, for about 1,950 teaching assistants across 18 faculties.</li>
+        <li><b>Digital Certificates:</b> bulk issuance, automatic email delivery and public QR validation.</li>
+        <li><b>AI WhatsApp assistant:</b> RAG assistant that answers student questions.</li>
+        <li><b>Shared services:</b> centralized file uploads, monitoring and alerts.</li>
+        <li><b>Technical foundation:</b> base template and core library to speed up new systems.</li>
       </ul>
 
       <h3>Intern — Systems Department, Grupo Venado</h3>

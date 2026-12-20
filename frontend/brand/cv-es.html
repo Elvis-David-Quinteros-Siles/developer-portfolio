@@ -1,0 +1,145 @@
+<!doctype html>
+<!--
+  Fuente del CV en español (public/cv.pdf). Mismo formato que brand/cv-en.html.
+  Para regenerar el PDF:
+    docker run --rm -v "$PWD":/w -w /w mcr.microsoft.com/playwright/python:v1.47.0-jammy \
+      sh -c "pip install -q playwright==1.47.0 && python3 scripts/render-cv.py brand/cv-es.html public/cv.pdf"
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>CV_Elvis_Quinteros_FullStack_v3</title>
+    <style>
+      @page { size: Letter; margin: 0.6in 0.75in 0.6in 0.75in; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Times New Roman", "Liberation Serif", Tinos, serif;
+        font-style: italic;
+        font-size: 9pt;
+        line-height: 1.3;
+        color: #000;
+        text-align: justify;
+      }
+      a { color: #1155cc; }
+      header { text-align: center; margin-bottom: 8pt; }
+      h1 { font-size: 14pt; margin: 0 0 3pt; letter-spacing: 0.2pt; }
+      .headline { font-size: 10pt; font-weight: bold; margin: 0 0 2pt; }
+      .contact { font-size: 8.5pt; margin: 0; }
+      h2 {
+        font-size: 9.5pt;
+        text-transform: uppercase;
+        margin: 9pt 0 5pt;
+        padding-bottom: 1pt;
+        border-bottom: 0.75pt solid #000;
+      }
+      h3 { font-size: 9pt; margin: 6pt 0 0; }
+      .meta { font-size: 8pt; margin: 0 0 3pt; }
+      .meta span + span { margin-left: 10pt; }
+      ul { margin: 0 0 2pt; padding-left: 24pt; }
+      li { margin: 0 0 3pt; padding-left: 4pt; }
+      p { margin: 0 0 3pt; }
+      section { break-inside: auto; }
+      li, h3 { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ELVIS DAVID QUINTEROS SILES</h1>
+      <p class="headline">Ingeniero de Software &nbsp;·&nbsp; IA aplicada y Backend</p>
+      <p class="contact">Warnes, Santa Cruz, Bolivia &nbsp;·&nbsp; +591 76641029 &nbsp;·&nbsp; dquinteros630@gmail.com</p>
+      <p class="contact">
+        <a href="https://edqs.online/">Portafolio: edqs.online</a> &nbsp;·&nbsp;
+        <a href="https://github.com/10ElvisDqs">GitHub</a> &nbsp;·&nbsp;
+        <a href="https://linkedin.com/in/elvis-david-quinteros-siles-2939a6225">LinkedIn</a> &nbsp;·&nbsp;
+        <a href="https://www.datacamp.com/portfolio/dquinteros630">DataCamp</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Perfil profesional</h2>
+      <p>
+        Desarrollador con enfoque en backend e IA aplicada, responsable del inicio de sesión único (SSO) institucional de
+        la UAGRM en producción. Especializado en Django y React/Next.js, con experiencia en seguridad de aplicaciones
+        (2FA, control de sesiones), arquitecturas por eventos e integración de agentes de IA y modelos de lenguaje (RAG,
+        LangChain). Despliegue con Docker; certificado en Scrum y Diplomado en DevSecOps.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experiencia profesional</h2>
+
+      <h3>Desarrollador de Software — DTIC, UAGRM</h3>
+      <p class="meta"><span>Santa Cruz, Bolivia</span><span>Enero 2026 – a la fecha</span></p>
+      <p>Único responsable del inicio de sesión único (SSO) institucional y desarrollador de varios sistemas que se apoyan en él.</p>
+      <ul>
+        <li><b>SSO institucional:</b> diseño, desarrollo y mantenimiento de la autenticación centralizada para 5 sistemas, con 2FA y más de 900 pruebas automatizadas.</li>
+        <li><b>Sistema de Auxiliares de Docencia:</b> informes con aprobación en cadena y generación de planillas, para unos 1.950 auxiliares de 18 facultades.</li>
+        <li><b>Certificados Digitales:</b> emisión masiva, envío automático por correo y validación pública con QR.</li>
+        <li><b>Asistente de WhatsApp con IA (RAG)</b> para consultas de estudiantes.</li>
+        <li><b>Servicios compartidos:</b> carga centralizada de archivos, monitoreo y alertas.</li>
+        <li><b>Base técnica:</b> plantilla base y librería core para acelerar nuevos sistemas.</li>
+      </ul>
+
+      <h3>Pasante — Área de Sistemas, Grupo Venado</h3>
+      <p class="meta"><span>Santa Cruz, Bolivia</span><span>Marzo 2025 – Septiembre 2025</span></p>
+      <ul>
+        <li>Desarrollo de nuevas funcionalidades del ERP corporativo Suite Venado, mejorando la usabilidad y automatización de procesos internos.</li>
+        <li>Implementación de APIs RESTful con Django entre módulos del ERP y aplicaciones externas, con optimización de bases de datos PostgreSQL, SQL Server y MongoDB.</li>
+      </ul>
+
+      <h3>Desarrollador Full Stack — Freelance</h3>
+      <p class="meta"><span>Santa Cruz, Bolivia</span><span>Enero 2023 – Actualidad</span></p>
+      <ul>
+        <li>Desarrollo de aplicaciones web y móviles, mejorando funcionalidad y experiencia de usuario.</li>
+        <li>APIs RESTful con Laravel, ASP.NET Core, Spring Boot y Nest.js; bases de datos PostgreSQL, MySQL y SQL Server con optimización de consultas, y despliegue con Docker.</li>
+      </ul>
+
+      <h3>Auxiliar de Cátedra — Ingeniería en Sistemas, UAGRM</h3>
+      <p class="meta"><span>Montero, Bolivia</span><span>Enero 2023 – Diciembre 2025</span></p>
+      <ul>
+        <li>Apoyo docente en Programación I y II (C++), Estructuras de Datos (Java, C++) y Base de Datos II (SQL Server, Python, Pandas), con diseño de ejercicios prácticos y mentoría en proyectos de estudiantes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Proyectos personales</h2>
+      <p>Más proyectos y demos en vivo en <a href="https://edqs.online/">edqs.online</a>.</p>
+      <ul>
+        <li><b>Triage de alertas AML con agentes de IA:</b> plataforma que prioriza alertas de lavado de dinero con agentes de IA, riesgo explicable y auditoría inmutable (Python, FastAPI, LangGraph, MLflow, Grafana). <a href="https://aml.edqs.online">Ver plataforma</a>.</li>
+        <li><b>Anime Recommender:</b> recomendador por lenguaje natural que combina búsqueda semántica y un LLM (Python, LangChain, ChromaDB, Streamlit, Kubernetes). <a href="https://anime.edqs.online">Demo</a> &nbsp;·&nbsp; <a href="https://github.com/Elvis-David-Quinteros-Siles/anime-recommender-llmops">Código</a>.</li>
+        <li><b>Plataforma de blog full stack:</b> blog multiusuario con autenticación JWT + OTP, editor, analíticas y almacenamiento de imágenes (Django REST, Next.js, Celery, Redis, MinIO, Docker). <a href="https://blog.edqs.online">Demo</a> &nbsp;·&nbsp; <a href="https://github.com/Elvis-David-Quinteros-Siles/drf-nextjs-blog">Código</a>.</li>
+        <li><b>Holo — tarjeta de presentación en realidad aumentada:</b> muestra una persona en 3D y responde por voz desde el navegador (React, TypeScript, Three.js, WebXR). <a href="https://holo.edqs.online/c/elvis">Visor AR</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Formación académica</h2>
+      <ul>
+        <li><b>Ingeniería en Sistemas</b> — Universidad Autónoma Gabriel René Moreno (UAGRM). Agosto 2020 – Enero 2025.</li>
+        <li><b>Diplomado en DevSecOps Essentials</b> — UAGRM School of Engineering (SOE). Abril – Agosto 2025. Nube (Azure, AWS, GCP), IaC (Terraform, Ansible), Docker y Kubernetes, CI/CD (GitLab, Jenkins), DevSecOps (SAST, DAST, SCA).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Formación complementaria y certificaciones</h2>
+      <ul>
+        <li><b>Científico de Datos en Python</b> — DataCamp (sep–nov 2025) &nbsp;·&nbsp; <b>Ingeniero de Datos en Python</b> — DataCamp (ene–may 2025) &nbsp;·&nbsp; <b>Scrum Foundation Professional (SFPC)</b> — Certiprof (2024).</li>
+        <li><b>Cursos:</b> Python y Docker profesional (Código Facilito, 2024); Java y Angular (Udemy, 2024).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Competencias técnicas</h2>
+      <ul>
+        <li><b>Backend:</b> Django (DRF, GraphQL), ASP.NET Core, Laravel, Spring Boot, Nest.js &nbsp;·&nbsp; APIs REST</li>
+        <li><b>Frontend:</b> React, Next.js, TypeScript, Angular</li>
+        <li><b>Bases de datos:</b> PostgreSQL, SQL Server, MySQL, MongoDB, Informix, Redis</li>
+        <li><b>DevOps / Infraestructura:</b> Docker, Nginx, RabbitMQ, MinIO, Kubernetes, CI/CD, observabilidad (Prometheus, Grafana), nube (Azure, AWS, GCP)</li>
+        <li><b>IA y productividad:</b> desarrollo asistido por agentes (Claude Code), RAG, LangChain/LangGraph, LLMs locales (Ollama)</li>
+        <li><b>Seguridad / Metodologías:</b> SSO, 2FA, JWT/JWE, DevSecOps (SAST, DAST, SCA), Scrum</li>
+      </ul>
+    </section>
+  </body>
+</html>

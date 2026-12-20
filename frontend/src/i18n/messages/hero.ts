@@ -15,7 +15,7 @@ export const hero = defineMessages({
     promiseLead: "Backends seguros que llegan a producción",
     promiseHighlight: "y se quedan ahí.",
     pitch:
-      "Diseñé y mantengo el inicio de sesión único de la UAGRM: un acceso para 5 sistemas, con 2FA, tokens cifrados y más de 900 pruebas automatizadas. Django, React/Next.js, Go e IA aplicada.",
+      "Diseñé y mantengo el inicio de sesión único institucional de la UAGRM: un acceso para 5 sistemas, con 2FA y más de 900 pruebas automatizadas. Django, React/Next.js, Go e IA aplicada.",
     primaryCta: "Hablemos de tu proyecto",
     secondaryCta: "Descargar CV",
     reassurance: "Respondo en menos de 48 h · CV en PDF de 2 páginas",
@@ -40,7 +40,7 @@ export const hero = defineMessages({
     promiseLead: "Secure backends that reach production",
     promiseHighlight: "and stay there.",
     pitch:
-      "I designed and maintain UAGRM's single sign-on: one login for 5 systems, with 2FA, encrypted tokens and 900+ automated tests. Django, React/Next.js, Go and applied AI.",
+      "I designed and maintain UAGRM's institutional single sign-on: one login for 5 systems, with 2FA and 900+ automated tests. Django, React/Next.js, Go and applied AI.",
     primaryCta: "Let's talk about your project",
     secondaryCta: "Download CV",
     reassurance: "I reply within 48 h · 2-page PDF CV",

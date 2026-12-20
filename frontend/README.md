@@ -97,9 +97,9 @@ const { t, href, format } = useI18n();
   en `messages/index.ts`.
 - **Idioma nuevo:** añadirlo a `LOCALES` y `LOCALE_META`; el typecheck marca cada
   catálogo y cada `Record<Locale, …>` (p. ej. `content/index.ts`) que falte.
-- **CV por idioma:** `layout.nav.cvHref` (`/cv.pdf`, `/cv-en.pdf`). El CV en
-  inglés se genera desde `brand/cv-en.html` con `scripts/render-cv.py` (el
-  comando con Docker está en la cabecera del HTML).
+- **CV por idioma:** `layout.nav.cvHref` (`/cv.pdf`, `/cv-en.pdf`). Ambos CV se
+  generan desde `brand/cv-es.html` y `brand/cv-en.html` con
+  `scripts/render-cv.py` (el comando con Docker está en la cabecera del HTML).
 - **Contenido de la API:** se pide con `?lang=<locale>` (salvo el idioma por
   defecto); la API devuelve cada campo traducido o, si falta, el español
   (contrato en `docs/I18N-CONTENT.md`). Las claves de React Query

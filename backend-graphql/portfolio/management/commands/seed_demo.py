@@ -219,7 +219,7 @@ class Command(BaseCommand):
             ],
             ("Frontend", "frontend", 2): [
                 ("React", "simple-icons:react", 4, "3.0", "Interfaces de los sistemas del DTIC y proyectos propios"),
-                ("Next.js", "simple-icons:nextdotjs", 4, "2.0", "Frontend del SSO AdminCentral y del blog full stack"),
+                ("Next.js", "simple-icons:nextdotjs", 4, "2.0", "Frontend del SSO institucional y del blog full stack"),
                 ("TypeScript", "simple-icons:typescript", 4, "3.0", "Tipado estricto en frontend y Nest.js"),
                 ("Angular", "simple-icons:angular", 3, "2.0", "Panel y tienda del e-commerce con Spring Boot"),
             ],
@@ -248,9 +248,9 @@ class Command(BaseCommand):
                 ("LLMs locales (Ollama)", "simple-icons:ollama", 3, "1.5", "Modelos self-hosted y embeddings privados"),
             ],
             ("Seguridad / Metodologías", "seguridad-metodologias", 6): [
-                ("SSO", "lucide:keyround", 5, "1.0", "AdminCentral: autenticación centralizada de los sistemas del DTIC"),
-                ("2FA", "lucide:shieldcheck", 4, "1.0", "Segundo factor, sesión única con revocación y control de dispositivos"),
-                ("JWT / JWE", "lucide:lock", 4, "2.0", "Tokens cifrados por sistema y atados al cliente"),
+                ("SSO", "lucide:keyround", 5, "1.0", "Autenticación centralizada institucional para 5 sistemas"),
+                ("2FA", "lucide:shieldcheck", 4, "1.0", "Autenticación de dos factores en producción"),
+                ("JWT / JWE", "lucide:lock", 4, "2.0", "Emisión y validación de tokens en APIs"),
                 ("DevSecOps (SAST, DAST, SCA)", "lucide:shieldcheck", 3, "1.5", "Diplomado en DevSecOps Essentials"),
                 ("Scrum", "lucide:users", 4, "2.0", "Scrum Foundation Professional (SFPC)"),
             ],
@@ -557,15 +557,10 @@ class Command(BaseCommand):
                     "- Proxy de solo lectura para la API de Docker."
                 ),
                 problem=(
-                    "El ecosistema tenía dos brokers RabbitMQ y cuatro MinIO independientes: "
-                    "cada duplicado sumaba credenciales, respaldos sin definir y puntos de "
-                    "falla sin monitoreo."
+                    "El ecosistema tenía servicios duplicados y sin monitoreo unificado."
                 ),
                 solution=(
-                    "Consolidación en un bus y una observabilidad compartidos, separados del "
-                    "almacenamiento por radio de impacto. Seis redes Docker con nombre "
-                    "explícito y propósito de seguridad concreto: los datasources quedan en "
-                    "redes internas y solo Grafana y Alertmanager tienen salida a internet."
+                    "Consolidación en un bus de eventos y una observabilidad compartidos, separados del almacenamiento por radio de impacto y con redes Docker segmentadas por propósito."
                 ),
                 outcome=(
                     "Un contrato estable para integrar cualquier sistema (redes por nombre, "
@@ -805,21 +800,17 @@ class Command(BaseCommand):
                 start_date=datetime.date(2026, 1, 1),
                 end_date=None,
                 description=(
-                    "Único responsable de AdminCentral, el inicio de sesión único (SSO) institucional "
-                    "que da acceso a los sistemas del DTIC, y desarrollador de varios sistemas que se "
-                    "apoyan en él."
+                    "Único responsable del inicio de sesión único (SSO) institucional y desarrollador de varios sistemas que se apoyan en él."
                 ),
                 achievements=[
-                    "AdminCentral (SSO institucional): diseñé, desarrollé y mantengo la autenticación centralizada de los sistemas del DTIC (Django, Next.js, PostgreSQL, Redis, RabbitMQ). Conecté 5 sistemas —Certificaciones, Tribunal, Expociencia, Consanguinidad y Archivos— y capacité al equipo en su uso.",
-                    "Seguridad del SSO: tokens cifrados por sistema y atados al cliente, 2FA, sesión única con revocación en todos los sistemas, control de dispositivos, horarios de acceso y auditoría; respaldado por más de 900 pruebas automatizadas.",
-                    "Infraestructura compartida: unifiqué el almacenamiento y el bus de eventos (SeaweedFS, RabbitMQ) con métricas, logs y alertas (Prometheus, Grafana, Loki), reemplazando 4 instancias con credencial root compartida por un esquema con credenciales y respaldos verificados por sistema.",
-                    "Sistema de Auxiliares de Docencia (RR. HH.): flujo de informes de ayudantía con aprobación en cadena (docentes, directores de carrera, vicedecanos y decanos) y generación de planillas; atiende a ~1.950 auxiliares de las 18 facultades.",
-                    "Chatbot de WhatsApp con IA: asistente con RAG sobre documentos institucionales que atiende consultas de estudiantes; panel de administración y API para integrarlo en otras webs.",
-                    "Certificados Digitales: emisión masiva de certificados con plantillas, envío automático por correo y QR de validación pública, más una API para que otros sistemas (Portal Web, Tribunal de Justicia) emitan los suyos.",
-                    "Servicio de carga de archivos: servicio centralizado que el resto de sistemas consume guardando solo un identificador; subida directa con URLs prefirmadas, carga por partes, verificación del tipo real, escaneo antivirus y miniaturas.",
-                    "Base técnica y calidad: plantilla base y librería core (SSO, permisos y auditoría) para acelerar nuevos sistemas, con despliegue en Docker y Nginx sobre contenedores sin root.",
+                    "SSO institucional: diseño, desarrollo y mantenimiento de la autenticación centralizada para 5 sistemas, con 2FA y más de 900 pruebas automatizadas.",
+                    "Sistema de Auxiliares de Docencia: informes con aprobación en cadena y generación de planillas, para unos 1.950 auxiliares de 18 facultades.",
+                    "Certificados Digitales: emisión masiva, envío automático por correo y validación pública con QR.",
+                    "Asistente de WhatsApp con IA (RAG) para consultas de estudiantes.",
+                    "Servicios compartidos: carga centralizada de archivos, monitoreo y alertas.",
+                    "Plantilla base y librería core para acelerar nuevos sistemas.",
                 ],
-                tech=["Django", "Next.js", "PostgreSQL", "Redis", "RabbitMQ", "SeaweedFS", "Prometheus", "Grafana", "Loki", "Docker", "Nginx"],
+                tech=["Django", "Next.js", "PostgreSQL", "Redis", "RabbitMQ", "Docker", "Nginx"],
                 display_order=1,
             ),
             dict(
