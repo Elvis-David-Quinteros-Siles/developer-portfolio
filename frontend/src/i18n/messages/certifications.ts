@@ -4,7 +4,7 @@ export const certifications = defineMessages({
   es: {
     ariaLabel: "Certificaciones",
     heading: {
-      eyebrow: "07 · credenciales",
+      eyebrow: "09 · credenciales",
       title: "Credenciales y formación",
       description:
         "Validación externa de lo que practico a diario y la base académica que la sostiene.",
@@ -16,7 +16,7 @@ export const certifications = defineMessages({
   en: {
     ariaLabel: "Certifications",
     heading: {
-      eyebrow: "07 · credentials",
+      eyebrow: "09 · credentials",
       title: "Credentials & education",
       description:
         "External validation of what I practice every day, and the academic grounding behind it.",

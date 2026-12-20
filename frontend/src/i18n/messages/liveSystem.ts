@@ -46,7 +46,7 @@ export const liveSystem = defineMessages({
       play: "Reproducir recorrido",
       pause: "Pausar recorrido",
       listAriaLabel: "Servicios de la plataforma",
-      eyebrow: "el sistema por dentro",
+      eyebrow: "01 · el sistema por dentro",
       title: "Estás navegando dentro de mi trabajo",
       description:
         "Este portafolio no es una plantilla: es una plataforma de 8 servicios en producción. Elige un servicio y mira lo que acaba de pasar con tu visita.",
@@ -131,7 +131,7 @@ export const liveSystem = defineMessages({
       play: "Play tour",
       pause: "Pause tour",
       listAriaLabel: "Platform services",
-      eyebrow: "the system inside",
+      eyebrow: "01 · the system inside",
       title: "You're browsing inside my work",
       description:
         "This portfolio isn't a template: it's an 8-service platform running in production. Pick a service and see what just happened during your visit.",

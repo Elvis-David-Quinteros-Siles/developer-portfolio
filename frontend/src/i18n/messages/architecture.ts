@@ -4,7 +4,7 @@ export const architecture = defineMessages({
   es: {
     ariaLabel: "Arquitectura",
     heading: {
-      eyebrow: "05 · arquitectura",
+      eyebrow: "07 · arquitectura",
       title: "Arquitectura de software",
       description:
         "No es teoría: este portfolio corre sobre estos principios. Elige un patrón y mira dónde vive en el código que sirve esta página.",
@@ -20,7 +20,7 @@ export const architecture = defineMessages({
   en: {
     ariaLabel: "Architecture",
     heading: {
-      eyebrow: "05 · architecture",
+      eyebrow: "07 · architecture",
       title: "Software architecture",
       description:
         "Not theory: this portfolio runs on these principles. Pick a pattern and see where it lives in the code serving this page.",

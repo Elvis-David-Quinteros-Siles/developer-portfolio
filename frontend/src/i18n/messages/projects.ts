@@ -5,7 +5,7 @@ export const projects = defineMessages({
   es: {
     ariaLabel: "Proyectos",
     heading: {
-      eyebrow: "03 · proyectos",
+      eyebrow: "04 · proyectos",
       title: "Proyectos destacados",
       description:
         "Sistemas reales con problema, solución y resultado. Cada uno tiene su historia técnica completa.",
@@ -25,7 +25,7 @@ export const projects = defineMessages({
   en: {
     ariaLabel: "Projects",
     heading: {
-      eyebrow: "03 · projects",
+      eyebrow: "04 · projects",
       title: "Featured projects",
       description:
         "Real systems with a problem, a solution and an outcome. Each one has its full technical story.",

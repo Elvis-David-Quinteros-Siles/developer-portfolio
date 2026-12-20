@@ -5,7 +5,7 @@ export const about = defineMessages({
   es: {
     ariaLabel: "Sobre mí",
     heading: {
-      eyebrow: "06 · sobre mí",
+      eyebrow: "08 · sobre mí",
       title: "Historia y filosofía",
       description:
         "De la docencia y el trabajo freelance al SSO institucional de la UAGRM en producción.",
@@ -31,7 +31,7 @@ export const about = defineMessages({
   en: {
     ariaLabel: "About me",
     heading: {
-      eyebrow: "06 · about me",
+      eyebrow: "08 · about me",
       title: "Background and philosophy",
       description:
         "From teaching and freelance work to UAGRM's institutional SSO running in production.",

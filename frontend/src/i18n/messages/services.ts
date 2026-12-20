@@ -8,7 +8,7 @@ export const services = defineMessages({
   es: {
     ariaLabel: "Servicios",
     heading: {
-      eyebrow: "01 · servicios",
+      eyebrow: "02 · servicios",
       title: "Cómo puedo ayudarte",
       description: "Lo que entrego, con un sistema en producción detrás de cada punto.",
     },
@@ -48,7 +48,7 @@ export const services = defineMessages({
   en: {
     ariaLabel: "Services",
     heading: {
-      eyebrow: "01 · services",
+      eyebrow: "02 · services",
       title: "How I can help",
       description: "What I deliver, with a production system behind every point.",
     },

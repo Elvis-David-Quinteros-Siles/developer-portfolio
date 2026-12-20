@@ -5,7 +5,7 @@ export const lab = defineMessages({
   es: {
     ariaLabel: "Laboratorio",
     heading: {
-      eyebrow: "laboratorio",
+      eyebrow: "05 · laboratorio",
       title: "Cinco sistemas desplegados que puedes probar ahora",
       description:
         "No son capturas: cada demo corre en producción en este mismo servidor. Ábrelas, pruébalas y mira cómo están construidas.",
@@ -26,7 +26,7 @@ export const lab = defineMessages({
   en: {
     ariaLabel: "Lab",
     heading: {
-      eyebrow: "lab",
+      eyebrow: "05 · lab",
       title: "Five deployed systems you can try right now",
       description:
         "Not screenshots: every demo runs in production on this same server. Open them, try them and see how they're built.",

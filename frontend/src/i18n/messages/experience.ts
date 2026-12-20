@@ -4,7 +4,7 @@ export const experience = defineMessages({
   es: {
     ariaLabel: "Experiencia profesional",
     heading: {
-      eyebrow: "02 · trayectoria",
+      eyebrow: "03 · trayectoria",
       title: "Experiencia",
       description: "Roles, impacto medible y las tecnologías que lo hicieron posible.",
     },
@@ -14,7 +14,7 @@ export const experience = defineMessages({
   en: {
     ariaLabel: "Professional experience",
     heading: {
-      eyebrow: "02 · career",
+      eyebrow: "03 · career",
       title: "Experience",
       description: "Roles, measurable impact and the technologies that made it possible.",
     },

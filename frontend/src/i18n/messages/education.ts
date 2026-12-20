@@ -4,7 +4,7 @@ export const education = defineMessages({
   es: {
     ariaLabel: "Educación",
     heading: {
-      eyebrow: "08 · formación",
+      eyebrow: "09 · formación",
       title: "Educación",
       description: "Base académica y formación continua.",
     },
@@ -12,7 +12,7 @@ export const education = defineMessages({
   en: {
     ariaLabel: "Education",
     heading: {
-      eyebrow: "08 · education",
+      eyebrow: "09 · education",
       title: "Education",
       description: "Academic background and continuous learning.",
     },

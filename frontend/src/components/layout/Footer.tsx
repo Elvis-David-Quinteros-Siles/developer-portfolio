@@ -215,10 +215,11 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Firma: el nombre a todo el ancho, recortado por abajo, como cierre */}
+      {/* Firma: la marca a todo el ancho, recortada por abajo, como cierre.
+       * Mono espaciada como el wordmark del header y del logo. */}
       <div aria-hidden="true" className="overflow-hidden">
-        <p className="footer-sheen font-display mx-auto max-w-[100rem] select-none whitespace-nowrap bg-clip-text px-4 text-center text-[17vw] leading-[0.8] text-transparent [margin-bottom:-0.12em]">
-          Elvis Quinteros
+        <p className="footer-sheen mx-auto max-w-[100rem] select-none whitespace-nowrap bg-clip-text px-4 text-center font-mono text-[24vw] font-bold leading-[0.8] tracking-[0.12em] text-transparent [margin-bottom:-0.1em] [padding-left:calc(1rem+0.12em)] lg:text-[20rem]">
+          EDQS
         </p>
       </div>
     </footer>

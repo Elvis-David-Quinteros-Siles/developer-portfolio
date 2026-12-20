@@ -26,7 +26,7 @@ export const blog = defineMessages({
     endCta: "Hablemos",
     endAsk: "Preguntar a la IA",
     home: {
-      eyebrow: "08 · escritos",
+      eyebrow: "10 · escritos",
       title: "Notas desde producción",
       description:
         "Lo que aprendo construyendo y operando estos sistemas, con las decisiones y concesiones a la vista.",
@@ -62,7 +62,7 @@ export const blog = defineMessages({
     endCta: "Let's talk",
     endAsk: "Ask the AI",
     home: {
-      eyebrow: "08 · writing",
+      eyebrow: "10 · writing",
       title: "Notes from production",
       description:
         "What I learn building and running these systems, with the decisions and trade-offs in plain sight.",
