@@ -59,7 +59,13 @@ if [ -n "$GIT_SHA" ]; then
     # Compose files y smoke test del mismo commit que las imágenes. Solo avance
     # rápido: si el clon del servidor divergió, mejor parar que pisarlo.
     echo "==> Sincronizo $PROJECT_DIR con $GIT_SHA"
-    as_owner git fetch --quiet --prune origin
+    # Si el commit ya está en el clon no hace falta red. Si no, se baja de
+    # GIT_URL (la URL HTTPS con la que Jenkins clonó el repo público): el
+    # `origin` del servidor usa un alias SSH con la deploy key del usuario,
+    # que no existe dentro del contenedor de Jenkins.
+    if ! as_owner git cat-file -e "${GIT_SHA}^{commit}" 2>/dev/null; then
+        as_owner git fetch --quiet "${GIT_URL:-origin}" "+refs/heads/*:refs/remotes/origin/*"
+    fi
     as_owner git merge --ff-only --quiet "$GIT_SHA"
 fi
 
