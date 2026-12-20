@@ -42,11 +42,12 @@ export function Services() {
                   href={href(to)}
                   className="spotlight group relative isolate flex h-full flex-col overflow-hidden rounded-xl2 border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent/40 sm:p-8"
                 >
-                  {/* Numeral editorial: llena el lado vacío de las tarjetas anchas sin añadir texto */}
+                  {/* Numeral editorial: llena el lado vacío de las tarjetas anchas sin añadir texto.
+                   * Solo en lg, donde cabe junto al texto (más estrecho, se pisaban). */}
                   {wide && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-8 top-1/2 -z-10 hidden -translate-y-1/2 select-none font-display text-[10rem] leading-none text-transparent transition-colors duration-500 [-webkit-text-stroke:1px_var(--color-line-strong)] group-hover:[-webkit-text-stroke:1px_rgb(var(--accent-rgb)/0.45)] md:block lg:text-[11rem]"
+                      className="pointer-events-none absolute right-8 top-1/2 -z-10 hidden -translate-y-1/2 select-none font-display text-[11rem] leading-none text-transparent transition-colors duration-500 [-webkit-text-stroke:1px_var(--color-line-strong)] group-hover:[-webkit-text-stroke:1px_rgb(var(--accent-rgb)/0.45)] lg:block"
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -63,7 +64,7 @@ export function Services() {
                   <h3 className="font-display mt-6 text-3xl sm:mt-8 leading-tight text-ink sm:text-[2.1rem]">
                     {item.title}
                   </h3>
-                  <p className={cn("mt-3 leading-relaxed text-muted", wide && "max-w-xl")}>
+                  <p className={cn("mt-3 leading-relaxed text-muted", wide && "max-w-xl lg:max-w-[27rem]")}>
                     {item.text}
                   </p>
                   <span aria-hidden="true" className="min-h-6 flex-1 sm:min-h-8" />

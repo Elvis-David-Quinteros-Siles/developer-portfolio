@@ -1,5 +1,6 @@
 import {
   Activity,
+  ArrowRight,
   BellRing,
   BookOpenCheck,
   ExternalLink,
@@ -113,8 +114,14 @@ export function AmlMlops() {
                   {m.platform}
                 </a>
               </Button>
-              <Button asChild variant="ghost">
-                <a href={href(PROJECT_URL)}>{m.fullCase}</a>
+              <Button asChild variant="ghost" className="group text-accent hover:text-accent">
+                <a href={href(PROJECT_URL)}>
+                  {m.fullCase}
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
+                </a>
               </Button>
             </div>
           </Card>

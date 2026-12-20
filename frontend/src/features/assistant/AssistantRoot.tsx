@@ -39,6 +39,7 @@ function AssistantFab({ mobile }: { mobile: boolean }) {
   const open = useUiStore((s) => s.assistantOpen);
   const openAssistant = useUiStore((s) => s.openAssistant);
   const [scrolled, setScrolled] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.75);
@@ -47,9 +48,20 @@ function AssistantFab({ mobile }: { mobile: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // En el pie se aparta: tapaba "Volver arriba" y el pie ya enlaza a contacto
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([e]) => setAtFooter(!!e?.isIntersecting), {
+      rootMargin: "0px 0px -80px 0px",
+    });
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <AnimatePresence>
-      {scrolled && !open && (
+      {scrolled && !atFooter && !open && (
         <motion.button
           type="button"
           onClick={() => openAssistant("question")}

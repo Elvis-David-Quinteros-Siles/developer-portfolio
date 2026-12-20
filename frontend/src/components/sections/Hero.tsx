@@ -188,8 +188,20 @@ export function Hero() {
               )}
             </div>
           </motion.div>
-          <motion.p variants={item} className="mt-3 font-mono text-xs text-faint">
-            {m.reassurance}
+          <motion.p
+            variants={item}
+            className="mt-3 flex flex-col gap-1 font-mono text-xs text-faint sm:flex-row sm:gap-2"
+          >
+            {m.reassurance.split(" · ").map((part, i) => (
+              <span key={part} className="flex items-center gap-2 whitespace-nowrap">
+                {i > 0 && (
+                  <span aria-hidden="true" className="hidden sm:inline">
+                    ·
+                  </span>
+                )}
+                {part}
+              </span>
+            ))}
           </motion.p>
           <motion.div variants={item} className="mt-8">
             <AskTrigger />
