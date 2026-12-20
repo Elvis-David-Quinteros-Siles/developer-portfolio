@@ -11,7 +11,7 @@ export type Theme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "theme";
 export const THEME_EVENT = "themechange";
-const THEME_COLOR: Record<Theme, string> = { dark: "#07070d", light: "#f6f5fb" };
+const THEME_COLOR: Record<Theme, string> = { dark: "#080b0d", light: "#f3f8fb" };
 
 const systemQuery = () => window.matchMedia("(prefers-color-scheme: light)");
 

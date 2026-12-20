@@ -12,12 +12,14 @@ import { BootIntro } from "@/features/live-system/BootIntro";
 import { SystemTour } from "@/features/live-system/SystemTour";
 import { Services } from "@/components/sections/Services";
 import { Skills } from "@/components/sections/Skills";
+import { Writing } from "@/components/sections/Writing";
 
 /**
  * Orden de la portada pensado para quien decide (efecto de posición serial):
  * primero lo más convincente (trayectoria y proyectos en producción), luego
  * las demos y una llamada a la acción en el pico de interés; el detalle
- * (stack, arquitectura, historia, credenciales) después; contacto al final.
+ * (stack, arquitectura, historia, credenciales) después; los artículos como
+ * prueba de criterio justo antes del contacto, que va al final.
  */
 export default function Home() {
   return (
@@ -34,6 +36,7 @@ export default function Home() {
       <Architecture />
       <About />
       <Credentials />
+      <Writing />
       <Contact />
       <StickyCta />
     </>

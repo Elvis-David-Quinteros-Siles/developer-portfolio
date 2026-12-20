@@ -1,6 +1,8 @@
 import { useMutation, useQuery, type UseQueryResult } from "@tanstack/react-query";
 
 import { getFallbackContent } from "@/content";
+import { fetchPosts } from "@/features/blog/graphql";
+import { DEFAULT_LOCALE } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 import { browserApi } from "@/lib/api";
 import { queryKeys } from "@/lib/queryKeys";
@@ -11,6 +13,7 @@ import type {
   ContactInput,
   Education,
   Experience,
+  PostSummary,
   Profile,
   Project,
   SkillCategory,
@@ -101,6 +104,18 @@ export function useEducation() {
 }
 
 /** Mutación de contacto — el 429 y demás errores se manejan en el formulario. */
+/** Últimos artículos para la portada (la primera carga llega sembrada del servidor). */
+export function useLatestPosts(limit = 3) {
+  return useResilientQuery<PostSummary[]>(
+    queryKeys.latestPosts(),
+    async () => {
+      const conn = await fetchPosts("/graphql", { first: limit, after: null, tag: null });
+      return conn.edges.map((e) => e.node);
+    },
+    getFallbackContent(DEFAULT_LOCALE).posts.slice(0, limit),
+  );
+}
+
 export function useContactMutation() {
   const { api } = useLocaleSources();
   return useMutation<ContactAccepted, Error, ContactInput>({

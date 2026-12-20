@@ -18,7 +18,7 @@ type NavLinkKey = keyof Messages["layout"]["nav"]["links"];
 
 /**
  * Anclas de la portada, en el mismo orden que las secciones. Pocas a propósito
- * (ley de Hick): seis destinos claros y un único CTA en vez de once enlaces
+ * (ley de Hick): siete destinos claros (seis anclas y el blog) y un único CTA en vez de once enlaces
  * que compiten entre sí. Las demos del laboratorio cuelgan de "lab".
  */
 const NAV_LINKS: ReadonlyArray<{ to: string; key: NavLinkKey }> = [
@@ -28,6 +28,7 @@ const NAV_LINKS: ReadonlyArray<{ to: string; key: NavLinkKey }> = [
   { to: "/#lab", key: "lab" },
   { to: "/#skills", key: "skills" },
   { to: "/#about", key: "about" },
+  { to: "/blog", key: "blog" },
 ];
 
 /** Secciones que "pertenecen" a cada enlace, para el scroll-spy. */
@@ -38,6 +39,7 @@ const SECTION_GROUPS: Record<NavLinkKey, readonly string[]> = {
   lab: ["lab", "aml-mlops", "holo", "anime", "stocknova", "blog-app"],
   skills: ["skills", "architecture"],
   about: ["about", "certifications", "education"],
+  blog: ["writing"],
 };
 
 export function Navbar({ pathname }: { pathname: string }) {
@@ -50,7 +52,10 @@ export function Navbar({ pathname }: { pathname: string }) {
   const shortcut = useShortcutLabel();
   const spy = useActiveSection(SECTION_GROUPS);
 
-  const isActive = (link: (typeof NAV_LINKS)[number]) => spy === link.key;
+  // El blog es una página aparte: se marca por ruta, además de por la sección "Escritos"
+  const onBlog = pathname === "/blog" || pathname.startsWith("/blog/");
+  const isActive = (link: (typeof NAV_LINKS)[number]) =>
+    link.key === "blog" ? onBlog || spy === "blog" : spy === link.key;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);

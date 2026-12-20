@@ -89,10 +89,10 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
         document.documentElement.dataset.bootSeen = "1";
       }
     </script>
-    <meta name="theme-color" content="#07070d" />
+    <meta name="theme-color" content="#080b0d" />
     <script is:inline>
       document.querySelector('meta[name="theme-color"]').content =
-        document.documentElement.dataset.theme === "light" ? "#f6f5fb" : "#07070d";
+        document.documentElement.dataset.theme === "light" ? "#f3f8fb" : "#080b0d";
     </script>
 
     <title>{fullTitle}</title>

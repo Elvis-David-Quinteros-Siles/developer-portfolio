@@ -54,8 +54,10 @@ export function SectionHeading({
         </p>
         <h2
           className={cn(
-            "font-display text-balance leading-[1.02] text-ink",
+            "font-display text-balance text-ink",
             size === "lg" ? "text-[2.6rem] sm:text-6xl" : "text-4xl sm:text-5xl",
+            // Después del tamaño: tailwind-merge descarta un leading anterior a un text-*
+            "leading-[1.02]",
           )}
         >
           <WordReveal text={title} />

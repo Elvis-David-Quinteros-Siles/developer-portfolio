@@ -13,4 +13,6 @@ export const queryKeys = {
   architecture: (locale: Locale) => ["architecture", locale] as const,
   certifications: (locale: Locale) => ["certifications", locale] as const,
   education: (locale: Locale) => ["education", locale] as const,
+  /** El blog no está traducido: los artículos son los mismos en ES y EN. */
+  latestPosts: () => ["posts", "latest"] as const,
 };

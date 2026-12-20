@@ -52,21 +52,21 @@ const svg = (headline) => `
       <path d="M 44 0 H 0 V 44" fill="none" stroke="rgba(236,235,255,0.05)" stroke-width="1"/>
     </pattern>
     <radialGradient id="glow" cx="50%" cy="0%" r="85%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#bfddf0" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#bfddf0" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#bfddf0" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="1" stop-color="#7c5cff"/>
+      <stop offset="0" stop-color="#bfddf0"/>
+      <stop offset="1" stop-color="#e6291f"/>
     </linearGradient>
     <radialGradient id="fade" cx="50%" cy="35%" r="80%">
-      <stop offset="0%" stop-color="#07070d" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#07070d" stop-opacity="0.9"/>
+      <stop offset="0%" stop-color="#080b0d" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#080b0d" stop-opacity="0.9"/>
     </radialGradient>
   </defs>
 
-  <rect width="${W}" height="${H}" fill="#07070d"/>
+  <rect width="${W}" height="${H}" fill="#080b0d"/>
   <rect width="${W}" height="${H}" fill="url(#grid)"/>
   <rect width="${W}" height="${H}" fill="url(#fade)"/>
   <rect width="${W}" height="${H}" fill="url(#glow)"/>
@@ -74,18 +74,18 @@ const svg = (headline) => `
   <!-- el isotipo se compone después con sharp: es un PNG, no cabe en el SVG -->
 
   <!-- nombre -->
-  <text x="92" y="330" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="88" font-weight="700" fill="#ecebff" letter-spacing="-2">Elvis Quinteros</text>
+  <text x="92" y="330" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="88" font-weight="700" fill="#eef5fa" letter-spacing="-2">Elvis Quinteros</text>
 
   <!-- headline -->
-  <text x="92" y="402" font-family="'JetBrains Mono', Consolas, monospace" font-size="34" fill="#22d3ee">${escapeXml(headline)}</text>
+  <text x="92" y="402" font-family="'JetBrains Mono', Consolas, monospace" font-size="34" fill="#bfddf0">${escapeXml(headline)}</text>
 
   <!-- chips de stack -->
-  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="22" fill="#a6a5c4">
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="22" fill="#a9b6bf">
     ${chips(STACK, 92, 452)}
   </g>
 
   <!-- url -->
-  <text x="92" y="566" font-family="'JetBrains Mono', Consolas, monospace" font-size="24" fill="#8786a8">${SITE}</text>
+  <text x="92" y="566" font-family="'JetBrains Mono', Consolas, monospace" font-size="24" fill="#8b98a1">${SITE}</text>
 
   <!-- barra de acento inferior -->
   <rect x="0" y="${H - 6}" width="${W}" height="6" fill="url(#accent)"/>

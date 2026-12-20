@@ -64,7 +64,7 @@ export async function loadLayoutSeed(locale: Locale): Promise<QuerySeed> {
 export async function loadHomeSeed(locale: Locale): Promise<QuerySeed> {
   const api = apiFor(locale);
   const content = getFallbackContent(locale);
-  const [profile, projects, skills, experience, architecture, certifications, education] =
+  const [profile, projects, skills, experience, architecture, certifications, education, blog] =
     await Promise.all([
       getProfile(locale),
       getProjects(locale),
@@ -73,6 +73,7 @@ export async function loadHomeSeed(locale: Locale): Promise<QuerySeed> {
       cached(`${locale}:architecture`, api.architecture, content.architecture),
       cached(`${locale}:certifications`, api.certifications, content.certifications),
       cached(`${locale}:education`, api.education, content.education),
+      loadBlog(),
     ]);
   return [
     [queryKeys.profile(locale), profile],
@@ -82,6 +83,7 @@ export async function loadHomeSeed(locale: Locale): Promise<QuerySeed> {
     [queryKeys.architecture(locale), architecture],
     [queryKeys.certifications(locale), certifications],
     [queryKeys.education(locale), education],
+    [queryKeys.latestPosts(), blog.posts.slice(0, LATEST_POSTS)],
   ];
 }
 
@@ -102,6 +104,8 @@ export async function loadProjectSlugs(): Promise<string[]> {
 }
 
 export const BLOG_PAGE_SIZE = 9;
+/** Artículos que muestra la portada (sección "Escritos"). */
+export const LATEST_POSTS = 3;
 
 export interface BlogInitial {
   posts: PostSummary[];

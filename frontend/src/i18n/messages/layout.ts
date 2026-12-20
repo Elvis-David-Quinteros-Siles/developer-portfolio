@@ -21,6 +21,7 @@ export const layout = defineMessages({
         lab: "Laboratorio",
         skills: "Stack",
         about: "Sobre mí",
+        blog: "Blog",
       },
       /** CTA principal: siempre visible y del único color de acción. */
       cta: "Hablemos",
@@ -78,6 +79,7 @@ export const layout = defineMessages({
         lab: "Lab",
         skills: "Stack",
         about: "About",
+        blog: "Blog",
       },
       cta: "Let's talk",
       ctaAriaLabel: "Go to the contact form",

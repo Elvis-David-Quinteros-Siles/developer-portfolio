@@ -27,6 +27,8 @@ export default function Blog({ initial }: { initial: BlogInitial }) {
   const [loading, setLoading] = useState(false);
 
   const { posts, hasNextPage, endCursor } = page;
+  const lead = tag === null ? posts[0] : undefined;
+  const grid = lead ? posts.slice(1) : posts;
 
   // Los tags salen del listado completo inicial: filtrar no debe esconder los demás
   const allTags = useMemo(
@@ -126,13 +128,21 @@ export default function Blog({ initial }: { initial: BlogInitial }) {
         </p>
       ) : (
         <>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post, i) => (
-              <Reveal key={post.id} delay={Math.min((i % 3) * 0.07, 0.2)}>
-                <PostCard post={post} />
-              </Reveal>
-            ))}
-          </div>
+          {/* Sin filtro, el artículo más reciente abre en grande */}
+          {lead && (
+            <Reveal className="mb-6">
+              <PostCard post={lead} featured label={m.latest} />
+            </Reveal>
+          )}
+          {grid.length > 0 && (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {grid.map((post, i) => (
+                <Reveal key={post.id} delay={Math.min((i % 3) * 0.07, 0.2)}>
+                  <PostCard post={post} />
+                </Reveal>
+              ))}
+            </div>
+          )}
 
           {hasNextPage && (
             <div className="mt-12 text-center">

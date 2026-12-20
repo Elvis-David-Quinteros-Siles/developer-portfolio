@@ -5,7 +5,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ----------------------------------------------------------------------------
- * Design tokens — sistema propio dark-first (paleta aurora eléctrica)
+ * Design tokens — sistema propio dark-first (paleta azabache · amapola · azul polvo)
  * -------------------------------------------------------------------------- */
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -14,34 +14,37 @@
   --font-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Paleta "Aurora eléctrica": negro azulado profundo, violeta eléctrico como
-   * color de acción, cian como segundo tono y magenta solo para detalles.
-   * Los degradados violeta → cian son la firma visual del sitio. */
+  /* Paleta de marca:
+   *   Negro azabache #080B0D — fondo
+   *   Rojo amapola   #E6291F — color de acción (rellenos; --color-violet)
+   *   Azul polvo     #BFDDF0 — segundo tono (--color-accent2)
+   * Los nombres de token (violet, magenta…) se conservan para no tocar
+   * componentes. --color-accent es la amapola aclarada para texto AA. */
 
   /* Fondo y superficies (negro con un punto azul, no gris) */
-  --color-bg: #07070d;
-  --color-surface: #0e0e19;
-  --color-raised: #151524;
-  --color-overlay: #1c1c2e;
+  --color-bg: #080b0d;
+  --color-surface: #0f1417;
+  --color-raised: #161c20;
+  --color-overlay: #1e252a;
   /* Hundido: fondo de terminal, escenarios del mapa y bloques de código */
-  --color-sunken: #0a0a14;
+  --color-sunken: #050709;
 
   /* Bordes 1px con transparencia lavanda */
-  --color-line: rgb(236 235 255 / 0.08);
-  --color-line-strong: rgb(236 235 255 / 0.15);
+  --color-line: rgb(238 245 250 / 0.08);
+  --color-line-strong: rgb(238 245 250 / 0.15);
 
   /* Texto: blanco lavanda */
-  --color-ink: #ecebff;
-  --color-muted: #a6a5c4;
+  --color-ink: #eef5fa;
+  --color-muted: #a9b6bf;
   /* AA 4.5:1 sobre bg/surface/raised/overlay */
-  --color-faint: #8786a8;
+  --color-faint: #8b98a1;
 
   /* Violeta de texto (AA sobre fondo), violeta base de rellenos, cian y magenta */
-  --color-accent: #9d8cff;
-  --color-accent-dim: #5b3fe0;
-  --color-violet: #7c5cff;
-  --color-accent2: #22d3ee;
-  --color-magenta: #f472b6;
+  --color-accent: #ff5a4f;
+  --color-accent-dim: #b81f17;
+  --color-violet: #e6291f;
+  --color-accent2: #bfddf0;
+  --color-magenta: #f7a39c;
   /* Texto sobre el color de acción (botón primario) */
   --color-on-accent: #ffffff;
 
@@ -69,9 +72,9 @@
  * cambiar estas dos líneas y los tokens de arriba. */
 :root {
   color-scheme: dark;
-  --accent-rgb: 124 92 255;
-  --accent2-rgb: 34 211 238;
-  --magenta-rgb: 244 114 182;
+  --accent-rgb: 230 41 31;
+  --accent2-rgb: 191 221 240;
+  --magenta-rgb: 247 163 156;
   /* Núcleo de los pulsos de luz de las partículas */
   --glow-core-rgb: 255 255 255;
   /* Sombras de elevación (negras en oscuro, tinta violeta suave en claro) */
@@ -93,35 +96,35 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --color-bg: #f6f5fb;
+  --color-bg: #f3f8fb;
   --color-surface: #ffffff;
-  --color-raised: #efeef8;
-  --color-overlay: #e6e4f3;
-  --color-sunken: #eeedf6;
+  --color-raised: #e9f2f8;
+  --color-overlay: #ddebf4;
+  --color-sunken: #eaf1f6;
 
-  --color-line: rgb(19 18 43 / 0.09);
-  --color-line-strong: rgb(19 18 43 / 0.17);
+  --color-line: rgb(8 11 13 / 0.09);
+  --color-line-strong: rgb(8 11 13 / 0.17);
 
-  --color-ink: #13122b;
-  --color-muted: #4a4968;
-  --color-faint: #5f5e7e;
+  --color-ink: #080b0d;
+  --color-muted: #3a4750;
+  --color-faint: #55636d;
 
-  --color-accent: #5530d9;
-  --color-accent-dim: #4426c7;
-  --color-violet: #6242f5;
-  --color-accent2: #0b6b85;
-  --color-magenta: #be185d;
+  --color-accent: #c41e15;
+  --color-accent-dim: #a3170f;
+  --color-violet: #e6291f;
+  --color-accent2: #2f6a8c;
+  --color-magenta: #9e2a22;
   --color-on-accent: #ffffff;
 
   --color-success: #036b4e;
   --color-danger: #c81e1e;
   --color-warning: #a14b06;
 
-  --accent-rgb: 98 66 245;
-  --accent2-rgb: 8 145 178;
-  --magenta-rgb: 219 39 119;
-  --glow-core-rgb: 98 66 245;
-  --shadow-rgb: 40 30 90;
+  --accent-rgb: 230 41 31;
+  --accent2-rgb: 47 106 140;
+  --magenta-rgb: 158 42 34;
+  --glow-core-rgb: 230 41 31;
+  --shadow-rgb: 8 30 45;
   --shadow-alpha: 0.22;
   --grain-opacity: 0.025;
   --aurora-opacity: 0.4;
@@ -567,7 +570,7 @@ html[data-boot-seen] .boot-intro {
   z-index: -1;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--ask-angle, 0deg), rgb(var(--accent-rgb) / 0.9), rgb(34 211 238 / 0.7), transparent 40%, transparent 60%, rgb(var(--accent-rgb) / 0.9));
+  background: conic-gradient(from var(--ask-angle, 0deg), rgb(var(--accent-rgb) / 0.9), rgb(var(--accent2-rgb) / 0.7), transparent 40%, transparent 60%, rgb(var(--accent-rgb) / 0.9));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -586,4 +589,36 @@ html[data-boot-seen] .boot-intro {
   .assistant-shimmer, .ask-trigger::before { animation: none; }
   .assistant-caret > :last-child:is(p)::after,
   .assistant-caret > :last-child:is(ul, ol) > li:last-child::after { animation: none; }
+}
+
+/* Portada generativa de artículos (features/blog/PostCover) */
+.post-cover-glow {
+  background:
+    radial-gradient(60% 90% at var(--glow-x, 50%) 110%, rgb(var(--accent-rgb) / 0.28), transparent 70%),
+    radial-gradient(40% 60% at calc(100% - var(--glow-x, 50%)) -10%, rgb(var(--accent2-rgb) / 0.16), transparent 70%);
+  transition: opacity 0.5s ease;
+  opacity: 0.8;
+}
+.group:hover .post-cover-glow { opacity: 1; }
+.post-cover-flow {
+  stroke-dasharray: 6 6;
+  animation: post-flow 1.6s linear infinite;
+}
+@keyframes post-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+/* Índice del artículo: la sección leída se marca con un filete */
+.toc-link[aria-current="true"] {
+  color: var(--color-ink);
+  border-color: var(--color-accent);
+}
+
+/* Anclas de los titulares del artículo */
+.heading-anchor { opacity: 0; transition: opacity 0.2s ease; }
+:is(h2, h3):hover > .heading-anchor,
+.heading-anchor:focus-visible { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .post-cover-flow { animation: none; }
 }

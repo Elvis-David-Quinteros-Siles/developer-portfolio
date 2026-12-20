@@ -13,9 +13,9 @@ interface TermLine {
 const SCRIPT: TermLine[] = [
   { kind: "cmd", text: "docker compose up -d --build" },
   { kind: "ok", text: "✔ nginx · gateway · go-api · graphql-api — healthy (8/8)" },
-  { kind: "cmd", text: "kubectl get pods -n portfolio" },
-  { kind: "out", text: "gateway-7d4f9b    1/1   Running   0   2m" },
-  { kind: "out", text: "go-api-5c77d8     1/1   Running   0   2m" },
+  { kind: "cmd", text: "docker compose ps gateway go-api" },
+  { kind: "out", text: "portfolio-gateway-1   Up (healthy)" },
+  { kind: "out", text: "portfolio-go-api-1    Up (healthy)" },
   { kind: "cmd", text: "curl -s localhost/api/v1/healthz" },
   { kind: "ok", text: '{"status":"ok","request_id":"9f3ac1"}' },
 ];
