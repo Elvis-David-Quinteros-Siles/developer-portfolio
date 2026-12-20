@@ -105,6 +105,22 @@ pipeline {
                     env.GIT_BRANCH_NAME = raw.replaceFirst(/^origin\//, '')
                     env.IS_MAIN = (env.GIT_BRANCH_NAME == 'main').toString()
 
+                    // El commit `deploy:` que la GitHub Action sube a main tras
+                    // cada push solo toca k8s/ (lo lee ArgoCD, no este stack).
+                    // Construir y desplegar por él repetía el despliegue anterior
+                    // con su minuto de 502 y el doble de disco: se salta.
+                    def botOnlyK8s = sh(returnStatus: true, script: '''
+                        [ "$(git log -1 --format=%an)" = "github-actions[bot]" ] &&
+                        [ -n "$(git diff-tree --no-commit-id --name-only -r HEAD)" ] &&
+                        ! git diff-tree --no-commit-id --name-only -r HEAD | grep -qv '^k8s/'
+                    ''') == 0
+                    env.SKIP_BUILD = botOnlyK8s.toString()
+                    if (env.SKIP_BUILD == 'true') {
+                        currentBuild.result = 'NOT_BUILT'
+                        currentBuild.description = 'Commit de la GitHub Action (solo k8s/): sin build ni despliegue'
+                        echo currentBuild.description
+                    }
+
                     currentBuild.displayName = "#${env.BUILD_NUMBER} · ${env.IMAGE_TAG}"
                     echo "Rama: ${env.GIT_BRANCH_NAME} · desplegable: ${env.IS_MAIN}"
                 }
@@ -115,6 +131,7 @@ pipeline {
         }
 
         stage('Build de imágenes') {
+            when { expression { env.SKIP_BUILD != 'true' } }
             // Aquí está la puerta de calidad principal: los Dockerfiles de Go
             // corren `go vet` y `go test` en una stage de la que hereda el
             // build, y el del frontend corre eslint y tsc. Si algo falla, la
@@ -125,6 +142,7 @@ pipeline {
         }
 
         stage('Verificar Django') {
+            when { expression { env.SKIP_BUILD != 'true' } }
             // Lo que no cabe en el Dockerfile: que no haya drift entre los
             // modelos y las migraciones ya escritas. Sin base de datos: `check`
             // y `makemigrations --check` no la tocan.
@@ -157,6 +175,7 @@ pipeline {
         }
 
         stage('Smoke end-to-end') {
+            when { expression { env.SKIP_BUILD != 'true' } }
             // Levanta los 8 contenedores (con el Postgres embebido, no el de
             // producción) y ejerce el flujo completo, incluido el POST de
             // contacto Go → Django → PostgreSQL → Celery.
@@ -181,7 +200,7 @@ pipeline {
 
         stage('Publicar imágenes') {
             when {
-                expression { env.IS_MAIN == 'true' && params.PUSH_IMAGES && params.DEPLOY_MODE == 'registry' }
+                expression { env.SKIP_BUILD != 'true' && env.IS_MAIN == 'true' && params.PUSH_IMAGES && params.DEPLOY_MODE == 'registry' }
             }
             steps {
                 withCredentials([usernamePassword(
@@ -208,7 +227,7 @@ pipeline {
 
         stage('Desplegar') {
             when {
-                expression { env.IS_MAIN == 'true' && params.DEPLOY }
+                expression { env.SKIP_BUILD != 'true' && env.IS_MAIN == 'true' && params.DEPLOY }
             }
             steps {
                 script {
