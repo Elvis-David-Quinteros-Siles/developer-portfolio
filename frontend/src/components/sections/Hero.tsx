@@ -145,7 +145,7 @@ export function Hero() {
             </span>
           </motion.h1>
 
-          <motion.p variants={item} className="mt-5 font-mono text-sm text-accent sm:text-base">
+          <motion.p variants={item} className="mt-5 font-mono text-sm text-accent2 sm:text-base">
             {profile.headline
               .split("·")
               .map((part) => part.trim())

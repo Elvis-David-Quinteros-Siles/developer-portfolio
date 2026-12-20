@@ -49,8 +49,8 @@ export function SectionHeading({
       <div>
         <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
           {index && <span className="text-accent">{index}</span>}
-          <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-accent to-transparent" />
-          <ScrambleText text={label} className="text-muted" />
+          <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-accent2 to-transparent" />
+          <ScrambleText text={label} className="text-accent2" />
         </p>
         <h2
           className={cn(

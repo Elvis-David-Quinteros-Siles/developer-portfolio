@@ -61,14 +61,14 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <meta name="color-scheme" content="dark light" />
     <script is:inline>
       // Tema antes del primer pintado (sin destello): elección guardada o, si
-      // no hay, la del sistema. Ver src/lib/theme.ts para los cambios.
+      // no hay, oscuro (negro azabache). Ver src/lib/theme.ts para los cambios.
       (function () {
         var t;
         try {
           t = localStorage.getItem("theme");
         } catch (e) {}
         if (t !== "light" && t !== "dark") {
-          t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          t = "dark";
         }
         var r = document.documentElement;
         r.dataset.theme = t;
@@ -92,7 +92,7 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <meta name="theme-color" content="#080b0d" />
     <script is:inline>
       document.querySelector('meta[name="theme-color"]').content =
-        document.documentElement.dataset.theme === "light" ? "#f3f8fb" : "#080b0d";
+        document.documentElement.dataset.theme === "light" ? "#e3eff7" : "#080b0d";
     </script>
 
     <title>{fullTitle}</title>

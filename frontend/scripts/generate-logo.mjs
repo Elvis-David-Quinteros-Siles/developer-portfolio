@@ -1,5 +1,7 @@
 // Genera los assets de marca desde brand/logo-source.png.
 // Uso: npm run logo  (requiere devDependency `sharp`)
+// Sale con los colores originales (cian/violeta): copia el resultado a
+// brand/logo-original-cian y aplica la paleta con scripts/recolor-logos.mjs.
 //
 // El original es un PNG cuadrado con el fondo oscuro horneado. De ahí salen el
 // isotipo (navbar, favicons, tarjeta OpenGraph) y el lockup completo (pie).

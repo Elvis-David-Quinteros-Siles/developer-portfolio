@@ -1,8 +1,7 @@
 /**
- * Tema claro/oscuro. Por defecto se sigue al sistema (prefers-color-scheme);
- * el botón guarda una elección explícita. Si la elección coincide con el
- * sistema se borra, para que el sitio vuelva a seguirlo si el usuario cambia
- * su SO más tarde (ej. modo automático día/noche).
+ * Tema claro/oscuro. Por defecto oscuro (negro azabache, la cara de la marca)
+ * sea cual sea el sistema; el botón guarda una elección explícita, y volver al
+ * oscuro la borra.
  *
  * El script inline de Base.astro aplica el tema antes del primer pintado
  * (sin parpadeo); este módulo solo gestiona los cambios posteriores.
@@ -11,13 +10,9 @@ export type Theme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "theme";
 export const THEME_EVENT = "themechange";
-const THEME_COLOR: Record<Theme, string> = { dark: "#080b0d", light: "#f3f8fb" };
+const THEME_COLOR: Record<Theme, string> = { dark: "#080b0d", light: "#e3eff7" };
 
-const systemQuery = () => window.matchMedia("(prefers-color-scheme: light)");
-
-export function getSystemTheme(): Theme {
-  return systemQuery().matches ? "light" : "dark";
-}
+export const DEFAULT_THEME: Theme = "dark";
 
 export function getStoredTheme(): Theme | null {
   try {
@@ -57,7 +52,7 @@ function applyInstant(theme: Theme) {
  */
 export function setTheme(theme: Theme, origin?: { x: number; y: number }) {
   try {
-    if (theme === getSystemTheme()) localStorage.removeItem(THEME_STORAGE_KEY);
+    if (theme === DEFAULT_THEME) localStorage.removeItem(THEME_STORAGE_KEY);
     else localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
     /* modo privado: el cambio vale para esta página */
@@ -82,23 +77,17 @@ export function setTheme(theme: Theme, origin?: { x: number; y: number }) {
   vt.finished.finally(() => root.classList.remove("theme-switching"));
 }
 
-/**
- * Mantiene el tema al día: sigue al sistema mientras no haya elección
- * guardada y sincroniza otras pestañas abiertas. Devuelve el unsubscribe.
- */
+/** Sincroniza el tema entre pestañas abiertas. Devuelve el unsubscribe. */
 export function syncTheme(): () => void {
-  const mq = systemQuery();
   const resolve = () => {
-    const next = getStoredTheme() ?? getSystemTheme();
+    const next = getStoredTheme() ?? DEFAULT_THEME;
     if (next !== getTheme()) applyInstant(next);
   };
   const onStorage = (e: StorageEvent) => {
     if (e.key === THEME_STORAGE_KEY || e.key === null) resolve();
   };
-  mq.addEventListener("change", resolve);
   window.addEventListener("storage", onStorage);
   return () => {
-    mq.removeEventListener("change", resolve);
     window.removeEventListener("storage", onStorage);
   };
 }
