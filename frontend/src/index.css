@@ -299,13 +299,15 @@ button:not(:disabled),
   padding-right: 0.06em; /* la cursiva se sale de la caja y el clip la cortaría */
 }
 
-/* Botón primario: violeta eléctrico con brillo superior y halo de color */
+/* Botón primario: rojo amapola con brillo superior y halo de color. El
+ * centro, donde va el texto, se oscurece un 8 % para que el blanco pase AA
+ * (4.5:1); #E6291F puro se queda en 4.47:1. */
 .btn-glow {
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-violet) 82%, white) 0%,
-    var(--color-violet) 50%,
-    color-mix(in srgb, var(--color-violet) 82%, black) 100%
+    var(--color-violet) 0%,
+    color-mix(in srgb, var(--color-violet) 90%, black) 50%,
+    color-mix(in srgb, var(--color-violet) 78%, black) 100%
   );
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
@@ -314,7 +316,7 @@ button:not(:disabled),
     0 0 0 1px rgb(var(--accent-rgb) / 0.5);
 }
 .btn-glow:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.04);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     inset 0 -1px 0 rgb(0 0 0 / 0.2),

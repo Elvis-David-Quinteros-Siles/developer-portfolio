@@ -85,161 +85,204 @@ export function Navbar({ pathname }: { pathname: string }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileMenuOpen, setMobileMenuOpen]);
 
+  // Barra flotante al hacer scroll: a tope de página se funde con el hero; al
+  // bajar se separa del borde como una pastilla de cristal más compacta.
+  const floating = scrolled || mobileMenuOpen;
+
   return (
     <header
       className={cn(
-        "glass fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
-        scrolled ? "border-line" : "border-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-[padding] duration-300 ease-out motion-reduce:transition-none",
+        floating ? "px-2 pt-2 sm:px-4 sm:pt-3" : "px-0 pt-0",
       )}
     >
-      <nav
-        aria-label={nav.ariaLabel}
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
+      <div
+        className={cn(
+          "relative mx-auto max-w-6xl rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none",
+          floating
+            ? "glass border-line-strong shadow-[0_18px_40px_-20px_rgb(var(--shadow-rgb)/var(--shadow-alpha))]"
+            : "border-transparent",
+        )}
       >
-        <a
-          href={href("/")}
-          className="group flex items-center gap-2 font-mono text-sm font-semibold tracking-tight"
-          aria-label={nav.homeAriaLabel}
+        <nav
+          aria-label={nav.ariaLabel}
+          className={cn(
+            "flex items-center justify-between gap-3 px-3 transition-[height] duration-300 motion-reduce:transition-none sm:px-4",
+            floating ? "h-14" : "h-16",
+          )}
         >
-          <img
-            src="/logo-mark.png"
-            alt=""
-            width={32}
-            height={32}
-            // Decorativo: el nombre lo aportan el texto contiguo y el aria-label
-            // del enlace. width/height evitan el salto de layout al cargar.
-            className="size-8 shrink-0 transition-[filter] duration-300 group-hover:drop-shadow-[0_0_10px_rgb(var(--accent-rgb)/0.5)]"
-          />
-          <span className="hidden text-muted transition-colors group-hover:text-ink sm:inline">
-            edqs
-          </span>
-        </a>
-
-        <ul className="hidden items-center lg:flex">
-          {NAV_LINKS.map((link) => {
-            const active = isActive(link);
-            return (
-              <li key={link.to} className="relative">
-                <a
-                  href={href(link.to)}
-                  aria-current={active ? "location" : undefined}
-                  className={cn(
-                    "relative z-10 block whitespace-nowrap rounded-lg px-2.5 py-2 text-sm transition-colors duration-200 hover:text-ink",
-                    active ? "text-ink" : "text-muted",
-                  )}
-                >
-                  {nav.links[link.key]}
-                </a>
-                {/* Indicador que se desliza entre enlaces al cambiar de sección */}
-                {active && (
-                  <motion.span
-                    layoutId="nav-active"
-                    aria-hidden="true"
-                    className="absolute inset-x-1 -bottom-[13px] h-0.5 rounded-full bg-gradient-to-r from-violet to-accent2"
-                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                  />
-                )}
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setPaletteOpen(true)}
-            aria-label={t.palette.triggerAriaLabel}
-            aria-keyshortcuts="Meta+K Control+K /"
-            title={`${t.palette.trigger} (${shortcut})`}
-            className="inline-flex size-9 items-center justify-center gap-2 rounded-lg border border-line text-muted transition-colors duration-200 hover:border-line-strong hover:bg-raised hover:text-ink xl:w-auto xl:px-2.5"
+          {/* Marca: isotipo + EDQS (las iniciales de Elvis David Quinteros Siles) */}
+          <a
+            href={href("/")}
+            className="group flex shrink-0 items-center gap-2.5 rounded-lg"
+            aria-label={nav.homeAriaLabel}
           >
-            <Search className="size-4" aria-hidden="true" />
-            <kbd className="hidden font-mono text-[0.65rem] text-faint xl:inline">{shortcut}</kbd>
-          </button>
-          <ThemeToggle />
-          <LanguageSwitcher pathname={pathname} />
-          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-            <a href={nav.cvHref} download aria-label={nav.cvAriaLabel}>
-              <FileDown aria-hidden="true" />
-              CV
-            </a>
-          </Button>
-          <Magnetic className="hidden sm:inline-flex" strength={0.2}>
-            <Button asChild size="sm">
-              <a href={href("/#contact")} aria-label={nav.ctaAriaLabel}>
-                {nav.cta}
-                <ArrowRight aria-hidden="true" />
-              </a>
-            </Button>
-          </Magnetic>
-          <Button
-            ref={menuButtonRef}
-            variant="ghost"
-            size="icon"
-            className="lg:hidden"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
-            aria-label={mobileMenuOpen ? nav.closeMenu : nav.openMenu}
-            onClick={toggleMobileMenu}
-          >
-            {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </Button>
-        </div>
-      </nav>
+            <img
+              src="/logo-mark.png"
+              alt=""
+              width={32}
+              height={32}
+              // Decorativo: el nombre lo aportan el texto contiguo y el aria-label
+              // del enlace. width/height evitan el salto de layout al cargar.
+              className="size-8 shrink-0 transition-[filter,transform] duration-300 group-hover:-rotate-6 group-hover:drop-shadow-[0_0_10px_rgb(var(--accent-rgb)/0.55)] motion-reduce:group-hover:rotate-0"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="font-mono text-[0.95rem] font-bold tracking-[0.2em] text-ink">EDQS</span>
+              <span className="mt-1 hidden font-mono text-[0.58rem] uppercase tracking-[0.28em] text-accent2 sm:block lg:hidden xl:block">
+                Technologies
+              </span>
+            </span>
+          </a>
 
-      {/* Progreso de lectura: sigue el scroll 1:1 (no es animación decorativa) */}
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX: scrollYProgress }}
-        className="absolute inset-x-0 top-16 h-0.5 origin-left bg-gradient-to-r from-accent to-accent2"
-      />
-
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-bg lg:hidden"
-          >
-            <ul className="space-y-1 px-4 py-4">
-              {NAV_LINKS.map((link) => (
-                <li key={link.to}>
+          <ul className="hidden items-center gap-0.5 lg:flex">
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link);
+              return (
+                <li key={link.to} className="relative">
                   <a
                     href={href(link.to)}
-                    aria-current={isActive(link) ? "location" : undefined}
+                    aria-current={active ? "location" : undefined}
                     className={cn(
-                      "block rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-raised hover:text-ink",
-                      isActive(link) ? "bg-raised text-ink" : "text-muted",
+                      "relative z-10 block whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors duration-200",
+                      active ? "text-ink" : "text-muted hover:bg-raised/70 hover:text-ink",
                     )}
                   >
                     {nav.links[link.key]}
                   </a>
+                  {/* Pastilla que se desliza entre enlaces al cambiar de sección,
+                   * con un punto amapola que marca dónde estás. */}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active"
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full border border-line-strong bg-raised"
+                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                    >
+                      <span className="absolute -bottom-[3px] left-1/2 size-1 -translate-x-1/2 rounded-full bg-violet shadow-[0_0_8px_rgb(var(--accent-rgb)/0.9)]" />
+                    </motion.span>
+                  )}
                 </li>
-              ))}
-              <li>
-                <a
-                  href={nav.cvHref}
-                  download
-                  className="block rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-raised hover:text-ink"
-                >
-                  {nav.cvMobile}
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            {/* Utilidades agrupadas en un solo control: menos ruido visual que
+             * tres cajas sueltas, y el CTA queda como único elemento destacado. */}
+            <div className="flex items-center gap-0.5 rounded-xl border border-line bg-surface/50 p-0.5">
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                aria-label={t.palette.triggerAriaLabel}
+                aria-keyshortcuts="Meta+K Control+K /"
+                title={`${t.palette.trigger} (${shortcut})`}
+                className="inline-flex size-8 items-center justify-center gap-2 rounded-lg text-muted transition-colors duration-200 hover:bg-raised hover:text-ink xl:w-auto xl:px-2"
+              >
+                <Search className="size-4" aria-hidden="true" />
+                <kbd className="hidden whitespace-nowrap rounded border border-line px-1 font-mono text-[0.62rem] text-faint xl:inline">
+                  {shortcut}
+                </kbd>
+              </button>
+              <span aria-hidden="true" className="h-4 w-px bg-line-strong" />
+              <ThemeToggle className="size-8 border-transparent hover:border-transparent" />
+              <span aria-hidden="true" className="h-4 w-px bg-line-strong" />
+              <LanguageSwitcher pathname={pathname} className="border-transparent p-0" />
+            </div>
+            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+              <a href={nav.cvHref} download aria-label={nav.cvAriaLabel} title={nav.cvMobile}>
+                <FileDown aria-hidden="true" />
+                <span className="hidden xl:inline">CV</span>
+              </a>
+            </Button>
+            <Magnetic className="hidden sm:inline-flex" strength={0.2}>
+              <Button asChild size="sm" className="rounded-full px-4">
+                <a href={href("/#contact")} aria-label={nav.ctaAriaLabel} className="group">
+                  {nav.cta}
+                  <ArrowRight aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5" />
                 </a>
-              </li>
-              <li className="pt-2">
-                <Button asChild className="w-full">
+              </Button>
+            </Magnetic>
+            <Button
+              ref={menuButtonRef}
+              variant="ghost"
+              size="icon"
+              className="size-9 lg:hidden"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
+              aria-label={mobileMenuOpen ? nav.closeMenu : nav.openMenu}
+              onClick={toggleMobileMenu}
+            >
+              {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </Button>
+          </div>
+        </nav>
+
+        {/* Progreso de lectura: sigue el scroll 1:1 (no es animación decorativa) */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: scrollYProgress }}
+          className={cn(
+            "absolute inset-x-4 -bottom-px h-0.5 origin-left rounded-full bg-gradient-to-r from-violet to-accent2 transition-opacity duration-300",
+            scrolled ? "opacity-100" : "opacity-0",
+          )}
+        />
+
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              id="mobile-menu"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-line lg:hidden"
+            >
+              <ul className="px-2 py-3">
+                {NAV_LINKS.map((link, i) => {
+                  const active = isActive(link);
+                  return (
+                    <li key={link.to}>
+                      <a
+                        href={href(link.to)}
+                        aria-current={active ? "location" : undefined}
+                        className={cn(
+                          "flex items-center gap-4 rounded-xl px-3 py-3 text-base transition-colors hover:bg-raised hover:text-ink",
+                          active ? "bg-raised text-ink" : "text-muted",
+                        )}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn("font-mono text-xs", active ? "text-accent" : "text-faint")}
+                        >
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        {nav.links[link.key]}
+                        {active && (
+                          <span aria-hidden="true" className="ml-auto size-1.5 rounded-full bg-violet" />
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="grid grid-cols-2 gap-2 border-t border-line p-3">
+                <Button asChild variant="outline">
+                  <a href={nav.cvHref} download>
+                    <FileDown aria-hidden="true" />
+                    {nav.cvMobile}
+                  </a>
+                </Button>
+                <Button asChild>
                   <a href={href("/#contact")}>
                     {nav.cta}
                     <ArrowRight aria-hidden="true" />
                   </a>
                 </Button>
-              </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   );
 }
