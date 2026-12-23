@@ -144,6 +144,63 @@ export const fallbackContent: PortfolioContent = {
       "display_order": 3
     },
     {
+      "id": "2771c51b-c8da-4313-9330-1227891823e1",
+      "slug": "sso-institucional-uagrm",
+      "title": "UAGRM institutional SSO",
+      "summary": "Single sign-on in production for the university's systems: one account with two-factor authentication for 5 systems and 3,705 registered users, backed by more than 900 automated tests.",
+      "description": "## Context\n\nI am the sole owner of the institutional single sign-on (SSO) at UAGRM's DTIC: I designed it, built it and maintain it in production. It is the shared entry point for the university's systems, which delegate user authentication to it.\n\n## Key points\n\n- One account per person for every connected system.\n- Two-factor authentication (2FA).\n- More than 900 automated tests guarding every change.\n- Deployed in Docker containers behind Nginx.",
+      "problem": "The university's systems needed shared authentication: one account per person and the same security controls in every application.",
+      "solution": "A centralized authentication service (Django backend, Next.js frontend) that the institutional systems connect to, with 2FA and a suite of more than 900 automated tests.",
+      "outcome": "3,705 registered users between February and December 2026, with 5 institutional systems connected and 2FA; I also trained the team to integrate new systems.",
+      "stack": [
+        "Django",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ",
+        "Docker",
+        "Nginx"
+      ],
+      "image_url": "/projects/sso-institucional-uagrm.webp",
+      "architecture_diagram_url": "",
+      "github_url": "",
+      "demo_url": "",
+      "video_url": "https://storage.edqs.online/portfolio-media/videos/sso-institucional.mp4",
+      "featured": false,
+      "display_order": 4
+    },
+    {
+      "id": "52f9646a-7508-4932-acbc-5f8aa735da7e",
+      "slug": "sistema-auxiliares-docencia",
+      "title": "Teaching Assistants System",
+      "summary": "Management of UAGRM's teaching assistants: reports with chained approval and payroll generation for about 1,950 teaching assistants across 18 faculties.",
+      "description": "## Context\n\nA system built at UAGRM's DTIC for Human Resources that manages the teaching assistants of all 18 faculties: their assistantship reports, approvals and payroll.\n\n## Architecture\n\n- Django 5.2 backend with a GraphQL API (Strawberry).\n- Live notifications over WebSocket with Django Channels and Redis.\n- Background tasks with Celery.\n- React 19 frontend with React Router, Tailwind CSS 4 and Vite, served by unprivileged nginx.\n- PostgreSQL, MinIO for files and a connection to the institutional Informix database.\n- Deployed with Docker Compose.",
+      "problem": "Every assistantship report has to go through several approvals (lecturer, program director, vice dean and dean) before it reaches payroll, for about 1,950 teaching assistants in 18 faculties.",
+      "solution": "A report workflow with role-based chained approval, live notifications over WebSocket and payroll generation in the background with Celery, on a Django GraphQL API and a React interface.",
+      "outcome": "18,355 digital reports submitted and 14,653 approved (79.8%) for about 1,950 teaching assistants across the 18 faculties: printed reports and in-person signatures are a thing of the past.",
+      "stack": [
+        "Python",
+        "Django",
+        "GraphQL",
+        "Celery",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis",
+        "MinIO",
+        "Informix",
+        "Docker"
+      ],
+      "image_url": "/projects/sistema-auxiliares-docencia.webp",
+      "architecture_diagram_url": "",
+      "github_url": "",
+      "demo_url": "",
+      "video_url": "https://storage.edqs.online/portfolio-media/videos/auxiliares-docencia.mp4",
+      "featured": false,
+      "display_order": 5
+    },
+    {
       "id": "453082f0-412e-4e46-9379-7db802d05313",
       "slug": "stocknova-inventario",
       "title": "Stocknova: multi-warehouse inventory and sales",
@@ -168,7 +225,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://stocknova.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 4
+      "display_order": 6
     },
     {
       "id": "ab539413-7569-4b0c-a68f-a436421afc06",
@@ -197,7 +254,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://chatbot.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 5
+      "display_order": 7
     },
     {
       "id": "ed16a368-719b-4918-a69e-062043675b6e",
@@ -224,7 +281,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://tienda.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 6
+      "display_order": 8
     },
     {
       "id": "32d4f70a-f441-4230-b777-913d5a588501",
@@ -251,7 +308,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://house.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 7
+      "display_order": 9
     },
     {
       "id": "0d4f59b8-7791-43df-bac2-2a284a641f48",
@@ -277,7 +334,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "",
       "video_url": "",
       "featured": false,
-      "display_order": 8
+      "display_order": 10
     },
     {
       "id": "e112e9f5-a334-4c38-81cc-387179292a8a",
@@ -304,7 +361,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://mail.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 9
+      "display_order": 11
     },
     {
       "id": "23443c6d-1337-48a0-a37b-0964ece2a87b",
@@ -331,7 +388,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "/",
       "video_url": "",
       "featured": false,
-      "display_order": 10
+      "display_order": 12
     }
   ] satisfies Project[],
   skills: [
