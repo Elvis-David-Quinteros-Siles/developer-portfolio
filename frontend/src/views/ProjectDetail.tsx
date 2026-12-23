@@ -28,6 +28,11 @@ import type { Project } from "@/types/api";
 export type NextProject = Pick<Project, "slug" | "title" | "summary" | "image_url">;
 
 /** "MLOps y LLMOps" → "mlops-y-llmops" (sin tildes): id estable para el índice. */
+/** Los enlaces externos abren pestaña nueva; los anclajes (#video) no. */
+function linkTarget(url: string) {
+  return url.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" };
+}
+
 function slugify(text: string): string {
   return text
     .normalize("NFD")
@@ -153,11 +158,13 @@ export default function ProjectDetail({
   const isThisPlatform = project.slug === "portfolio-microservices";
   const headings = extractHeadings(project.description);
   const hasStory = Boolean(project.problem || project.solution || project.outcome);
+  const hasPlayableVideo = Boolean(project.video_url && /\.(mp4|webm)$/i.test(project.video_url));
 
   const links = [
     project.demo_url && { url: project.demo_url, label: m.links.demo, icon: ExternalLink },
     project.github_url && { url: project.github_url, label: m.links.code, icon: Github },
-    project.video_url && { url: project.video_url, label: m.links.video, icon: PlayCircle },
+    // Un video propio ya se ve en la página: el botón lleva al reproductor.
+    project.video_url && { url: hasPlayableVideo ? "#video" : project.video_url, label: m.links.video, icon: PlayCircle },
   ].filter((l): l is { url: string; label: string; icon: LucideIcon } => Boolean(l));
 
   return (
@@ -192,7 +199,7 @@ export default function ProjectDetail({
                   i === 0 ? (
                     <Magnetic key={l.url}>
                       <Button asChild size="lg">
-                        <a href={l.url} target="_blank" rel="noopener noreferrer">
+                        <a href={l.url} {...linkTarget(l.url)}>
                           <l.icon aria-hidden="true" />
                           {l.label}
                         </a>
@@ -200,7 +207,7 @@ export default function ProjectDetail({
                     </Magnetic>
                   ) : (
                     <Button key={l.url} asChild variant="outline" size="lg">
-                      <a href={l.url} target="_blank" rel="noopener noreferrer">
+                      <a href={l.url} {...linkTarget(l.url)}>
                         <l.icon aria-hidden="true" />
                         {l.label}
                       </a>
@@ -229,8 +236,28 @@ export default function ProjectDetail({
           </div>
         )}
 
-        {/* Sin imagen real no hay portada: el placeholder de iniciales solo tiene sentido en las tarjetas. */}
-        {project.image_url && (
+        {/* Video propio (mp4/webm): se reproduce aquí, en lugar de la portada. */}
+        {hasPlayableVideo ? (
+          <Reveal className="mt-12">
+            <figure
+              id="video"
+              className="flex justify-center overflow-hidden rounded-xl2 border border-line bg-black shadow-[0_40px_80px_-40px_rgb(var(--accent-rgb)/0.35)]"
+            >
+              {/* Sin alto ni proporción fijos: sirve igual para videos verticales (celular) y horizontales. */}
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={m.videoLabel(project.title)}
+                className="block max-h-[80vh] w-auto max-w-full"
+              >
+                {/* #t=0.1: el navegador pinta el primer fotograma como portada. */}
+                <source src={`${project.video_url}#t=0.1`} type={project.video_url!.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+              </video>
+            </figure>
+          </Reveal>
+        ) : /* Sin imagen real no hay portada: el placeholder de iniciales solo tiene sentido en las tarjetas. */
+        project.image_url && (
           <Reveal className="mt-12">
             <div className="group overflow-hidden rounded-xl2 border border-line shadow-[0_40px_80px_-40px_rgb(var(--accent-rgb)/0.35)]">
               <ProjectCover title={project.title} imageUrl={project.image_url} className="rounded-none border-b-0" />
@@ -329,8 +356,7 @@ export default function ProjectDetail({
                     <li key={l.url}>
                       <a
                         href={l.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        {...linkTarget(l.url)}
                         className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
                       >
                         <l.icon className="size-4 text-accent" aria-hidden="true" />

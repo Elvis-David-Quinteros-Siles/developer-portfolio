@@ -21,6 +21,7 @@ export const projectDetail = defineMessages({
       button: "Hablemos de tu proyecto",
     },
     screenshotAlt: (title: string) => `Captura de ${title}`,
+    videoLabel: (title: string) => `Video de demostración de ${title}`,
     notFound: {
       title: "Proyecto no encontrado",
       body: (slug: string) => `El proyecto «${slug}» no existe o fue retirado.`,
@@ -46,6 +47,7 @@ export const projectDetail = defineMessages({
       button: "Let's talk about your project",
     },
     screenshotAlt: (title: string) => `Screenshot of ${title}`,
+    videoLabel: (title: string) => `Demo video of ${title}`,
     notFound: {
       title: "Project not found",
       body: (slug: string) => `The project “${slug}” doesn't exist or was removed.`,

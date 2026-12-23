@@ -210,6 +210,22 @@
       "problem": "Static portfolios don't demonstrate real engineering: no contracts between services, no observability, no architecture decisions to defend.",
       "solution": "A microservices architecture with frozen contracts (CONTRACTS.md), a single schema owner (ADR-0003), segmented Docker networks (edge/internal/data), health checks on every container and JSON logs with a request-id propagated end to end.",
       "outcome": "A reproducible system with `docker compose up`: 8 orchestrated containers, continuous deployment with Jenkins and a tangible demo of Clean Architecture applied to something real."
+    },
+    "sso-institucional-uagrm": {
+      "title": "UAGRM institutional SSO",
+      "summary": "Single sign-on in production for the university's systems: one account with two-factor authentication for 5 systems and 3,705 registered users, backed by more than 900 automated tests.",
+      "description": "## Context\n\nI am the sole owner of the institutional single sign-on (SSO) at UAGRM's DTIC: I designed it, built it and maintain it in production. It is the shared entry point for the university's systems, which delegate user authentication to it.\n\n## Key points\n\n- One account per person for every connected system.\n- Two-factor authentication (2FA).\n- More than 900 automated tests guarding every change.\n- Deployed in Docker containers behind Nginx.",
+      "problem": "The university's systems needed shared authentication: one account per person and the same security controls in every application.",
+      "solution": "A centralized authentication service (Django backend, Next.js frontend) that the institutional systems connect to, with 2FA and a suite of more than 900 automated tests.",
+      "outcome": "3,705 registered users between February and December 2026, with 5 institutional systems connected and 2FA; I also trained the team to integrate new systems."
+    },
+    "sistema-auxiliares-docencia": {
+      "title": "Teaching Assistants System",
+      "summary": "Management of UAGRM's teaching assistants: reports with chained approval and payroll generation for about 1,950 teaching assistants across 18 faculties.",
+      "description": "## Context\n\nA system built at UAGRM's DTIC for Human Resources that manages the teaching assistants of all 18 faculties: their assistantship reports, approvals and payroll.\n\n## Architecture\n\n- Django 5.2 backend with a GraphQL API (Strawberry).\n- Live notifications over WebSocket with Django Channels and Redis.\n- Background tasks with Celery.\n- React 19 frontend with React Router, Tailwind CSS 4 and Vite, served by unprivileged nginx.\n- PostgreSQL, MinIO for files and a connection to the institutional Informix database.\n- Deployed with Docker Compose.",
+      "problem": "Every assistantship report has to go through several approvals (lecturer, program director, vice dean and dean) before it reaches payroll, for about 1,950 teaching assistants in 18 faculties.",
+      "solution": "A report workflow with role-based chained approval, live notifications over WebSocket and payroll generation in the background with Celery, on a Django GraphQL API and a React interface.",
+      "outcome": "18,355 digital reports submitted and 14,653 approved (79.8%) for about 1,950 teaching assistants across the 18 faculties: printed reports and in-person signatures are a thing of the past."
     }
   },
   "project_image": {},
