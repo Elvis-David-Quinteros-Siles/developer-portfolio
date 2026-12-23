@@ -717,7 +717,7 @@ export const fallbackProjects: Project[] = [
     slug: "sso-institucional-uagrm",
     title: "SSO institucional de la UAGRM",
     summary:
-      "Inicio de sesión único en producción para los sistemas de la universidad: una sola cuenta con autenticación de dos factores para 5 sistemas, respaldada por más de 900 pruebas automatizadas.",
+      "Inicio de sesión único en producción para los sistemas de la universidad: una sola cuenta con autenticación de dos factores para 5 sistemas y 3.705 usuarios registrados, respaldada por más de 900 pruebas automatizadas.",
     description:
       "## Contexto\n\nSoy el único responsable del inicio de sesión único (SSO) institucional de la DTIC de la UAGRM: lo diseñé, lo desarrollé y lo mantengo en producción. Es la puerta de entrada común de los sistemas de la universidad, que delegan en él la autenticación de sus usuarios.\n\n## Puntos clave\n\n- Una sola cuenta por persona para todos los sistemas conectados.\n- Autenticación de dos factores (2FA).\n- Más de 900 pruebas automatizadas que protegen cada cambio.\n- Despliegue en contenedores Docker detrás de Nginx.",
     problem:
@@ -725,7 +725,7 @@ export const fallbackProjects: Project[] = [
     solution:
       "Un servicio de autenticación centralizado (backend Django, frontend Next.js) al que se conectan los sistemas institucionales, con 2FA y una batería de más de 900 pruebas automatizadas.",
     outcome:
-      "En producción para 5 sistemas institucionales, con 2FA; además capacité al equipo para integrar nuevos sistemas.",
+      "3.705 usuarios registrados entre febrero y diciembre de 2026, con 5 sistemas institucionales conectados y 2FA; además capacité al equipo para integrar nuevos sistemas.",
     stack: ["Django", "Next.js", "TypeScript", "PostgreSQL", "Redis", "RabbitMQ", "Docker", "Nginx"],
     image_url: "/projects/sso-institucional-uagrm.webp",
     architecture_diagram_url: null,
@@ -749,7 +749,7 @@ export const fallbackProjects: Project[] = [
     solution:
       "Un flujo de informes con aprobación en cadena por roles, avisos en vivo por WebSocket y generación de planillas en segundo plano con Celery, sobre una API GraphQL en Django y una interfaz React.",
     outcome:
-      "Atiende a unos 1.950 auxiliares de las 18 facultades, desde el informe hasta la planilla.",
+      "18.355 informes digitales registrados y 14.653 aprobados (79,8 %) para unos 1.950 auxiliares de las 18 facultades: los informes impresos y las firmas presenciales quedaron atrás.",
     stack: ["Python", "Django", "GraphQL", "Celery", "React", "TypeScript", "PostgreSQL", "Redis", "MinIO", "Informix", "Docker"],
     image_url: "/projects/sistema-auxiliares-docencia.webp",
     architecture_diagram_url: null,

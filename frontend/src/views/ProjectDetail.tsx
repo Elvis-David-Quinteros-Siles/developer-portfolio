@@ -236,22 +236,23 @@ export default function ProjectDetail({
           </div>
         )}
 
-        {/* Video propio (mp4/webm): se reproduce aquí, con la portada como póster. */}
+        {/* Video propio (mp4/webm): se reproduce aquí, en lugar de la portada. */}
         {hasPlayableVideo ? (
           <Reveal className="mt-12">
             <figure
               id="video"
-              className="overflow-hidden rounded-xl2 border border-line bg-black shadow-[0_40px_80px_-40px_rgb(var(--accent-rgb)/0.35)]"
+              className="flex justify-center overflow-hidden rounded-xl2 border border-line bg-black shadow-[0_40px_80px_-40px_rgb(var(--accent-rgb)/0.35)]"
             >
+              {/* Sin alto ni proporción fijos: sirve igual para videos verticales (celular) y horizontales. */}
               <video
                 controls
                 playsInline
                 preload="metadata"
-                poster={project.image_url ?? undefined}
                 aria-label={m.videoLabel(project.title)}
-                className="aspect-video w-full"
+                className="block max-h-[80vh] w-auto max-w-full"
               >
-                <source src={project.video_url!} type={project.video_url!.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+                {/* #t=0.1: el navegador pinta el primer fotograma como portada. */}
+                <source src={`${project.video_url}#t=0.1`} type={project.video_url!.endsWith(".webm") ? "video/webm" : "video/mp4"} />
               </video>
             </figure>
           </Reveal>
