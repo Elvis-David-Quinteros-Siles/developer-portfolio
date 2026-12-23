@@ -479,7 +479,7 @@ export const fallbackProjects: Project[] = [
     demo_url: "https://stocknova.edqs.online",
     video_url: null,
     featured: false,
-    display_order: 4,
+    display_order: 6,
     images: [],
   },
   {
@@ -514,7 +514,7 @@ export const fallbackProjects: Project[] = [
     demo_url: "https://chatbot.edqs.online",
     video_url: null,
     featured: false,
-    display_order: 5,
+    display_order: 7,
     images: [],
   },
   {
@@ -538,7 +538,7 @@ export const fallbackProjects: Project[] = [
     demo_url: "https://tienda.edqs.online",
     video_url: null,
     featured: false,
-    display_order: 6,
+    display_order: 8,
     images: [],
   },
   {
@@ -619,7 +619,7 @@ export const fallbackProjects: Project[] = [
     demo_url: null,
     video_url: null,
     featured: false,
-    display_order: 8,
+    display_order: 10,
     images: [],
   },
   {
@@ -652,7 +652,7 @@ export const fallbackProjects: Project[] = [
     demo_url: "https://mail.edqs.online",
     video_url: null,
     featured: false,
-    display_order: 9,
+    display_order: 11,
     images: [],
   },
   {
@@ -685,7 +685,7 @@ export const fallbackProjects: Project[] = [
     demo_url: "https://house.edqs.online",
     video_url: null,
     featured: false,
-    display_order: 7,
+    display_order: 9,
     images: [],
   },
   {
@@ -709,7 +709,55 @@ export const fallbackProjects: Project[] = [
     demo_url: "/",
     video_url: null,
     featured: false,
-    display_order: 10,
+    display_order: 12,
+    images: [],
+  },
+  {
+    id: "prj-sso",
+    slug: "sso-institucional-uagrm",
+    title: "SSO institucional de la UAGRM",
+    summary:
+      "Inicio de sesión único en producción para los sistemas de la universidad: una sola cuenta con autenticación de dos factores para 5 sistemas, respaldada por más de 900 pruebas automatizadas.",
+    description:
+      "## Contexto\n\nSoy el único responsable del inicio de sesión único (SSO) institucional de la DTIC de la UAGRM: lo diseñé, lo desarrollé y lo mantengo en producción. Es la puerta de entrada común de los sistemas de la universidad, que delegan en él la autenticación de sus usuarios.\n\n## Puntos clave\n\n- Una sola cuenta por persona para todos los sistemas conectados.\n- Autenticación de dos factores (2FA).\n- Más de 900 pruebas automatizadas que protegen cada cambio.\n- Despliegue en contenedores Docker detrás de Nginx.",
+    problem:
+      "Los sistemas de la universidad necesitaban una autenticación común: una sola cuenta por persona y los mismos controles de seguridad en todas las aplicaciones.",
+    solution:
+      "Un servicio de autenticación centralizado (backend Django, frontend Next.js) al que se conectan los sistemas institucionales, con 2FA y una batería de más de 900 pruebas automatizadas.",
+    outcome:
+      "En producción para 5 sistemas institucionales, con 2FA; además capacité al equipo para integrar nuevos sistemas.",
+    stack: ["Django", "Next.js", "TypeScript", "PostgreSQL", "Redis", "RabbitMQ", "Docker", "Nginx"],
+    image_url: "/projects/sso-institucional-uagrm.webp",
+    architecture_diagram_url: null,
+    github_url: null,
+    demo_url: null,
+    video_url: "https://storage.edqs.online/portfolio-media/videos/sso-institucional.mp4",
+    featured: false,
+    display_order: 4,
+    images: [],
+  },
+  {
+    id: "prj-aux",
+    slug: "sistema-auxiliares-docencia",
+    title: "Sistema de Auxiliares de Docencia",
+    summary:
+      "Gestión de los auxiliares de docencia de la UAGRM: informes con aprobación en cadena y generación de planillas para unos 1.950 auxiliares de 18 facultades.",
+    description:
+      "## Contexto\n\nSistema de la DTIC de la UAGRM para Recursos Humanos que gestiona a los auxiliares de docencia de las 18 facultades: sus informes de ayudantía, las aprobaciones y las planillas.\n\n## Arquitectura\n\n- Backend Django 5.2 con API GraphQL (Strawberry).\n- Avisos en vivo por WebSocket con Django Channels y Redis.\n- Tareas en segundo plano con Celery.\n- Frontend React 19 con React Router, Tailwind CSS 4 y Vite, servido por nginx sin privilegios.\n- PostgreSQL, MinIO para archivos y conexión con la base Informix institucional.\n- Despliegue con Docker Compose.",
+    problem:
+      "Cada informe de ayudantía tiene que pasar por varias aprobaciones (docente, director de carrera, vicedecano y decano) antes de llegar a la planilla, y son cerca de 1.950 auxiliares en 18 facultades.",
+    solution:
+      "Un flujo de informes con aprobación en cadena por roles, avisos en vivo por WebSocket y generación de planillas en segundo plano con Celery, sobre una API GraphQL en Django y una interfaz React.",
+    outcome:
+      "Atiende a unos 1.950 auxiliares de las 18 facultades, desde el informe hasta la planilla.",
+    stack: ["Python", "Django", "GraphQL", "Celery", "React", "TypeScript", "PostgreSQL", "Redis", "MinIO", "Informix", "Docker"],
+    image_url: "/projects/sistema-auxiliares-docencia.webp",
+    architecture_diagram_url: null,
+    github_url: null,
+    demo_url: null,
+    video_url: "https://storage.edqs.online/portfolio-media/videos/auxiliares-docencia.mp4",
+    featured: false,
+    display_order: 5,
     images: [],
   },
 ];
