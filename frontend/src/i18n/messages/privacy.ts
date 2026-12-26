@@ -19,7 +19,11 @@ export const privacy = defineMessages({
       },
       {
         title: "Para qué los usamos",
-        text: "Para que la app funcione y tus datos se sincronicen entre tus teléfonos. No los vendemos, no los usamos para publicidad y no los compartimos.",
+        text: "Para que la app funcione y tus datos se sincronicen entre tus teléfonos. No los vendemos, no los usamos para publicidad y no los compartimos, salvo lo que se explica abajo sobre la ayuda de la IA.",
+      },
+      {
+        title: "Si usas la ayuda de la IA",
+        text: "Es opcional. Solo cuando pides ideas o tocas «Mejorar con IA», enviamos a Groq, un proveedor de IA de Estados Unidos, lo que escribiste para esa consulta: qué quieres lograr o el texto de la meta, por qué y el momento del día. No enviamos tu correo, tus fotos ni tu historial. Groq no conserva estos textos por defecto, aunque puede guardarlos hasta 30 días para resolver fallos o investigar abusos. No escribas ahí datos personales.",
       },
       {
         title: "Cómo borrarlos",
@@ -45,7 +49,11 @@ export const privacy = defineMessages({
       },
       {
         title: "What we use it for",
-        text: "To make the app work and sync your data between your phones. We don't sell it, use it for advertising or share it.",
+        text: "To make the app work and sync your data between your phones. We don't sell it, use it for advertising or share it, except as explained below about AI help.",
+      },
+      {
+        title: "If you use AI help",
+        text: "It is optional. Only when you ask for ideas or tap “Mejorar con IA” (Improve with AI), we send Groq, an AI provider in the United States, what you wrote for that request: what you want to achieve or the goal's text, why, and the time of day. We don't send your email, photos or history. Groq doesn't keep these texts by default, although it may store them for up to 30 days to fix failures or investigate abuse. Don't write personal data there.",
       },
       {
         title: "How to delete it",
