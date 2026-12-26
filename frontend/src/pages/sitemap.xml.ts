@@ -22,6 +22,7 @@ export const GET: APIRoute = async ({ site, url }) => {
       changefreq: "monthly",
       priority: "0.7",
     })),
+    { path: "/projects/mis-metas/privacidad", changefreq: "yearly", priority: "0.2" },
     ...posts.map((slug) => ({
       path: `/blog/${encodeURIComponent(slug)}`,
       changefreq: "monthly",
