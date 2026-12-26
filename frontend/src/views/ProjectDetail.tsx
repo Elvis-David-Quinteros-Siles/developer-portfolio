@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CircleAlert,
+  Download,
   ExternalLink,
   Github,
   Lightbulb,
@@ -158,10 +159,16 @@ export default function ProjectDetail({
   const isThisPlatform = project.slug === "portfolio-microservices";
   const headings = extractHeadings(project.description);
   const hasStory = Boolean(project.problem || project.solution || project.outcome);
+  // Una app de Android no se abre: se descarga.
+  const isAndroidApp = Boolean(project.demo_url && /\.apk$/i.test(project.demo_url));
   const hasPlayableVideo = Boolean(project.video_url && /\.(mp4|webm)$/i.test(project.video_url));
 
   const links = [
-    project.demo_url && { url: project.demo_url, label: m.links.demo, icon: ExternalLink },
+    project.demo_url && {
+      url: project.demo_url,
+      label: isAndroidApp ? m.links.apk : m.links.demo,
+      icon: isAndroidApp ? Download : ExternalLink,
+    },
     project.github_url && { url: project.github_url, label: m.links.code, icon: Github },
     // Un video propio ya se ve en la página: el botón lleva al reproductor.
     project.video_url && { url: hasPlayableVideo ? "#video" : project.video_url, label: m.links.video, icon: PlayCircle },

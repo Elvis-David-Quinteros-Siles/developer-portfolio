@@ -201,6 +201,33 @@ export const fallbackContent: PortfolioContent = {
       "display_order": 5
     },
     {
+      "id": "fc7fbca3-9d36-4182-8aeb-5bdb5740489c",
+      "slug": "mis-metas",
+      "title": "Mis metas: Android app",
+      "summary": "Android app to remember and complete daily goals in about 10 seconds: open, check and close. It works offline and syncs several phones with its own server.",
+      "description": "## Context\n\nAn end-to-end personal project: app, server, tests and deployment. The specification came first and every feature traces back to a requirement.\n\n## What it does\n\n- Goals by weekday and time of day, with an optional photo.\n- A sunrise that climbs as goals are completed, streaks and a 30-day history.\n- One reminder in the morning and one at night, scheduled on the phone.\n- Light and dark themes, screen reader support and 200% text.\n\n## Architecture\n\n- Flutter app with BLoC and a local Drift database: everything is saved on the phone first.\n- Hexagonal Spring Boot server with GraphQL and PostgreSQL; dependency rules are tested with ArchUnit.\n- Sync with idempotent operations and conflict resolution.\n- Private photos, converted and stored without metadata or location.\n- CI/CD with GitHub Actions, an image on Docker Hub and deployment behind Nginx.\n\n## Installation\n\nDownload the APK on Android 8 or later and allow installs from that source. The app is not on Google Play yet, so Android may show a warning. The interface is in Spanish.\n\nIt is in private testing: new accounts can't be created for now.",
+      "problem": "Habit apps ask for too much: many screens, a constant connection and messages that punish the day you miss.",
+      "solution": "One main screen where a tap marks a goal, which works offline and suggests a shorter version of the goal after a hard day.",
+      "outcome": "App and server up and running, with more than 250 automated app tests and two-phone sync tests on every change.",
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Spring Boot",
+        "Java",
+        "GraphQL",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "image_url": "/projects/mis-metas.webp",
+      "architecture_diagram_url": "",
+      "github_url": "https://github.com/Elvis-David-Quinteros-Siles/mis-metas",
+      "demo_url": "https://storage.edqs.online/portfolio-media/apps/mis-metas-0.1.0-2.apk",
+      "video_url": "",
+      "featured": false,
+      "display_order": 6
+    },
+    {
       "id": "453082f0-412e-4e46-9379-7db802d05313",
       "slug": "stocknova-inventario",
       "title": "Stocknova: multi-warehouse inventory and sales",
@@ -225,7 +252,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://stocknova.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 6
+      "display_order": 7
     },
     {
       "id": "ab539413-7569-4b0c-a68f-a436421afc06",
@@ -254,7 +281,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://chatbot.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 7
+      "display_order": 8
     },
     {
       "id": "ed16a368-719b-4918-a69e-062043675b6e",
@@ -281,7 +308,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://tienda.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 8
+      "display_order": 9
     },
     {
       "id": "32d4f70a-f441-4230-b777-913d5a588501",
@@ -308,7 +335,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://house.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 9
+      "display_order": 10
     },
     {
       "id": "0d4f59b8-7791-43df-bac2-2a284a641f48",
@@ -334,7 +361,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "",
       "video_url": "",
       "featured": false,
-      "display_order": 10
+      "display_order": 11
     },
     {
       "id": "e112e9f5-a334-4c38-81cc-387179292a8a",
@@ -361,7 +388,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "https://mail.edqs.online",
       "video_url": "",
       "featured": false,
-      "display_order": 11
+      "display_order": 12
     },
     {
       "id": "23443c6d-1337-48a0-a37b-0964ece2a87b",
@@ -388,7 +415,7 @@ export const fallbackContent: PortfolioContent = {
       "demo_url": "/",
       "video_url": "",
       "featured": false,
-      "display_order": 12
+      "display_order": 13
     }
   ] satisfies Project[],
   skills: [
