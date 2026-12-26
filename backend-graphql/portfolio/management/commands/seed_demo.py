@@ -372,7 +372,7 @@ class Command(BaseCommand):
                 demo_url="https://stocknova.edqs.online",
                 video_url="",
                 featured=False,
-                display_order=6,
+                display_order=7,
             ),
             dict(
                 slug="atenea-asistente-ia",
@@ -418,7 +418,7 @@ class Command(BaseCommand):
                 demo_url="https://chatbot.edqs.online",
                 video_url="",
                 featured=False,
-                display_order=7,
+                display_order=8,
             ),
             dict(
                 slug="ecommerce-spring-boot-angular",
@@ -460,7 +460,7 @@ class Command(BaseCommand):
                 demo_url="https://tienda.edqs.online",
                 video_url="",
                 featured=False,
-                display_order=8,
+                display_order=9,
             ),
             dict(
                 slug="anime-recommender-llmops",
@@ -573,7 +573,7 @@ class Command(BaseCommand):
                 demo_url="",
                 video_url="",
                 featured=False,
-                display_order=10,
+                display_order=11,
             ),
             dict(
                 slug="servidor-correo-edqs",
@@ -620,7 +620,7 @@ class Command(BaseCommand):
                 demo_url="https://mail.edqs.online",
                 video_url="",
                 featured=False,
-                display_order=11,
+                display_order=12,
             ),
             dict(
                 slug="house-price-predictor-mlops",
@@ -676,7 +676,7 @@ class Command(BaseCommand):
                 demo_url="https://house.edqs.online",
                 video_url="",
                 featured=False,
-                display_order=9,
+                display_order=10,
             ),
             dict(
                 slug="portfolio-microservices",
@@ -714,7 +714,7 @@ class Command(BaseCommand):
                 demo_url="/",
                 video_url="",
                 featured=False,
-                display_order=12,
+                display_order=13,
             ),
             dict(
                 slug="aml-multiagent-platform",
@@ -815,6 +815,23 @@ class Command(BaseCommand):
                 video_url="https://storage.edqs.online/portfolio-media/videos/auxiliares-docencia.mp4",
                 featured=False,
                 display_order=5,
+            ),
+            dict(
+                slug="mis-metas",
+                title="Mis metas: app Android",
+                summary="App Android para recordar y cumplir metas diarias en unos 10 segundos: abrir, marcar y cerrar. Funciona sin internet y sincroniza varios teléfonos con un servidor propio.",
+                description="## Contexto\n\nUn proyecto personal de punta a punta: la app, el servidor, las pruebas y el despliegue. La especificación se escribió primero y cada función responde a un requisito.\n\n## Qué hace\n\n- Metas por día de la semana y momento del día, con foto opcional.\n- Un amanecer que sube a medida que se cumplen las metas, rachas e historial de 30 días.\n- Un aviso por la mañana y otro por la noche, programados en el teléfono.\n- Tema claro y oscuro, lector de pantalla y texto al 200 %.\n\n## Arquitectura\n\n- App Flutter con BLoC y base local Drift: todo se guarda primero en el teléfono.\n- Servidor Spring Boot hexagonal con GraphQL y PostgreSQL; las reglas de dependencias se prueban con ArchUnit.\n- Sincronización con operaciones idempotentes y resolución de conflictos.\n- Fotos privadas: se convierten y se guardan sin metadatos ni ubicación.\n- CI/CD con GitHub Actions, imagen en Docker Hub y despliegue detrás de Nginx.\n\n## Instalación\n\nDescarga el APK en un Android 8 o superior y permite instalar apps de esa fuente. La app todavía no está en Google Play, por eso Android puede mostrar un aviso.\n\nEstá en pruebas privadas: por ahora no se pueden crear cuentas nuevas.",
+                problem="Las apps de hábitos piden demasiado: muchas pantallas, dependencia de internet y mensajes que castigan el día que se falla.",
+                solution="Una pantalla principal donde se marca con un toque, que funciona sin conexión y propone una versión corta de la meta cuando un día costó.",
+                outcome="App y servidor funcionando, con más de 250 pruebas automáticas de la app y pruebas de sincronización entre dos teléfonos en cada cambio.",
+                stack=["Flutter", "Dart", "Spring Boot", "Java", "GraphQL", "PostgreSQL", "Docker", "GitHub Actions"],
+                image_url="/projects/mis-metas.webp",
+                architecture_diagram_url="",
+                github_url="https://github.com/Elvis-David-Quinteros-Siles/mis-metas",
+                demo_url="https://storage.edqs.online/portfolio-media/apps/mis-metas-0.1.0-2.apk",
+                video_url="",
+                featured=False,
+                display_order=6,
             ),
         ]
         for data in projects:

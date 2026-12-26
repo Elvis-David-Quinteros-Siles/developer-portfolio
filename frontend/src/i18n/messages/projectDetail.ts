@@ -5,7 +5,7 @@ export const projectDetail = defineMessages({
   es: {
     back: "Proyectos",
     featured: "destacado",
-    links: { code: "Código", demo: "Demo", video: "Video" },
+    links: { code: "Código", demo: "Demo", apk: "Descargar APK", video: "Video" },
     story: { problem: "Problema", solution: "Solución", outcome: "Resultado" },
     architecture: "Arquitectura",
     architectureAlt: (title: string) => `Diagrama de arquitectura de ${title}`,
@@ -31,7 +31,7 @@ export const projectDetail = defineMessages({
   en: {
     back: "Projects",
     featured: "featured",
-    links: { code: "Code", demo: "Demo", video: "Video" },
+    links: { code: "Code", demo: "Demo", apk: "Download APK", video: "Video" },
     story: { problem: "Problem", solution: "Solution", outcome: "Outcome" },
     architecture: "Architecture",
     architectureAlt: (title: string) => `Architecture diagram of ${title}`,
