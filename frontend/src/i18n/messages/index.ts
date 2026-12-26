@@ -21,6 +21,7 @@ import { liveSystem } from "@/i18n/messages/liveSystem";
 import { notFound } from "@/i18n/messages/notFound";
 import { pages } from "@/i18n/messages/pages";
 import { palette } from "@/i18n/messages/palette";
+import { privacy } from "@/i18n/messages/privacy";
 import { projectDetail } from "@/i18n/messages/projectDetail";
 import { projects } from "@/i18n/messages/projects";
 import { services } from "@/i18n/messages/services";
@@ -57,6 +58,7 @@ const catalogs = {
   notFound,
   pages,
   palette,
+  privacy,
   projectDetail,
   projects,
   services,
