@@ -272,6 +272,64 @@ export const fallbackContent: PortfolioContent = {
       ]
     },
     {
+      "id": "prj-native-hub",
+      "slug": "native-hub",
+      "title": "Native Hub: Android app",
+      "summary": "Android app that shows a phone from the inside: tap a part and watch it work. It brings together a compass, motion sensors, map, fingerprint, background tasks and local notes.",
+      "description": "## Context\n\nNative Hub merges three Flutter practice projects into a single app, with one database and the current version of every package.\n\n## What it does\n\n- The home screen is an open phone: tap a part and it lights up and shows its live reading.\n- Compass with a locked course: it tells you how many degrees to turn, and which way.\n- Rotation, push and magnetic field, with their three axes and the last 10 seconds.\n- Map with your route, accuracy and markers. In this version it still appears without the street background.\n- Fingerprint, face or PIN: the phone answers and the app only gets a yes or a no.\n- Background downloads, even when the app is closed.\n- Local notes with accent-insensitive search and undo.\n- A lab with four kinds of Riverpod provider running at once.\n\n## Design\n\n- The illustrations, compass and charts are drawn in code.\n- Permissions are explained before they are requested, and only when needed.\n- Light and dark themes, and screens tested with text at 200%.\n\n## Architecture\n\n- Code split by feature, with Riverpod for state and go_router for navigation.\n- Drift stores the notes and the collection; the background task writes to the same database.\n- Links under `edqs.online/pokemons` are ready to open in the app.\n\n## Installation\n\nDownload the APK on a phone with Android 7 or later and allow installs from that source. The app is not on Google Play, so Android may show a warning. No account is needed. The interface is in Spanish.",
+      "problem": "Three separate practice apps, with outdated packages and two different databases.",
+      "solution": "A single app with independent modules, one local database and a home screen that explains each feature through the phone part behind it.",
+      "outcome": "The three projects live in one app, with 56 automated tests that open every screen, including with large text.",
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Riverpod",
+        "Drift",
+        "SQLite",
+        "Android",
+        "Google Maps"
+      ],
+      "image_url": "/projects/native-hub-portada.webp",
+      "architecture_diagram_url": "",
+      "github_url": "https://github.com/Elvis-David-Quinteros-Siles/native-hub",
+      "demo_url": "https://storage.edqs.online/portfolio-media/apps/native-hub-0.1.0-1.apk",
+      "video_url": "",
+      "featured": false,
+      "display_order": 7,
+      "images": [
+        {
+          "id": "img-native-hub-piezas",
+          "url": "/projects/native-hub-piezas.webp",
+          "caption": "Home in light and dark: the selected part lights up and shows its reading.",
+          "display_order": 1
+        },
+        {
+          "id": "img-native-hub-sensores",
+          "url": "/projects/native-hub-sensores.webp",
+          "caption": "The compass dial and the gyroscope's three axes, live.",
+          "display_order": 2
+        },
+        {
+          "id": "img-native-hub-notas",
+          "url": "/projects/native-hub-notas.webp",
+          "caption": "Notes with search and the most important one on top.",
+          "display_order": 3
+        },
+        {
+          "id": "img-native-hub-permisos",
+          "url": "/projects/native-hub-permisos.webp",
+          "caption": "The location permission is explained before asking, and the permission list.",
+          "display_order": 4
+        },
+        {
+          "id": "img-native-hub-laboratorio",
+          "url": "/projects/native-hub-laboratorio.webp",
+          "caption": "The fingerprint reader and the Riverpod lab.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
       "id": "453082f0-412e-4e46-9379-7db802d05313",
       "slug": "stocknova-inventario",
       "title": "Stocknova: multi-warehouse inventory and sales",
