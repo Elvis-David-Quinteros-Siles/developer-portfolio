@@ -840,12 +840,12 @@ export const fallbackProjects: Project[] = [
     solution:
       "Una sola app con módulos independientes, una base local y un inicio que explica cada función con la pieza del teléfono que la hace posible.",
     outcome:
-      "Los tres proyectos conviven en una app, con 56 pruebas automáticas que abren cada pantalla, también con letra grande.",
+      "Los tres proyectos conviven en una app, con 57 pruebas automáticas que abren cada pantalla, también con letra grande.",
     stack: ["Flutter", "Dart", "Riverpod", "Drift", "SQLite", "Android", "Google Maps"],
     image_url: "/projects/native-hub-portada.webp",
     architecture_diagram_url: null,
     github_url: "https://github.com/Elvis-David-Quinteros-Siles/native-hub",
-    demo_url: "https://storage.edqs.online/portfolio-media/apps/native-hub-0.1.0-2.apk",
+    demo_url: "https://storage.edqs.online/portfolio-media/apps/native-hub-0.1.0-3.apk",
     video_url: null,
     featured: false,
     display_order: 7,
