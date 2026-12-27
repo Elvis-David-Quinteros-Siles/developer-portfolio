@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "online.edqs.nativehub",
+      "sha256_cert_fingerprints": [
+        "EB:81:06:A0:D7:72:D8:F7:4D:19:B5:2F:7F:F5:77:CD:C3:C8:75:06:8E:BF:2D:CA:F0:D5:7D:17:0A:68:81:7F"
+      ]
+    }
+  }
+]

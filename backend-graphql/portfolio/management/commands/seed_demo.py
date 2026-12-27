@@ -843,6 +843,30 @@ class Command(BaseCommand):
                     ("/projects/mis-metas-animos.webp", "Sol dormido, despierto, saludando, sin mirar, espiando y de fiesta."),
                 ],
             ),
+            dict(
+                slug="native-hub",
+                title="Native Hub: app Android",
+                summary="App Android que muestra el teléfono por dentro: tocas una pieza y la ves trabajar. Reúne brújula, sensores de movimiento, mapa, huella, tareas en segundo plano y notas locales.",
+                description="## Contexto\n\nNative Hub une tres proyectos de práctica con Flutter en una sola app, con una única base de datos y las versiones actuales de cada paquete.\n\n## Qué hace\n\n- El inicio es un teléfono abierto: tocas una pieza, se enciende y muestra su dato en vivo.\n- Brújula con rumbo fijo: indica cuántos grados girar y hacia qué lado.\n- Giro, empuje y campo magnético, con sus tres ejes y los últimos 10 segundos.\n- Mapa con tu recorrido, precisión y marcas.\n- Huella, rostro o PIN: el teléfono responde y la app solo recibe un sí o un no.\n- Descargas en segundo plano, aunque la app esté cerrada.\n- Notas locales con buscador que ignora tildes y opción de deshacer.\n- Un laboratorio con cuatro tipos de provider de Riverpod funcionando a la vez.\n\n## Diseño\n\n- Las ilustraciones, la brújula y las gráficas están dibujadas con código.\n- Los permisos se explican antes de pedirlos, y solo cuando hacen falta.\n- Tema claro y oscuro, y pantallas probadas con el texto al 200 %.\n\n## Arquitectura\n\n- Código separado por funciones, con Riverpod para el estado y go_router para la navegación.\n- Drift guarda las notas y la colección; la tarea en segundo plano escribe en la misma base.\n- Los enlaces de `edqs.online/pokemons` están preparados para abrirse en la app.\n\n## Instalación\n\nDescarga el APK desde tu teléfono con Android 7 o superior y permite instalar apps de esa fuente. La app no está en Google Play, por eso Android puede mostrar un aviso. No necesitas crear una cuenta.",
+                problem="Tres apps de práctica separadas, con paquetes antiguos y dos bases de datos distintas.",
+                solution="Una sola app con módulos independientes, una base local y un inicio que explica cada función con la pieza del teléfono que la hace posible.",
+                outcome="Los tres proyectos conviven en una app, con 55 pruebas automáticas que abren cada pantalla, también con letra grande.",
+                stack=["Flutter", "Dart", "Riverpod", "Drift", "SQLite", "Android", "Google Maps"],
+                image_url="/projects/native-hub-portada.webp",
+                architecture_diagram_url="",
+                github_url="https://github.com/Elvis-David-Quinteros-Siles/native-hub",
+                demo_url="https://storage.edqs.online/portfolio-media/apps/native-hub-0.1.0-1.apk",
+                video_url="",
+                featured=False,
+                display_order=7,
+                images=[
+                    ("/projects/native-hub-piezas.webp", "Explorar en claro y oscuro: la pieza elegida se enciende y muestra su dato."),
+                    ("/projects/native-hub-sensores.webp", "La brújula con su dial y los tres ejes del giroscopio en vivo."),
+                    ("/projects/native-hub-notas.webp", "Notas con buscador y la más importante destacada."),
+                    ("/projects/native-hub-permisos.webp", "El permiso de ubicación se explica antes de pedirlo, y la lista de permisos."),
+                    ("/projects/native-hub-laboratorio.webp", "El lector de huella y el laboratorio de Riverpod."),
+                ],
+            ),
         ]
         for data in projects:
             slug = data.pop("slug")
