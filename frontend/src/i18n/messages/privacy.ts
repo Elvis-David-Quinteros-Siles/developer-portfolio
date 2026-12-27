@@ -5,7 +5,7 @@ export const privacy = defineMessages({
   es: {
     title: "Política de privacidad de Mis metas",
     description: "Qué datos guarda la app Mis metas, para qué los usa y cómo borrarlos.",
-    updated: "Última actualización: 26 de diciembre de 2026",
+    updated: "Última actualización: 27 de diciembre de 2026",
     back: "Mis metas",
     contact: "Escríbeme desde el formulario de contacto",
     sections: [
@@ -16,6 +16,10 @@ export const privacy = defineMessages({
       {
         title: "Si entras con Google",
         text: "Usamos tu correo y un identificador de tu cuenta, solo para reconocerte. No accedemos a tus contactos, tu Drive ni tus mensajes.",
+      },
+      {
+        title: "Si olvidas tu contraseña",
+        text: "Cuando lo pides, te enviamos un código a tu correo desde nuestro propio servidor. El código vence a los 15 minutos y se guarda cifrado de forma irreversible. No usamos tu correo para publicidad.",
       },
       {
         title: "Para qué los usamos",
@@ -35,7 +39,7 @@ export const privacy = defineMessages({
   en: {
     title: "Mis metas privacy policy",
     description: "What data the Mis metas app stores, what it is used for and how to delete it.",
-    updated: "Last updated: December 26, 2026",
+    updated: "Last updated: December 27, 2026",
     back: "Mis metas",
     contact: "Write to me through the contact form",
     sections: [
@@ -46,6 +50,10 @@ export const privacy = defineMessages({
       {
         title: "If you sign in with Google",
         text: "We use your email and an identifier of your account, only to recognize you. We don't access your contacts, your Drive or your messages.",
+      },
+      {
+        title: "If you forget your password",
+        text: "When you ask for it, we send a code to your email from our own server. The code expires after 15 minutes and is stored irreversibly hashed. We don't use your email for advertising.",
       },
       {
         title: "What we use it for",
