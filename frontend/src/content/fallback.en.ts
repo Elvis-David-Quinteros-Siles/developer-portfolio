@@ -204,11 +204,11 @@ export const fallbackContent: PortfolioContent = {
       "id": "fc7fbca3-9d36-4182-8aeb-5bdb5740489c",
       "slug": "mis-metas",
       "title": "Mis metas: Android app",
-      "summary": "Android app to remember and complete daily goals in about 10 seconds: open, check and close. It works offline and syncs several phones with its own server.",
-      "description": "## Context\n\nAn end-to-end personal project: app, server, tests and deployment. The specification came first and every feature traces back to a requirement.\n\n## What it does\n\n- Goals by weekday and time of day, with an optional photo.\n- A sunrise that climbs as goals are completed, streaks and a 30-day history.\n- One reminder in the morning and one at night, scheduled on the phone.\n- Optional goal ideas from AI: nothing is saved until you accept it.\n- Light and dark themes, screen reader support and 200% text.\n\n## Architecture\n\n- Flutter app with BLoC and a local Drift database: everything is saved on the phone first.\n- Hexagonal Spring Boot server with GraphQL and PostgreSQL; dependency rules are tested with ArchUnit.\n- Sync with idempotent operations and conflict resolution.\n- Private photos, converted and stored without metadata or location.\n- CI/CD with GitHub Actions, an image on Docker Hub and deployment behind Nginx.\n\n## Installation\n\nDownload the APK on Android 8 or later and allow installs from that source. If you had version 1 or 2, uninstall it first: the signature changed. The app is not on Google Play yet, so Android may show a warning. The interface is in Spanish.\n\nTo use it, tap “Continuar con Google” (Continue with Google): your account is created the first time. Accounts with email and password can't be created for now.\n\nIf you just want a look, tap “Iniciar sesión” and sign in with the demo account:\n\n- Email: `demo@edqs.online`\n- Password: `mismetas-demo`\n\nEvery visitor shares it, so don't write anything personal. It doesn't accept photos and its data is restored every night.\n\n[Privacy policy](https://edqs.online/en/projects/mis-metas/privacidad)",
+      "summary": "Android app to remember and complete daily goals in about 10 seconds, with Sol, a character that wakes up and celebrates with you. It works offline and syncs several phones with its own server.",
+      "description": "## Context\n\nAn end-to-end personal project: app, server, tests and deployment. The specification came first and every feature traces back to a requirement.\n\n## What it does\n\n- Goals by weekday and time of day, with an optional photo.\n- Sol, the app's character: asleep when the day starts, rising with every goal and celebrating when they are all done.\n- Streaks, a 30-day history and a color for each goal.\n- A “Mínimo” (minimum) button for hard days: the short version counts too.\n- One reminder in the morning and one at night, scheduled on the phone.\n- Optional goal ideas from AI: nothing is saved until you accept it.\n- Light and dark themes, screen reader support and 200% text.\n\n## New design in version 5\n\n- The welcome, sign-in and Today screens were redesigned around Sol.\n- Sol follows your email as you type, covers its eyes for the password and peeks if you show it.\n- The sky changes as the day progresses, from night to full sun.\n- It is drawn and animated in code, with no videos or extra libraries. It rests after 30 seconds to save battery and respects the setting that removes animations.\n\n## Architecture\n\n- Flutter app with BLoC and a local Drift database: everything is saved on the phone first.\n- Hexagonal Spring Boot server with GraphQL and PostgreSQL; dependency rules are tested with ArchUnit.\n- Sync with idempotent operations and conflict resolution.\n- Private photos, converted and stored without metadata or location.\n- CI/CD with GitHub Actions, an image on Docker Hub and deployment behind Nginx.\n\n## Installation\n\nDownload the APK on Android 8 or later and allow installs from that source. If you have version 3 or 4, it updates in place and keeps your goals. If you had version 1 or 2, uninstall it first: the signature changed. The app is not on Google Play yet, so Android may show a warning. The interface is in Spanish.\n\nTo use it, tap “Continuar con Google” (Continue with Google): your account is created the first time. Accounts with email and password can't be created for now.\n\nIf you just want a look, tap “Iniciar sesión” and sign in with the demo account:\n\n- Email: `demo@edqs.online`\n- Password: `mismetas-demo`\n\nEvery visitor shares it, so don't write anything personal. It doesn't accept photos and its data is restored every night.\n\n[Privacy policy](https://edqs.online/en/projects/mis-metas/privacidad)",
       "problem": "Habit apps ask for too much: many screens, a constant connection and messages that punish the day you miss.",
       "solution": "One main screen where a tap marks a goal, which works offline and suggests a shorter version of the goal after a hard day.",
-      "outcome": "App and server up and running, with more than 250 automated app tests and two-phone sync tests on every change.",
+      "outcome": "App and server up and running, with more than 340 automated app tests and two-phone sync tests on every change.",
       "stack": [
         "Flutter",
         "Dart",
@@ -219,13 +219,39 @@ export const fallbackContent: PortfolioContent = {
         "Docker",
         "GitHub Actions"
       ],
-      "image_url": "/projects/mis-metas.webp",
+      "image_url": "/projects/mis-metas-sol.webp",
       "architecture_diagram_url": "",
       "github_url": "https://github.com/Elvis-David-Quinteros-Siles/mis-metas",
-      "demo_url": "https://storage.edqs.online/portfolio-media/apps/mis-metas-0.1.0-4.apk",
+      "demo_url": "https://storage.edqs.online/portfolio-media/apps/mis-metas-0.1.0-5.apk",
       "video_url": "",
       "featured": false,
-      "display_order": 6
+      "display_order": 6,
+      "images": [
+        {
+          "id": "img-mis-metas-hoy",
+          "url": "/projects/mis-metas-hoy.webp",
+          "caption": "Today: Sol wakes up with the first goal and celebrates when they are all done.",
+          "display_order": 1
+        },
+        {
+          "id": "img-mis-metas-acceso",
+          "url": "/projects/mis-metas-acceso.webp",
+          "caption": "Welcome and sign-up: Sol covers its eyes for the password.",
+          "display_order": 2
+        },
+        {
+          "id": "img-mis-metas-noche",
+          "url": "/projects/mis-metas-noche.webp",
+          "caption": "With no goals, Sol sleeps and waits for the first one. On the right, the dark theme.",
+          "display_order": 3
+        },
+        {
+          "id": "img-mis-metas-animos",
+          "url": "/projects/mis-metas-animos.webp",
+          "caption": "Sol asleep, awake, waving, not looking, peeking and celebrating.",
+          "display_order": 4
+        }
+      ]
     },
     {
       "id": "453082f0-412e-4e46-9379-7db802d05313",
