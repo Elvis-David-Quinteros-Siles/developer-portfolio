@@ -1,0 +1,88 @@
+---
+/**
+ * Destino web de los Pokémon compartidos desde Native Hub. Con la app instalada
+ * Android abre el enlace en ella; sin la app, se ve esta página.
+ */
+import Base from "@/layouts/Base.astro";
+import { getPageI18n } from "@/i18n/server";
+import { localizePath } from "@/i18n/routing";
+import { loadPokemon, pokemonColor } from "@/lib/pokemon";
+import { loadProject } from "@/lib/server-data";
+
+const { locale, t, pathname } = getPageI18n(Astro);
+const [result, project] = await Promise.all([
+  loadPokemon(Astro.params.id ?? ""),
+  loadProject(locale, "native-hub"),
+]);
+
+const pokemon = result.status === "ok" ? result.pokemon : undefined;
+if (result.status === "missing") Astro.response.status = 404;
+if (result.status === "unavailable") Astro.response.status = 503;
+
+const title =
+  pokemon?.name ??
+  (result.status === "missing" ? t.pokemon.missingTitle : t.pokemon.unavailableTitle);
+const body = pokemon
+  ? t.pokemon.shared
+  : result.status === "missing"
+    ? t.pokemon.missingBody
+    : t.pokemon.unavailableBody;
+
+const projectPath = localizePath("/projects/native-hub", locale);
+const download = project?.demo_url;
+const button =
+  "flex min-h-14 items-center justify-center rounded-2xl px-6 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+---
+
+<Base
+  title={title}
+  description={pokemon ? t.pokemon.description(pokemon.name) : body}
+  image={pokemon?.artwork ?? undefined}
+  noindex
+>
+  <main
+    class="min-h-dvh text-white"
+    style={`background-color: ${pokemon ? pokemonColor(pokemon.id) : "#080b0d"}`}
+  >
+    <div class="mx-auto flex min-h-dvh max-w-xl flex-col px-6 pt-10 pb-8">
+      {pokemon && <p class="font-semibold">{t.pokemon.number(pokemon.id)}</p>}
+      <h1 class="font-display text-[clamp(2.75rem,15vw,5.5rem)] leading-none text-balance [overflow-wrap:anywhere]">
+        {title}
+      </h1>
+
+      <div class="flex flex-1 items-center justify-center py-6">
+        {
+          pokemon?.sprite && (
+            <img
+              src={pokemon.sprite}
+              alt={pokemon.name}
+              width="96"
+              height="96"
+              class="aspect-square w-full max-w-[min(24rem,48dvh)] object-contain [image-rendering:pixelated]"
+            />
+          )
+        }
+      </div>
+
+      <p class="mb-6 max-w-md text-base leading-relaxed">{body}</p>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {
+          result.status === "unavailable" ? (
+            <a href={localizePath(pathname, locale)} class:list={[button, "bg-white text-[#0b1114]"]}>
+              {t.pokemon.retry}
+            </a>
+          ) : (
+            download && (
+              <a href={download} class:list={[button, "bg-white text-[#0b1114]"]}>
+                {t.pokemon.download}
+              </a>
+            )
+          )
+        }
+        <a href={projectPath} class:list={[button, "border border-white/70"]}>
+          {t.pokemon.project}
+        </a>
+      </div>
+    </div>
+  </main>
+</Base>
