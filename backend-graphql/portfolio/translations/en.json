@@ -270,15 +270,18 @@
       "caption": "Home in light and dark: the selected part lights up and shows its reading."
     },
     "native-hub/2": {
-      "caption": "The compass dial and the gyroscope's three axes, live."
+      "caption": "The map draws your route and keeps your markers. The walk in this screenshot is simulated."
     },
     "native-hub/3": {
-      "caption": "Notes with search and the most important one on top."
+      "caption": "The compass dial and the gyroscope's three axes, live."
     },
     "native-hub/4": {
-      "caption": "The location permission is explained before asking, and the permission list."
+      "caption": "Notes with search and the most important one on top."
     },
     "native-hub/5": {
+      "caption": "Every permission explains what it is for, in light and dark."
+    },
+    "native-hub/6": {
       "caption": "The fingerprint reader and the Riverpod lab."
     }
   },

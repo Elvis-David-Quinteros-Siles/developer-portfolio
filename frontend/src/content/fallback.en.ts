@@ -289,7 +289,7 @@ export const fallbackContent: PortfolioContent = {
         "Android",
         "Google Maps"
       ],
-      "image_url": "/projects/native-hub-portada.webp",
+      "image_url": "/projects/native-hub-portada-5.webp",
       "architecture_diagram_url": "",
       "github_url": "https://github.com/Elvis-David-Quinteros-Siles/native-hub",
       "demo_url": "https://storage.edqs.online/portfolio-media/apps/native-hub-0.1.0-5.apk",
@@ -299,33 +299,39 @@ export const fallbackContent: PortfolioContent = {
       "images": [
         {
           "id": "img-native-hub-piezas",
-          "url": "/projects/native-hub-piezas.webp",
+          "url": "/projects/native-hub-piezas-5.webp",
           "caption": "Home in light and dark: the selected part lights up and shows its reading.",
           "display_order": 1
         },
         {
-          "id": "img-native-hub-sensores",
-          "url": "/projects/native-hub-sensores.webp",
-          "caption": "The compass dial and the gyroscope's three axes, live.",
+          "id": "img-native-hub-mapa",
+          "url": "/projects/native-hub-mapa-5.webp",
+          "caption": "The map draws your route and keeps your markers. The walk in this screenshot is simulated.",
           "display_order": 2
         },
         {
-          "id": "img-native-hub-notas",
-          "url": "/projects/native-hub-notas.webp",
-          "caption": "Notes with search and the most important one on top.",
+          "id": "img-native-hub-sensores",
+          "url": "/projects/native-hub-sensores-5.webp",
+          "caption": "The compass dial and the gyroscope's three axes, live.",
           "display_order": 3
         },
         {
-          "id": "img-native-hub-permisos",
-          "url": "/projects/native-hub-permisos.webp",
-          "caption": "The location permission is explained before asking, and the permission list.",
+          "id": "img-native-hub-notas",
+          "url": "/projects/native-hub-notas-5.webp",
+          "caption": "Notes with search and the most important one on top.",
           "display_order": 4
         },
         {
-          "id": "img-native-hub-laboratorio",
-          "url": "/projects/native-hub-laboratorio.webp",
-          "caption": "The fingerprint reader and the Riverpod lab.",
+          "id": "img-native-hub-permisos",
+          "url": "/projects/native-hub-permisos-5.webp",
+          "caption": "Every permission explains what it is for, in light and dark.",
           "display_order": 5
+        },
+        {
+          "id": "img-native-hub-laboratorio",
+          "url": "/projects/native-hub-laboratorio-5.webp",
+          "caption": "The fingerprint reader and the Riverpod lab.",
+          "display_order": 6
         }
       ]
     },
