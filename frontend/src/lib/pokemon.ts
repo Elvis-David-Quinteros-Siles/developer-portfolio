@@ -59,5 +59,5 @@ const PALETTE = ["#3c7568", "#b4481f", "#3f689b", "#56752a", "#7c6bb0", "#9a5b1c
 
 /** Mismo color de fondo que en la app (pokemon_sprite.dart). */
 export function pokemonColor(id: number): string {
-  return PALETTE[Math.floor(Math.max(id - 1, 0) / 3) % PALETTE.length];
+  return PALETTE[Math.floor(Math.max(id - 1, 0) / 3) % PALETTE.length] ?? PALETTE[0];
 }
