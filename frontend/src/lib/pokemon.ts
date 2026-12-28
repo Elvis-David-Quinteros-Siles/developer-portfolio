@@ -27,6 +27,19 @@ interface ApiPokemon {
 // crece más allá del catálogo de la PokeAPI.
 const cache = new Map<number, Pokemon>();
 
+/** Reintenta una vez: a veces la primera conexión con la PokeAPI falla. */
+async function request(id: number): Promise<Response> {
+  const attempt = () =>
+    fetch(`https://pokeapi.co/api/v2/pokemon/${id}`, { signal: AbortSignal.timeout(4000) });
+  try {
+    const response = await attempt();
+    if (response.status < 500) return response;
+  } catch {
+    // Se reintenta abajo.
+  }
+  return attempt();
+}
+
 export async function loadPokemon(rawId: string): Promise<PokemonResult> {
   if (!/^\d{1,5}$/.test(rawId)) return { status: "missing" };
   const id = Number(rawId);
@@ -35,9 +48,7 @@ export async function loadPokemon(rawId: string): Promise<PokemonResult> {
   if (hit) return { status: "ok", pokemon: hit };
 
   try {
-    const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`, {
-      signal: AbortSignal.timeout(5000),
-    });
+    const response = await request(id);
     if (response.status === 404) return { status: "missing" };
     if (!response.ok) return { status: "unavailable" };
 
