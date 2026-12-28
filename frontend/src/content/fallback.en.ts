@@ -279,7 +279,7 @@ export const fallbackContent: PortfolioContent = {
       "description": "## Context\n\nNative Hub merges three Flutter practice projects into a single app, with one database and the current version of every package.\n\n## What it does\n\n- The home screen is an open phone: tap a part and it lights up and shows its live reading.\n- Compass with a locked course: it tells you how many degrees to turn, and which way.\n- Rotation, push and magnetic field, with their three axes and the last 10 seconds.\n- Map with your route, accuracy and markers.\n- Fingerprint, face or PIN: the phone answers and the app only gets a yes or a no.\n- Background downloads, even when the app is closed.\n- Local notes with accent-insensitive search and undo.\n- A lab with four kinds of Riverpod provider running at once.\n\n## Design\n\n- The illustrations, compass and charts are drawn in code.\n- Permissions are explained before they are requested, and only when needed.\n- Light and dark themes, and screens tested with text at 200%.\n\n## Architecture\n\n- Code split by feature, with Riverpod for state and go_router for navigation.\n- Drift stores the notes and the collection; the background task writes to the same database.\n- Links under `edqs.online/pokemons` are ready to open in the app.\n\n## Installation\n\nDownload the APK on a phone with Android 7 or later and allow installs from that source. The app is not on Google Play, so Android may show a warning. No account is needed. The interface is in Spanish.\n\nIf you installed version 0.1.0-1, uninstall it first: the signing key changed and your test notes are not kept. Later versions update in place.",
       "problem": "Three separate practice apps, with outdated packages and two different databases.",
       "solution": "A single app with independent modules, one local database and a home screen that explains each feature through the phone part behind it.",
-      "outcome": "The three projects live in one app, with 57 automated tests that open every screen, including with large text.",
+      "outcome": "The three projects live in one app, with 60 automated tests that open every screen, including with large text.",
       "stack": [
         "Flutter",
         "Dart",
@@ -292,7 +292,7 @@ export const fallbackContent: PortfolioContent = {
       "image_url": "/projects/native-hub-portada.webp",
       "architecture_diagram_url": "",
       "github_url": "https://github.com/Elvis-David-Quinteros-Siles/native-hub",
-      "demo_url": "https://storage.edqs.online/portfolio-media/apps/native-hub-0.1.0-4.apk",
+      "demo_url": "https://storage.edqs.online/portfolio-media/apps/native-hub-0.1.0-5.apk",
       "video_url": "",
       "featured": false,
       "display_order": 7,
