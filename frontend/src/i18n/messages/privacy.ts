@@ -5,7 +5,7 @@ export const privacy = defineMessages({
   es: {
     title: "Política de privacidad de Mis metas",
     description: "Qué datos guarda la app Mis metas, para qué los usa y cómo borrarlos.",
-    updated: "Última actualización: 27 de diciembre de 2026",
+    updated: "Última actualización: 29 de diciembre de 2026",
     back: "Mis metas",
     contact: "Escríbeme desde el formulario de contacto",
     sections: [
@@ -27,7 +27,11 @@ export const privacy = defineMessages({
       },
       {
         title: "Si usas la ayuda de la IA",
-        text: "Es opcional. Solo cuando pides ideas o tocas «Mejorar con IA», enviamos a Groq, un proveedor de IA de Estados Unidos, lo que escribiste para esa consulta: qué quieres lograr o el texto de la meta, por qué y el momento del día. No enviamos tu correo, tus fotos ni tu historial. Groq no conserva estos textos por defecto, aunque puede guardarlos hasta 30 días para resolver fallos o investigar abusos. No escribas ahí datos personales.",
+        text: "Es opcional y usa Groq, un proveedor de IA de Estados Unidos. Solo cuando pides ideas o tocas «Mejorar con IA» enviamos lo que escribiste para esa consulta: qué quieres lograr o el texto de la meta, por qué y el momento del día. Nunca enviamos tu correo ni tus fotos. Groq no conserva estos textos por defecto, aunque puede guardarlos hasta 30 días para resolver fallos o investigar abusos. No escribas ahí datos personales.",
+      },
+      {
+        title: "Si conversas con Sol",
+        text: "Sol, «Mi semana» y «Ordenar mi día» también usan Groq, y solo después de que lo aceptes en la app. Enviamos el texto, los días, el momento del día y el cumplimiento de los últimos 7 días de tus metas activas. Al conversar, también tu mensaje y hasta 10 mensajes anteriores. Para ordenar tu día, solo las metas que te faltan hoy, con esos datos y su duración, si son importantes y si tienen versión mínima, y los minutos que tienes. Aquí no enviamos tu porqué. La conversación se guarda solo en tu teléfono: puedes borrarla cuando quieras y se borra al cerrar sesión.",
       },
       {
         title: "Cómo borrarlos",
@@ -39,7 +43,7 @@ export const privacy = defineMessages({
   en: {
     title: "Mis metas privacy policy",
     description: "What data the Mis metas app stores, what it is used for and how to delete it.",
-    updated: "Last updated: December 27, 2026",
+    updated: "Last updated: December 29, 2026",
     back: "Mis metas",
     contact: "Write to me through the contact form",
     sections: [
@@ -61,7 +65,11 @@ export const privacy = defineMessages({
       },
       {
         title: "If you use AI help",
-        text: "It is optional. Only when you ask for ideas or tap “Mejorar con IA” (Improve with AI), we send Groq, an AI provider in the United States, what you wrote for that request: what you want to achieve or the goal's text, why, and the time of day. We don't send your email, photos or history. Groq doesn't keep these texts by default, although it may store them for up to 30 days to fix failures or investigate abuse. Don't write personal data there.",
+        text: "It is optional and uses Groq, an AI provider in the United States. Only when you ask for ideas or tap “Mejorar con IA” (Improve with AI), we send what you wrote for that request: what you want to achieve or the goal's text, why, and the time of day. We never send your email or photos. Groq doesn't keep these texts by default, although it may store them for up to 30 days to fix failures or investigate abuse. Don't write personal data there.",
+      },
+      {
+        title: "If you chat with Sol",
+        text: "Sol, “Mi semana” (My week) and “Ordenar mi día” (Plan my day) also use Groq, and only after you accept it in the app. We send the text, the days, the time of day and the last 7 days' completion of your active goals. When you chat, also your message and up to 10 previous messages. To plan your day, only the goals you have left today, with that data and their duration, whether they are important and whether they have a minimal version, plus the minutes you have. We don't send your reason here. The conversation is stored only on your phone: you can delete it at any time, and it is deleted when you sign out.",
       },
       {
         title: "How to delete it",
