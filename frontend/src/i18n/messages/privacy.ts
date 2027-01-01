@@ -11,7 +11,7 @@ export const privacy = defineMessages({
     sections: [
       {
         title: "Qué guardamos",
-        text: "Tu correo, tu contraseña cifrada de forma irreversible (si usas una), tu zona horaria, tus metas, tus registros diarios, tus planes (metas grandes, tareas, fechas especiales, que pueden nombrar a otras personas, y lo que eliges para mañana), las notas y el ánimo de cada día, el motivo si cuentas por qué un día no puedes, la hora en que cumples una meta (sin los minutos), tus respuestas en la revisión del mes y las fotos que añadas. Las notas, los ánimos, los motivos y las respuestas son opcionales. Viajan cifrados, pero quien administra el servidor puede leer los textos guardados en la base de datos. El servidor también guarda registros técnicos, como la dirección IP, para proteger el servicio.",
+        text: "Tu correo, tu contraseña cifrada de forma irreversible (si usas una), tu zona horaria, tus metas, tus registros diarios, tus planes (metas grandes, tareas, fechas especiales, que pueden nombrar a otras personas, y lo que eliges para mañana), las notas y el ánimo de cada día, el motivo si cuentas por qué un día no puedes, la hora en que cumples una meta (sin los minutos), tus respuestas en la revisión del mes, las cartas que te escribes y cuándo se abren, lo que agregas a «Lo logré» y las fotos que añadas. Las notas, los ánimos, los motivos, las respuestas, las cartas y «Lo logré» son opcionales. Una carta cerrada no se muestra en la app hasta su fecha. Viajan cifrados, pero quien administra el servidor puede leer los textos guardados en la base de datos. El servidor también guarda registros técnicos, como la dirección IP, para proteger el servicio.",
       },
       {
         title: "Si entras con Google",
@@ -31,11 +31,11 @@ export const privacy = defineMessages({
       },
       {
         title: "Si conversas con Sol",
-        text: "Sol, «Mi semana» y «Ordenar mi día» también usan Groq, y solo después de que lo aceptes en la app. Enviamos el texto, los días, el momento del día y el cumplimiento de los últimos 7 días de tus metas activas. Al conversar, también tu mensaje y hasta 10 mensajes anteriores. Para ordenar tu día, solo las metas que te faltan hoy, con esos datos y su duración, si son importantes y si tienen versión mínima, y los minutos que tienes. Aquí no enviamos tu porqué. Tus metas grandes, tareas, fechas especiales, notas, ánimos, motivos, horas y revisiones no se envían a la IA. La conversación se guarda solo en tu teléfono: puedes borrarla cuando quieras y se borra al cerrar sesión.",
+        text: "Sol, «Mi semana» y «Ordenar mi día» también usan Groq, y solo después de que lo aceptes en la app. Enviamos el texto, los días, el momento del día y el cumplimiento de los últimos 7 días de tus metas activas. Al conversar, también tu mensaje y hasta 10 mensajes anteriores. Para ordenar tu día, solo las metas que te faltan hoy, con esos datos y su duración, si son importantes y si tienen versión mínima, y los minutos que tienes. Aquí no enviamos tu porqué. Tus metas grandes, tareas, fechas especiales, notas, ánimos, motivos, horas, revisiones, cartas y lo que hay en «Lo logré» no se envían a la IA. La conversación se guarda solo en tu teléfono: puedes borrarla cuando quieras y se borra al cerrar sesión.",
       },
       {
         title: "Cómo borrarlos",
-        text: "En la app, entra en Ajustes y toca «Borrar mi cuenta». La cuenta, las metas, los planes, las notas y las revisiones se borran al momento, y las fotos en la limpieza diaria. También puedes borrar una nota suelta cuando quieras. Lo borrado puede seguir en las copias de seguridad hasta que se eliminan, en unos 7 días.",
+        text: "En la app, entra en Ajustes y toca «Borrar mi cuenta». La cuenta, las metas, los planes, las notas, las revisiones, las cartas y «Lo logré» se borran al momento, y las fotos en la limpieza diaria. También puedes borrar una nota, una carta o un logro cuando quieras. Lo borrado puede seguir en las copias de seguridad hasta que se eliminan, en unos 7 días.",
       },
       { title: "Contacto", text: "Si tienes preguntas sobre tus datos, puedes escribirme." },
     ],
@@ -49,7 +49,7 @@ export const privacy = defineMessages({
     sections: [
       {
         title: "What we store",
-        text: "Your email, your irreversibly hashed password (if you use one), your time zone, your goals, your daily records, your plans (big goals, tasks, special dates, which may name other people, and what you choose for tomorrow), the notes and mood of each day, the reason if you tell why you can't do a goal one day, the hour when you complete a goal (without minutes), your answers in the monthly review and the photos you add. Notes, moods, reasons and answers are optional. They travel encrypted, but whoever runs the server can read the texts stored in the database. The server also keeps technical logs, such as the IP address, to protect the service.",
+        text: "Your email, your irreversibly hashed password (if you use one), your time zone, your goals, your daily records, your plans (big goals, tasks, special dates, which may name other people, and what you choose for tomorrow), the notes and mood of each day, the reason if you tell why you can't do a goal one day, the hour when you complete a goal (without minutes), your answers in the monthly review, the letters you write to yourself and when they open, what you add to “Lo logré” (My wins) and the photos you add. Notes, moods, reasons, answers, letters and wins are optional. A closed letter isn't shown in the app until its date. They travel encrypted, but whoever runs the server can read the texts stored in the database. The server also keeps technical logs, such as the IP address, to protect the service.",
       },
       {
         title: "If you sign in with Google",
@@ -69,11 +69,11 @@ export const privacy = defineMessages({
       },
       {
         title: "If you chat with Sol",
-        text: "Sol, “Mi semana” (My week) and “Ordenar mi día” (Plan my day) also use Groq, and only after you accept it in the app. We send the text, the days, the time of day and the last 7 days' completion of your active goals. When you chat, also your message and up to 10 previous messages. To plan your day, only the goals you have left today, with that data and their duration, whether they are important and whether they have a minimal version, plus the minutes you have. We don't send your reason here. Your big goals, tasks, special dates, notes, moods, reasons, hours and reviews are not sent to the AI. The conversation is stored only on your phone: you can delete it at any time, and it is deleted when you sign out.",
+        text: "Sol, “Mi semana” (My week) and “Ordenar mi día” (Plan my day) also use Groq, and only after you accept it in the app. We send the text, the days, the time of day and the last 7 days' completion of your active goals. When you chat, also your message and up to 10 previous messages. To plan your day, only the goals you have left today, with that data and their duration, whether they are important and whether they have a minimal version, plus the minutes you have. We don't send your reason here. Your big goals, tasks, special dates, notes, moods, reasons, hours, reviews, letters and wins are not sent to the AI. The conversation is stored only on your phone: you can delete it at any time, and it is deleted when you sign out.",
       },
       {
         title: "How to delete it",
-        text: "In the app, open Ajustes (Settings) and tap “Borrar mi cuenta” (Delete my account). The account, goals, plans, notes and reviews are deleted immediately, and photos in the daily cleanup. You can also delete a single note at any time. Deleted data may remain in backups until they are removed, within about 7 days.",
+        text: "In the app, open Ajustes (Settings) and tap “Borrar mi cuenta” (Delete my account). The account, goals, plans, notes, reviews, letters and wins are deleted immediately, and photos in the daily cleanup. You can also delete a note, a letter or a win at any time. Deleted data may remain in backups until they are removed, within about 7 days.",
       },
       { title: "Contact", text: "If you have questions about your data, you can write to me." },
     ],
