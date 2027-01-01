@@ -11,7 +11,7 @@ export const privacy = defineMessages({
     sections: [
       {
         title: "Qué guardamos",
-        text: "Tu correo, tu contraseña cifrada de forma irreversible (si usas una), tu zona horaria, tus metas, tus registros diarios, tus planes (metas grandes, tareas, fechas especiales, que pueden nombrar a otras personas, y lo que eliges para mañana) y las fotos que añadas. El servidor también guarda registros técnicos, como la dirección IP, para proteger el servicio.",
+        text: "Tu correo, tu contraseña cifrada de forma irreversible (si usas una), tu zona horaria, tus metas, tus registros diarios, tus planes (metas grandes, tareas, fechas especiales, que pueden nombrar a otras personas, y lo que eliges para mañana) y las fotos que añadas. Viajan cifrados, pero quien administra el servidor puede leer los textos guardados en la base de datos. El servidor también guarda registros técnicos, como la dirección IP, para proteger el servicio.",
       },
       {
         title: "Si entras con Google",
@@ -49,7 +49,7 @@ export const privacy = defineMessages({
     sections: [
       {
         title: "What we store",
-        text: "Your email, your irreversibly hashed password (if you use one), your time zone, your goals, your daily records, your plans (big goals, tasks, special dates, which may name other people, and what you choose for tomorrow) and the photos you add. The server also keeps technical logs, such as the IP address, to protect the service.",
+        text: "Your email, your irreversibly hashed password (if you use one), your time zone, your goals, your daily records, your plans (big goals, tasks, special dates, which may name other people, and what you choose for tomorrow) and the photos you add. They travel encrypted, but whoever runs the server can read the texts stored in the database. The server also keeps technical logs, such as the IP address, to protect the service.",
       },
       {
         title: "If you sign in with Google",
