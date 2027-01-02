@@ -1,10 +1,12 @@
 import {
   ArrowLeftRight,
+  Building2,
   ChartColumn,
   ClipboardList,
   ExternalLink,
   Mail,
   Package,
+  Receipt,
   ShieldCheck,
   ShoppingCart,
   Truck,
@@ -38,6 +40,8 @@ const MODULE_ICONS = {
   kardex: ClipboardList,
   dashboard: ChartColumn,
   auth: ShieldCheck,
+  saas: Building2,
+  invoicing: Receipt,
 } satisfies Record<Module, LucideIcon>;
 
 const STACK = ["Laravel 11", "Vue 3", "Vuetify", "PostgreSQL", "MinIO", "JWT", "Docker", "GitLab CI"];
