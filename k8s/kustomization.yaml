@@ -47,7 +47,7 @@ images:
   newTag: c31dd0bc27d79f706f8aabde01026b7756779d54
 - name: ghcr.io/elvis-david-quinteros-siles/developer-portfolio-frontend
   newName: ghcr.io/elvis-david-quinteros-siles/developer-portfolio-frontend
-  newTag: c31dd0bc27d79f706f8aabde01026b7756779d54
+  newTag: e010ac5034ac37b7cc6a631b02eccab105902275
 - name: ghcr.io/elvis-david-quinteros-siles/developer-portfolio-gateway
   newName: ghcr.io/elvis-david-quinteros-siles/developer-portfolio-gateway
   newTag: 0f60f5be7c4e98b08a56370859b2dbcdada0d622
