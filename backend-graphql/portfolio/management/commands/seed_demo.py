@@ -336,41 +336,126 @@ class Command(BaseCommand):
             ),
             dict(
                 slug="stocknova-inventario",
-                title="Stocknova: inventario y ventas multi-almacén",
+                title="Stocknova: inventario y ventas multiempresa (SaaS)",
                 summary=(
-                    "Sistema de inventario en producción para negocios con varias sucursales: "
-                    "stock por almacén, ventas, compras, transferencias y kardex."
+                    "SaaS de inventario y ventas para negocios con varias sucursales: cada empresa "
+                    "aislada con sus almacenes, planes y suscripción, y facturación electrónica SIAT "
+                    "a través de un servicio propio."
                 ),
                 description=(
-                    "## Contexto\n\nSistema de gestión de inventario y ventas desplegado en "
-                    "stocknova.edqs.online, con una API REST en Laravel 11 y un panel en "
-                    "Vue 3 + Vuetify.\n\n## Funcionalidades\n\n"
+                    "## Contexto\n\nNació como sistema de inventario para una empresa y hoy es un SaaS "
+                    "multiempresa en stocknova.edqs.online: una sola instalación, muchas empresas, cada "
+                    "una con sus sucursales, almacenes y usuarios. API REST en Laravel 11 y panel en "
+                    "Vue 3 + Vuetify.\n\n## Inventario y ventas\n\n"
                     "- Productos con precios por tipo de cliente, imágenes e importación desde Excel.\n"
                     "- Stock por almacén y sucursal, con umbrales y estado de existencias.\n"
                     "- Ventas, cotizaciones, pagos parciales, compras y devoluciones.\n"
                     "- Transferencias entre almacenes y conversión entre unidades de medida.\n"
                     "- Kardex por producto y reportes en Excel y PDF.\n"
-                    "- Dashboard de KPIs y autenticación JWT con permisos granulares por módulo."
+                    "- Dashboard de KPIs y autenticación JWT con permisos granulares por módulo.\n\n"
+                    "## SaaS\n\n"
+                    "- Multiempresa: cada consulta se filtra por la empresa activa, y las pruebas "
+                    "comprueban que ningún dato de una empresa aparece en las respuestas de otra.\n"
+                    "- Planes y suscripciones con prueba gratuita, período de gracia y límites de "
+                    "sucursales y usuarios, configurables en la base.\n"
+                    "- Cobro por QR o transferencia con aprobación manual y recordatorios de vencimiento.\n"
+                    "- Panel de plataforma para dar de alta empresas y configuración guiada (datos, "
+                    "sucursal, usuarios y productos desde Excel).\n"
+                    "- Auditoría de acciones sensibles.\n\n"
+                    "## Facturación electrónica SIAT\n\n"
+                    "Cada venta pide su factura al servicio propio siat-invoicing: emisión idempotente "
+                    "en cola, avisos firmados con HMAC, PDF, anulación y conciliación periódica. La "
+                    "integración está en staging, probada de punta a punta contra el SIN simulado del "
+                    "servicio; para emitir facturas reales falta que el SIN habilite sus servicios V3."
                 ),
                 problem=(
-                    "Negocios con varias sucursales que llevaban el stock en hojas de cálculo: "
-                    "sin trazabilidad de movimientos entre almacenes ni visibilidad de ventas "
-                    "y pagos pendientes."
+                    "Negocios con varias sucursales que llevaban el stock en hojas de cálculo, sin "
+                    "trazabilidad entre almacenes ni visibilidad de ventas y pagos pendientes. Además, "
+                    "cada negocio nuevo necesitaba una instalación propia, y en Bolivia las ventas "
+                    "deben facturarse ante el SIN."
                 ),
                 solution=(
-                    "API REST en Laravel 11 (php-fpm) con worker de colas, SPA en Vue 3, "
-                    "PostgreSQL 16 en red dedicada e imágenes en MinIO compatible con S3. "
-                    "Nginx reparte SPA, API y almacenamiento; CI en GitLab."
+                    "Laravel 11 con el aislamiento por empresa en los modelos (scope global y contexto "
+                    "de empresa), worker de colas y planificador; SPA en Vue 3; PostgreSQL 16 e imágenes "
+                    "y comprobantes en MinIO. La facturación se delega a un servicio propio por una red "
+                    "interna, detrás de un puerto (arquitectura hexagonal) que en las pruebas se "
+                    "reemplaza por un servicio falso. Staging en el mismo VPS y despliegues con respaldo "
+                    "verificado y comparación del stock antes y después de migrar."
                 ),
                 outcome=(
-                    "En producción en stocknova.edqs.online con una cuenta demo pública de "
-                    "solo lectura: la API bloquea cualquier escritura de ese rol."
+                    "En producción en stocknova.edqs.online con una cuenta demo pública de solo "
+                    "lectura. Más de 150 pruebas automatizadas contra PostgreSQL, entre ellas una línea "
+                    "base del kardex que protege el cálculo de stock."
                 ),
                 stack=["Laravel", "Vue 3", "Vuetify", "PostgreSQL", "MinIO", "JWT", "Docker", "GitLab CI"],
-                image_url="/projects/stocknova-inventario.webp",
+                image_url="/projects/stocknova-saas.webp",
                 architecture_diagram_url="",
                 github_url="",
                 demo_url="https://stocknova.edqs.online",
+                video_url="",
+                featured=False,
+                display_order=7,
+            ),
+            dict(
+                slug="siat-facturacion-electronica",
+                title="SIAT Invoicing: facturación electrónica para Bolivia",
+                summary=(
+                    "Microservicio que factura ante el SIN de Bolivia con una API REST simple: los "
+                    "sistemas que lo usan, como Stocknova, no conocen el SOAP del SIN ni dependen de "
+                    "que esté disponible."
+                ),
+                description=(
+                    "## Contexto\n\nEl SIAT del SIN exige CUIS, CUFD, CUF, XML validado contra su XSD, "
+                    "firma digital en la modalidad electrónica y contingencias cuando el SIN cae. En vez "
+                    "de repetir todo eso en cada sistema, un servicio aparte lo resuelve y expone una API "
+                    "REST con contrato OpenAPI.\n\n## Qué hace\n\n"
+                    "- Empresas y puntos de venta, con obtención y renovación de CUIS y CUFD por SOAP.\n"
+                    "- Emisión con numeración, CUF con el algoritmo oficial y XML V3 «IVA Transparente» "
+                    "validado contra el XSD oficial; firma XMLDSig en la modalidad electrónica.\n"
+                    "- Contingencia: si el SIN cae se emite fuera de línea y, al volver, se registra el "
+                    "evento significativo y se envían paquetes de hasta 500 facturas.\n"
+                    "- Anulación y su reversión, PDF con el QR de verificación (carta o rollo de 80 mm), "
+                    "envío por correo y libro de ventas del mes.\n"
+                    "- Emisión masiva de hasta 1000 facturas por lote.\n"
+                    "- Webhooks por empresa firmados con HMAC, API keys con rotación, límite de "
+                    "peticiones y auditoría.\n"
+                    "- Panel de operación en Next.js 16.\n\n## Arquitectura\n\n"
+                    "- Hexagonal + Clean Architecture con un módulo Maven por capa: una dependencia hacia "
+                    "afuera no compila.\n"
+                    "- Spec-Driven Development: 21 features con spec, plan y tareas; el código REST y "
+                    "SOAP se genera de los contratos OpenAPI y WSDL.\n"
+                    "- Agregado Invoice con eventos de dominio, transactional outbox, sagas orquestadas "
+                    "para la emisión y la contingencia, y CQRS en las lecturas.\n"
+                    "- Observabilidad con OpenTelemetry, métricas de negocio, alertas en Alertmanager y "
+                    "logs en Loki.\n\n## Estado\n\n"
+                    "Emite de punta a punta contra un SIN simulado y ya factura las ventas de Stocknova "
+                    "en staging. Contra el SIN real, el envío espera a que el SIN habilite sus servicios "
+                    "V3, porque el XSD V2 ya no se publica; la decisión está documentada en un ADR."
+                ),
+                problem=(
+                    "Todo sistema que vende en Bolivia debe facturar ante el SIN: un SOAP con muchas "
+                    "reglas que no siempre está disponible. Repetir esa integración en cada sistema es "
+                    "caro y frágil."
+                ),
+                solution=(
+                    "Un servicio aparte, multiempresa, con una API REST idempotente. La emisión es "
+                    "asíncrona: se registra la solicitud, una saga habla con el SIN y el resultado llega "
+                    "por un webhook firmado. Si el SIN cae, se factura en contingencia y se regulariza "
+                    "después."
+                ),
+                outcome=(
+                    "En la prueba de carga con k6, la emisión pasó de 150 a más de 2600 facturas por "
+                    "minuto con un SIN que tarda 300 ms, sin perder el orden de la numeración. Stocknova "
+                    "lo usa en staging para facturar sus ventas."
+                ),
+                stack=[
+                    "Java 21", "Spring Boot", "PostgreSQL", "Apache CXF", "OpenAPI",
+                    "Testcontainers", "ArchUnit", "Next.js", "Docker", "Kubernetes",
+                ],
+                image_url="/projects/siat-facturacion-electronica.webp",
+                architecture_diagram_url="",
+                github_url="",
+                demo_url="",
                 video_url="",
                 featured=False,
                 display_order=7,

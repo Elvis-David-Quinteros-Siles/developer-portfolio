@@ -1,13 +1,13 @@
 import { defineMessages } from "@/i18n/define";
 
-/** Sección «Stocknova: inventario multi-almacén». */
+/** Sección «Stocknova: inventario y ventas multiempresa». */
 export const stockNova = defineMessages({
   es: {
     ariaLabel: "Sistema de inventario Stocknova",
     eyebrow: "lab · full-stack",
-    title: "Stocknova: inventario multi-almacén",
+    title: "Stocknova: inventario y ventas multiempresa",
     description:
-      "Sistema de gestión de inventario y ventas para negocios con varias sucursales. API REST en Laravel, panel en Vue y almacenamiento de objetos en MinIO, desplegado con Docker detrás de Nginx.",
+      "SaaS de inventario y ventas para negocios con varias sucursales: muchas empresas en una sola instalación, cada una aislada. API REST en Laravel, panel en Vue, almacenamiento de objetos en MinIO y facturación electrónica SIAT con un servicio propio, desplegado con Docker detrás de Nginx.",
     modulesLabel: "módulos",
     modules: {
       products: "Productos con precios por tipo de cliente, imágenes e importación desde Excel.",
@@ -18,6 +18,8 @@ export const stockNova = defineMessages({
       kardex: "Kardex por producto y exportación de reportes a Excel y PDF.",
       dashboard: "Dashboard con KPIs de ventas, compras y pagos pendientes.",
       auth: "Autenticación JWT con roles y permisos granulares por módulo.",
+      saas: "Multiempresa con planes, suscripciones, cobro por QR o transferencia y auditoría.",
+      invoicing: "Facturación electrónica SIAT con un servicio propio (en staging, contra el SIN simulado).",
     },
     flow: [
       "nginx (TLS) → contenedor frontend",
@@ -25,6 +27,7 @@ export const stockNova = defineMessages({
       "/api     → Laravel 11 (php-fpm) + worker de colas",
       "/storage → MinIO (imágenes, S3-compatible)",
       "Laravel  → PostgreSQL 16 (red dedicada)",
+      "Laravel  → siat-invoicing (red interna) → SIN",
     ],
     demoAccount: "cuenta demo · solo lectura",
     user: "usuario",
@@ -35,9 +38,9 @@ export const stockNova = defineMessages({
   en: {
     ariaLabel: "Stocknova inventory system",
     eyebrow: "lab · full-stack",
-    title: "Stocknova: multi-warehouse inventory",
+    title: "Stocknova: multi-company inventory and sales",
     description:
-      "Inventory and sales management for businesses with multiple branches. REST API in Laravel, Vue dashboard and MinIO object storage, deployed with Docker behind Nginx.",
+      "Inventory and sales SaaS for businesses with multiple branches: many companies in a single installation, each one isolated. REST API in Laravel, Vue dashboard, MinIO object storage and SIAT e-invoicing through an in-house service, deployed with Docker behind Nginx.",
     modulesLabel: "modules",
     modules: {
       products: "Products with per-customer-type pricing, images and Excel import.",
@@ -48,6 +51,8 @@ export const stockNova = defineMessages({
       kardex: "Per-product stock ledger (kardex) and report export to Excel and PDF.",
       dashboard: "Dashboard with KPIs for sales, purchases and pending payments.",
       auth: "JWT authentication with roles and fine-grained per-module permissions.",
+      saas: "Multi-company with plans, subscriptions, QR or bank-transfer payments and an audit log.",
+      invoicing: "SIAT e-invoicing (Bolivia) through an in-house service (in staging, against a simulated tax authority).",
     },
     flow: [
       "nginx (TLS) → frontend container",
@@ -55,6 +60,7 @@ export const stockNova = defineMessages({
       "/api     → Laravel 11 (php-fpm) + queue worker",
       "/storage → MinIO (images, S3-compatible)",
       "Laravel  → PostgreSQL 16 (dedicated network)",
+      "Laravel  → siat-invoicing (internal network) → SIN",
     ],
     demoAccount: "demo account · read-only",
     user: "user",
